@@ -891,3 +891,87 @@ bash course_support/k3_com260_kit/scripts/x86-ch22-ch23.bash exec ch13 bash
 ```bash
 bash course_support/k3_com260_kit/scripts/x86-ch22-ch23.bash stop ch13
 ```
+
+
+<a id="ch24"></a>
+
+## 第 24 章机械臂基础环境
+
+COM260 运行 C++17 运动学和关节发布器；x86 运行 Gazebo Harmonic、MoveIt 2、robot_state_publisher 与 RViz。两端使用包含本章内容的仓库副本 `~/ROS2_RISCV_COM260_CH24_CH25`。
+
+**COM260 终端：**
+
+```bash
+cd ~/ROS2_RISCV_COM260_CH24_CH25
+# 初次准备 Eigen/Open3D；已有依赖时无需重复安装
+bash setup_course_k3_com260_kit.sh --install-deps-ch24-ch25
+bash setup_course_k3_com260_kit.sh --build-ch24
+```
+
+**x86 终端：**
+
+```bash
+cd ~/ROS2_RISCV_COM260_CH24_CH25
+bash course_support/k3_com260_kit/scripts/x86-ch24-ch25.bash build-image
+bash course_support/k3_com260_kit/scripts/x86-ch24-ch25.bash build
+```
+
+新镜像需要已准备的第22章课程镜像；缺失时先执行[第22章镜像构建](#ch22)。x86 工作区是 `~/ros2_course_com260_ch24_ch25_humble_ws`，COM260 工作区是 `~/ros2_course_com260_ch24_ch25_ws`。
+
+两端使用有线 IPv4 单播，DDS 域为 224。在两端各自执行 `ip -br address`，找到本机有线地址，然后配置本机与对端地址。例如本机为 `192.168.1.88`、对端为 `192.168.1.172`：
+
+```bash
+cd ~/ROS2_RISCV_COM260_CH24_CH25
+bash course_support/k3_com260_kit/scripts/configure-arm-dds.bash 192.168.1.88 192.168.1.172
+```
+
+在另一端交换两个地址再执行；地址须以本机输出为准。该脚本只写课程 DDS 配置，不修改系统网络。
+
+**COM260 每个新终端：**
+
+```bash
+source ~/.config/ros2-course-com260-ch24-ch25/env.bash
+```
+
+**x86 每个新终端：**
+
+```bash
+cd ~/ROS2_RISCV_COM260_CH24_CH25
+```
+
+x86 脚本自动加载 DDS 设置。保持 X11 桌面登录；启动时会检查显示会话。各模型共用 `/joint_states` 和 TF，每次只启动一个显示或仿真入口。运行标识如 `ch24` 用于进入和停止对应容器：
+
+```bash
+# 容器启动后，在另一个 x86 终端进入同一环境
+bash course_support/k3_com260_kit/scripts/x86-ch24-ch25.bash exec ch24 bash
+# 容器终端内执行 exit 返回宿主机；最后在宿主机停止该运行
+bash course_support/k3_com260_kit/scripts/x86-ch24-ch25.bash stop ch24
+```
+
+`/workspace` 对应 x86 工作区，可保存学生功能包、图像和模型输出。COM260 的发布器按 Ctrl+C 停止，再停止 x86 显示。切换模型前先退出旧发布器，避免两套关节名与 TF 混用。
+
+<a id="ch25"></a>
+
+## 第 25 章机械臂建模环境
+
+先完成[机械臂双端环境](#ch24)，再在 COM260 构建状态发布器与网格简化程序：
+
+```bash
+cd ~/ROS2_RISCV_COM260_CH24_CH25
+bash setup_course_k3_com260_kit.sh --build-ch25
+source ~/.config/ros2-course-com260-ch24-ch25/env.bash
+```
+
+x86 的 `build` 同时安装 `arm_description`、`my_arm_description` 与 xArm 模型。`arm_description` 提供教案中的 URDF/Xacro 和参考三自由度机械臂；`my_arm_description` 提供[第16章实验](ch16_lab.md)的建模文件。`arm_state_publisher` 和 `mesh_tools_cpp` 在 COM260 上运行。
+
+教案的学生工作区为容器内 `/workspace/ch25_student_ws`，实验的学生工作区为 `/workspace/ch16_student_ws`。分别新建和构建，避免同名包互相覆盖。每个新容器终端执行 `source` 加载所使用学生工作区的 `install/setup.bash`。
+
+
+新建学生功能包时，先在 x86 启动一个不加载机器人模型的工作容器：
+
+```bash
+bash course_support/k3_com260_kit/scripts/x86-ch24-ch25.bash start-workspace ch25
+bash course_support/k3_com260_kit/scripts/x86-ch24-ch25.bash exec ch25 bash
+```
+
+在容器终端按教案执行建包、编辑和显示命令；开始下一个模型前按 Ctrl+C 结束上一组 launch。工作结束执行 `exit`，然后在 x86 宿主机执行 `stop ch25`。

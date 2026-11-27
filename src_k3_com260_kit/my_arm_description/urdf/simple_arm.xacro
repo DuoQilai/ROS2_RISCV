@@ -1,0 +1,85 @@
+<?xml version="1.0"?>
+<robot name="simple_arm" xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <xacro:property name="PI" value="3.1415926"/>
+    <xacro:property name="damping" value="50.0"/>
+    <xacro:property name="friction" value="1.0"/>
+
+    <xacro:include filename="$(find my_arm_description)/urdf/materials.xacro"/>
+    <xacro:include filename="$(find my_arm_description)/urdf/macros.xacro"/>
+
+    <link name="base_link">
+        <visual>
+            <origin rpy="0 0 0" xyz="0 0 0.05"/>
+            <geometry><cylinder length="0.1" radius="0.08"/></geometry>
+            <material name="gray"/>
+        </visual>
+        <collision>
+            <origin rpy="0 0 0" xyz="0 0 0.05"/>
+            <geometry><cylinder length="0.1" radius="0.08"/></geometry>
+        </collision>
+        <inertia_cylinder m="0.5" r="0.08" l="0.1"/>
+    </link>
+
+    <joint name="joint1" type="revolute">
+        <parent link="base_link"/><child link="link1"/>
+        <origin rpy="0 0 0" xyz="0 0 0.1"/>
+        <axis xyz="0 0 1"/>
+        <limit effort="100" velocity="1.0" lower="${-PI}" upper="${PI}"/>
+        <dynamics damping="${damping}" friction="${friction}"/>
+    </joint>
+
+    <link name="link1">
+        <visual>
+            <geometry><box size="0.08 0.06 0.25"/></geometry>
+            <origin rpy="0 0 0" xyz="0 0 0.125"/>
+            <material name="blue"/>
+        </visual>
+        <collision>
+            <geometry><box size="0.08 0.06 0.25"/></geometry>
+            <origin rpy="0 0 0" xyz="0 0 0.125"/>
+        </collision>
+        <inertia_box m="0.3" w="0.08" h="0.06" d="0.25"/>
+    </link>
+
+    <joint name="joint2" type="revolute">
+        <parent link="link1"/><child link="link2"/>
+        <origin rpy="0 0 0" xyz="0 0 0.25"/>
+        <axis xyz="0 1 0"/>
+        <limit effort="100" velocity="1.0" lower="${-PI*2/3}" upper="${PI*2/3}"/>
+        <dynamics damping="${damping}" friction="${friction}"/>
+    </joint>
+
+    <link name="link2">
+        <visual>
+            <geometry><cylinder length="0.3" radius="0.025"/></geometry>
+            <origin rpy="0 0 0" xyz="0 0 0.15"/>
+            <material name="red"/>
+        </visual>
+        <collision>
+            <geometry><cylinder length="0.3" radius="0.025"/></geometry>
+            <origin rpy="0 0 0" xyz="0 0 0.15"/>
+        </collision>
+        <inertia_cylinder m="0.2" r="0.025" l="0.3"/>
+    </link>
+
+    <joint name="joint3" type="revolute">
+        <parent link="link2"/><child link="link3"/>
+        <origin rpy="0 0 0" xyz="0 0 0.3"/>
+        <axis xyz="0 1 0"/>
+        <limit effort="100" velocity="1.0" lower="${-PI*2/3}" upper="${PI*2/3}"/>
+        <dynamics damping="${damping}" friction="${friction}"/>
+    </joint>
+
+    <link name="link3">
+        <visual>
+            <geometry><box size="0.03 0.03 0.15"/></geometry>
+            <origin rpy="0 0 0" xyz="0 0 0.075"/>
+            <material name="green"/>
+        </visual>
+        <collision>
+            <geometry><box size="0.03 0.03 0.15"/></geometry>
+            <origin rpy="0 0 0" xyz="0 0 0.075"/>
+        </collision>
+        <inertia_box m="0.1" w="0.03" h="0.03" d="0.15"/>
+    </link>
+</robot>

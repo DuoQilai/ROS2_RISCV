@@ -1,0 +1,201 @@
+{
+  "date": "2026-11-27",
+  "board": "SpacemiT K3 COM260 IFX / riscv64 / Bianbu 4.0.6 / ROS 2 Humble",
+  "display": "x86_64 / ROS 2 Humble / Gazebo Harmonic / RViz",
+  "build": {
+    "COM260_ch24": 0,
+    "x86_9_packages": 0,
+    "kinematics_ctest_both_hosts": {
+      "tests": 1,
+      "failures": 0
+    }
+  },
+  "source_manifest": "source_manifest.json",
+  "ik": {
+    "reachable_targets": 50,
+    "initial_perturbation_range_rad": [
+      -0.03,
+      0.03
+    ],
+    "worst_fk_matrix_norm": 0.000134938,
+    "example_pose_error": 6.95425170516e-07,
+    "example_fk_matrix_norm": 9.81398605556e-07,
+    "unreachable_x_m": 10,
+    "unreachable_exit": 1,
+    "dh_independent_directions": 5
+  },
+  "workspace_samples": 5000,
+  "joint_sequences": {
+    "arm_joints_pub1": {
+      "name": "arm_joints_pub1",
+      "messages": 708,
+      "first_original_tick": 1,
+      "last_original_tick": 708,
+      "max_position_error": 0,
+      "median_stamp_period": 0.05000019073486328,
+      "tf_samples": 1176,
+      "tf_translation_span": [
+        1.1082726069858666,
+        1.992020563748489e-06,
+        0.5423112806276695
+      ],
+      "pass": true,
+      "tf_target": "gripper_centor_link",
+      "run_id": "ch2425-joints-verified"
+    },
+    "gripper_open_close": {
+      "name": "gripper_open_close",
+      "messages": 708,
+      "first_original_tick": 1,
+      "last_original_tick": 708,
+      "max_position_error": 0,
+      "median_stamp_period": 0.05000019073486328,
+      "tf_samples": 1169,
+      "tf_translation_span": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pass": true,
+      "tf_target": "gripper_centor_link"
+    },
+    "hello_arm_node": {
+      "name": "hello_arm_node",
+      "messages": 354,
+      "first_original_tick": 1,
+      "last_original_tick": 354,
+      "max_position_error": 0,
+      "median_stamp_period": 0.09999942779541016,
+      "tf_samples": 717,
+      "tf_translation_span": [
+        0.4787975935699462,
+        0.0,
+        0.22302307159975165
+      ],
+      "pass": true,
+      "tf_target": "link3"
+    },
+    "arm_gripper": {
+      "name": "arm_gripper",
+      "messages": 708,
+      "first_original_tick": 1,
+      "last_original_tick": 708,
+      "max_position_error": 0,
+      "median_stamp_period": 0.04999995231628418,
+      "tf_samples": 1175,
+      "tf_translation_span": [
+        0.22700532097829854,
+        0.2730978856735528,
+        0.28342706833273124
+      ],
+      "pass": true,
+      "tf_target": "gripper_centor_link"
+    }
+  },
+  "finger_tf": {
+    "samples": 228,
+    "quaternion_span": [
+      0.03645409048967596,
+      0.22941230809946667,
+      0.03645504759208684,
+      0.2294130169507218
+    ],
+    "pass": true
+  },
+  "tf": {
+    "frames": [
+      "base_link",
+      "tool0"
+    ],
+    "translation_m": [
+      0,
+      0,
+      0.9
+    ],
+    "domain224_received": true,
+    "domain225_received": false,
+    "recovered_domain224_received": true
+  },
+  "subscriber": {
+    "valid_joint1_rad": 0.4,
+    "malformed_name_position_sizes": "warn, skip, continue",
+    "exit": 0
+  },
+  "gazebo": {
+    "run_id": "ch2425-xarm-clean",
+    "controllers_active": [
+      "joint_state_broadcaster",
+      "xarm_controller",
+      "gripper_controller"
+    ],
+    "goals": [
+      {
+        "positions": [
+          0.2,
+          0.5,
+          -0.3,
+          0,
+          0.2,
+          0
+        ],
+        "seconds": 5,
+        "result": "SUCCEEDED"
+      },
+      {
+        "positions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "seconds": 5,
+        "result": "SUCCEEDED"
+      }
+    ],
+    "final_max_abs_arm_position_rad": 2.558031026507477e-11,
+    "final_max_abs_velocity_rad_s": 4.521227647504749e-12,
+    "moveit_planning_error_code": 1
+  },
+  "shutdown": {
+    "start-joints": {
+      "run_id": "ch2425-joints-verified",
+      "stop_exit": 0,
+      "clean_processes": [
+        "robot_state_publisher",
+        "move_group",
+        "rviz2"
+      ]
+    },
+    "start-xarm": {
+      "run_id": "ch2425-xarm-clean",
+      "stop_exit": 0,
+      "clean_processes": [
+        "Gazebo",
+        "robot_state_publisher",
+        "parameter_bridge",
+        "move_group",
+        "rviz2"
+      ],
+      "controllers_shutdown": [
+        "joint_state_broadcaster",
+        "xarm_controller",
+        "gripper_controller"
+      ]
+    },
+    "crash_log_negative_check_exit": 1,
+    "student-models": {
+      "run_id": "ch25",
+      "launch_exit": 0,
+      "rviz_exit": 0
+    }
+  },
+  "runtime_dependencies": {
+    "moveit_source": "c283a36186a6f7a5985360e6674bf8fd0790e485",
+    "moveit_patch": "../../../course_support/k3_com260_kit/containers/moveit-cpp-close.patch",
+    "gz_control_source": "392112557b08830b9c7f9bf65ab2a8325c7a85f0",
+    "gz_control_patch": "../../../course_support/k3_com260_kit/containers/gz-control-close.patch",
+    "final_xarm_image": "sha256:f28a88b20cb8e40347a859225b9c4aa37b80e9ad1580a065845571889e67c4ac"
+  }
+}

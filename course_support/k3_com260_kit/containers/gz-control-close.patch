@@ -1,0 +1,11 @@
+--- a/gz_ros2_control/src/gz_ros2_control_plugin.cpp
++++ b/gz_ros2_control/src/gz_ros2_control_plugin.cpp
+@@ -249,6 +249,8 @@
+ {
+   this->dataPtr->executor_->cancel();
+   this->dataPtr->thread_executor_spin_.join();
++  // Release cached controller entities before their plugins are unloaded.
++  this->dataPtr->executor_->set_memory_strategy(rclcpp::memory_strategies::create_default_strategy());
+ }
+ 
+ //////////////////////////////////////////////////

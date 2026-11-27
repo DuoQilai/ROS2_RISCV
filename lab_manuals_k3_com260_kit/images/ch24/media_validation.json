@@ -1,0 +1,298 @@
+{
+  "validation": "full decode and keyframe inspection",
+  "date": "2026-11-27",
+  "files": [
+    {
+      "file": "arm_gripper.mp4",
+      "sha256": "5dfc63047e889d1aae119e79f4253602e06e94695eef1edbbe6ac8425ec6fcaa",
+      "bytes": 2836040,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 830
+        }
+      ],
+      "duration_seconds": 33.0,
+      "decode": "pass",
+      "capture": {
+        "run_id": "ch24-arm-joints",
+        "start_utc": "2026-11-27T03:11:32.797269+00:00",
+        "end_utc": "2026-11-27T03:12:06.314882+00:00"
+      }
+    },
+    {
+      "file": "arm_gripper.png",
+      "sha256": "e6e68ce41c1e0ce4e7cd9cec0811114738ebc114bee8adef70ff7818965d4333",
+      "bytes": 136909,
+      "streams": [
+        {
+          "codec_name": "png",
+          "width": 1280,
+          "height": 829
+        }
+      ],
+      "decode": "pass",
+      "capture": {
+        "run_id": "ch24-arm-joints",
+        "start_utc": "2026-11-27T03:11:32.797269+00:00",
+        "end_utc": "2026-11-27T03:12:06.314882+00:00"
+      }
+    },
+    {
+      "file": "arm_joints_pub1.gif",
+      "sha256": "f4948ce9d17e9a1bf100a1a45206548586689e055cef9ec03dc6d67174f8f3f3",
+      "bytes": 1186808,
+      "streams": [
+        {
+          "codec_name": "gif",
+          "width": 720,
+          "height": 467
+        }
+      ],
+      "duration_seconds": 14.0,
+      "decode": "pass",
+      "capture": {
+        "run_id": "ch2425-joints-verified",
+        "start_utc": "2026-11-27T04:48:23.900532+00:00",
+        "end_utc": "2026-11-27T04:48:57.431090+00:00"
+      },
+      "derived_from": "arm_joints_pub1.mp4",
+      "clip_start_seconds": 3
+    },
+    {
+      "file": "arm_joints_pub1.mp4",
+      "sha256": "18c976a55b25753bbcadb0a4dc3f8a6df61d1f79a8bdec381221fadf9814bbbd",
+      "bytes": 2358323,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 830
+        }
+      ],
+      "duration_seconds": 33.0,
+      "decode": "pass",
+      "capture": {
+        "run_id": "ch2425-joints-verified",
+        "start_utc": "2026-11-27T04:48:23.900532+00:00",
+        "end_utc": "2026-11-27T04:48:57.431090+00:00"
+      }
+    },
+    {
+      "file": "arm_joints_pub1.png",
+      "sha256": "3508c0d501bff05fc47ac86d8d5f43e20308eb93407a019f137c5d9cc3ba4204",
+      "bytes": 142787,
+      "streams": [
+        {
+          "codec_name": "png",
+          "width": 1280,
+          "height": 829
+        }
+      ],
+      "decode": "pass",
+      "capture": {
+        "run_id": "ch2425-joints-verified",
+        "start_utc": "2026-11-27T04:48:23.900532+00:00",
+        "end_utc": "2026-11-27T04:48:57.431090+00:00"
+      }
+    },
+    {
+      "file": "ch24-math.cast",
+      "sha256": "c13e4889bb2e150c4641af70e815513908e1695c2e58165829709ddf603f0b0d",
+      "bytes": 3689,
+      "format": "asciicast v3",
+      "exit": 0,
+      "timestamp": 1795750369,
+      "duration_seconds": 6.736
+    },
+    {
+      "file": "gripper_open_close.mp4",
+      "sha256": "7ab192ce830a259f00500fb9e7a21d7bec2c13be40e13a131f7b9f66f5d48aa3",
+      "bytes": 844377,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 830
+        }
+      ],
+      "duration_seconds": 33.0,
+      "decode": "pass",
+      "capture": {
+        "run_id": "ch24-arm-joints",
+        "start_utc": "2026-11-27T03:12:14.301850+00:00",
+        "end_utc": "2026-11-27T03:12:47.827076+00:00"
+      }
+    },
+    {
+      "file": "gripper_open_close.png",
+      "sha256": "2f1e06a6ea51eb7f1ef43b12050f0c2cf37514298ed1bef4f81f06c885f6e565",
+      "bytes": 128887,
+      "streams": [
+        {
+          "codec_name": "png",
+          "width": 1280,
+          "height": 829
+        }
+      ],
+      "decode": "pass",
+      "capture": {
+        "run_id": "ch24-arm-joints",
+        "start_utc": "2026-11-27T03:12:14.301850+00:00",
+        "end_utc": "2026-11-27T03:12:47.827076+00:00"
+      }
+    },
+    {
+      "file": "hello_arm_node.mp4",
+      "sha256": "e93535b570ea18835f23127611af32d7e0752bee5a207d95d35b390cfa83c227",
+      "bytes": 901633,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1100,
+          "height": 800
+        }
+      ],
+      "duration_seconds": 33.0,
+      "decode": "pass",
+      "capture": {
+        "run_id": "ch25-reference",
+        "start_utc": "2026-11-27T03:22:21.846909+00:00",
+        "end_utc": "2026-11-27T03:22:55.373075+00:00"
+      }
+    },
+    {
+      "file": "hello_arm_node.png",
+      "sha256": "352f8f9275c9a20b90a42d1c983f9412c573e4df55d1c95c32b881a6b44cb8f8",
+      "bytes": 43113,
+      "streams": [
+        {
+          "codec_name": "png",
+          "width": 1100,
+          "height": 800
+        }
+      ],
+      "decode": "pass",
+      "capture": {
+        "run_id": "ch25-reference",
+        "start_utc": "2026-11-27T03:22:21.846909+00:00",
+        "end_utc": "2026-11-27T03:22:55.373075+00:00"
+      }
+    },
+    {
+      "file": "numerical-ik.cast",
+      "sha256": "fd95e126f1cac7faec1b0604cacce5710e0b212ae8c90a57b85adfd8784b9474",
+      "bytes": 892,
+      "format": "asciicast v3",
+      "exit": 0,
+      "timestamp": 1795751315,
+      "duration_seconds": 2.435
+    },
+    {
+      "file": "numerical-ik.png",
+      "sha256": "2a95ceee5c30df2fa028ea3168eea4bb6f3a232b9c26b548c663a86888e44e37",
+      "bytes": 36428,
+      "streams": [
+        {
+          "codec_name": "png",
+          "width": 1102,
+          "height": 525
+        }
+      ],
+      "decode": "pass",
+      "rendered_from": "numerical-ik.cast",
+      "render_columns": 120,
+      "render_rows": 24
+    },
+    {
+      "file": "workspace.png",
+      "sha256": "a7bfc098843b567fb7746f78be84e6c39db4c2d0404c6ef14c99957377fe87b7",
+      "bytes": 181572,
+      "streams": [
+        {
+          "codec_name": "png",
+          "width": 1000,
+          "height": 842
+        }
+      ],
+      "decode": "pass"
+    },
+    {
+      "file": "xarm-gazebo-motion.gif",
+      "sha256": "bafdb7fb4dca20e209901b719dfd2710a510946fce902fc2c3d1b824edb15e65",
+      "bytes": 736595,
+      "streams": [
+        {
+          "codec_name": "gif",
+          "width": 720,
+          "height": 540
+        }
+      ],
+      "duration_seconds": 14.0,
+      "decode": "pass",
+      "capture": {
+        "run_id": "ch2425-xarm-clean",
+        "start_utc": "2026-11-27T04:57:25.419918+00:00",
+        "end_utc": "2026-11-27T04:57:46.965255+00:00"
+      },
+      "derived_from": "xarm-gazebo-motion.mp4",
+      "clip_start_seconds": 3
+    },
+    {
+      "file": "xarm-gazebo-motion.mp4",
+      "sha256": "84fbde0cb9b5758044d2a3877dbbcac80214ec26d6ed315562e370a2605deccc",
+      "bytes": 629985,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 960,
+          "height": 720
+        }
+      ],
+      "duration_seconds": 21.0,
+      "decode": "pass",
+      "capture": {
+        "run_id": "ch2425-xarm-clean",
+        "start_utc": "2026-11-27T04:57:25.419918+00:00",
+        "end_utc": "2026-11-27T04:57:46.965255+00:00"
+      }
+    },
+    {
+      "file": "xarm-gazebo-motion.png",
+      "sha256": "b4fe71cdcf9e07d3191b6a1d8a928a294acaa46a23ee4b3a287ae7fe209d2727",
+      "bytes": 268129,
+      "streams": [
+        {
+          "codec_name": "png",
+          "width": 960,
+          "height": 720
+        }
+      ],
+      "decode": "pass",
+      "capture": {
+        "run_id": "ch2425-xarm-clean",
+        "start_utc": "2026-11-27T04:57:25.419918+00:00",
+        "end_utc": "2026-11-27T04:57:46.965255+00:00"
+      }
+    },
+    {
+      "file": "xarm-rviz.png",
+      "sha256": "cf0a9ca356ce9f1283e8e370587746477ab3ea8f614cd878289f9bc954d210ac",
+      "bytes": 128413,
+      "streams": [
+        {
+          "codec_name": "png",
+          "width": 1280,
+          "height": 829
+        }
+      ],
+      "decode": "pass",
+      "capture": {
+        "run_id": "ch24-gazebo",
+        "start_utc": "2026-11-27T03:20:12.324531+00:00",
+        "end_utc": "2026-11-27T03:20:12.650886+00:00"
+      }
+    }
+  ]
+}
