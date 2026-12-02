@@ -1,0 +1,58 @@
+--- a/moveit_ros/planning/moveit_cpp/src/moveit_cpp.cpp
++++ b/moveit_ros/planning/moveit_cpp/src/moveit_cpp.cpp
+@@ -281,8 +281,9 @@
+ 
+ void MoveItCpp::clearContents()
+ {
++  trajectory_execution_manager_.reset();
++  planning_pipelines_.clear();
++  robot_model_.reset();
+   planning_scene_monitor_.reset();
+-  robot_model_.reset();
+-  planning_pipelines_.clear();
+ }
+ }  // namespace moveit_cpp
+--- a/moveit_ros/planning/trajectory_execution_manager/src/trajectory_execution_manager.cpp
++++ b/moveit_ros/planning/trajectory_execution_manager/src/trajectory_execution_manager.cpp
+@@ -81,6 +81,10 @@
+   if (private_executor_thread_.joinable())
+     private_executor_thread_.join();
+   private_executor_.reset();
++  // Destroy action callbacks while their controller plugin is still loaded.
++  active_handles_.clear();
++  controller_manager_.reset();
++  controller_mgr_node_.reset();
+ }
+ 
+ void TrajectoryExecutionManager::initialize()
+--- a/moveit_ros/move_group/src/move_group.cpp
++++ b/moveit_ros/move_group/src/move_group.cpp
+@@ -109,6 +109,11 @@
+       RCLCPP_ERROR(LOGGER, "No MoveGroup context created. Nothing will work.");
+   }
+ 
++  auto getCapabilityPluginLoader() const
++  {
++    return capability_plugin_loader_;
++  }
++
+   MoveGroupContextPtr getContext()
+   {
+     return context_;
+@@ -205,6 +210,8 @@
+ {
+   rclcpp::init(argc, argv);
+ 
++  // Keep callback code loaded until the node has destroyed its weak references.
++  std::shared_ptr<pluginlib::ClassLoader<move_group::MoveGroupCapability>> capability_plugin_loader;
+   rclcpp::NodeOptions opt;
+   opt.allow_undeclared_parameters(true);
+   opt.automatically_declare_parameters_from_overrides(true);
+@@ -294,6 +301,7 @@
+     rclcpp::executors::MultiThreadedExecutor executor;
+ 
+     move_group::MoveGroupExe mge(moveit_cpp, default_planning_pipeline, debug);
++    capability_plugin_loader = mge.getCapabilityPluginLoader();
+ 
+     bool monitor_dynamics;
+     if (nh->get_parameter("monitor_dynamics", monitor_dynamics) && monitor_dynamics)

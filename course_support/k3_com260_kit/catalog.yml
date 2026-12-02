@@ -277,6 +277,30 @@ chapters:
         zh:
           lesson: https://github.com/DuoQilai/ROS2_RISCV/blob/master/teaching_docs/ch23_SLAM%E4%B8%8E%E5%AF%BC%E8%88%AA%E7%BB%BC%E5%90%88%E5%AE%9E%E8%AE%AD.md
           lab: https://github.com/DuoQilai/ROS2_RISCV/blob/master/lab_manuals/ch13_lab.md
+  - id: ch24
+    title:
+      zh: 机械臂基础知识
+    documents:
+      riscv:
+        zh:
+          lesson: https://github.com/DuoQilai/ROS2_RISCV/blob/master/teaching_docs_k3_com260_kit/ch24_%E6%9C%BA%E6%A2%B0%E8%87%82%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86.md
+          lab: https://github.com/DuoQilai/ROS2_RISCV/blob/master/lab_manuals_k3_com260_kit/ch15_lab.md
+      x86:
+        zh:
+          lesson: https://github.com/DuoQilai/ROS2_RISCV/blob/master/teaching_docs/ch24_%E6%9C%BA%E6%A2%B0%E8%87%82%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86.md
+          lab: https://github.com/DuoQilai/ROS2_RISCV/blob/master/lab_manuals/ch15_lab.md
+  - id: ch25
+    title:
+      zh: ROS2机械臂建模
+    documents:
+      riscv:
+        zh:
+          lesson: https://github.com/DuoQilai/ROS2_RISCV/blob/master/teaching_docs_k3_com260_kit/ch25_ROS2%E6%9C%BA%E6%A2%B0%E8%87%82%E5%BB%BA%E6%A8%A1.md
+          lab: https://github.com/DuoQilai/ROS2_RISCV/blob/master/lab_manuals_k3_com260_kit/ch16_lab.md
+      x86:
+        zh:
+          lesson: https://github.com/DuoQilai/ROS2_RISCV/blob/master/teaching_docs/ch25_ROS2%E6%9C%BA%E6%A2%B0%E8%87%82%E5%BB%BA%E6%A8%A1.md
+          lab: https://github.com/DuoQilai/ROS2_RISCV/blob/master/lab_manuals/ch16_lab.md
 introduction_source: https://github.com/DuoQilai/ROS2_RISCV/blob/master/README.md
 editions:
   riscv:

@@ -1,0 +1,63 @@
+FROM localhost/ros2-course-com260:ch22-ch23
+
+RUN apt-get update \
+    && apt-get install -y --no-remove --no-upgrade --no-install-recommends \
+       libeigen3-dev libopen3d-dev libnlopt-cxx-dev liburdfdom-tools graphviz \
+       python3-matplotlib python3-scipy ros-humble-joint-trajectory-controller \
+       ros-humble-moveit ros-humble-moveit-configs-utils \
+       ros-humble-generate-parameter-library ros-humble-tf2-kdl \
+    && rm -rf /var/lib/apt/lists/* \
+    && test "$(dpkg-query -W -f='${Version}' ros-humble-rviz-common | cut -d- -f1)" = 11.2.28 \
+    && test -f /opt/gz_ros2_control_ws/install/setup.bash \
+    && test -f /opt/rviz-close-fix/local_setup.bash
+
+ARG TRAC_IK_REV=ac8ad6ef9f8dddd04524545af79b86c4a7df1c18
+RUN mkdir -p /opt/trac_ik_ws/src/trac_ik \
+    && cd /opt/trac_ik_ws/src/trac_ik \
+    && git init \
+    && git remote add origin https://github.com/traclabs/trac_ik.git \
+    && git fetch --depth 1 origin "$TRAC_IK_REV" \
+    && git checkout --detach FETCH_HEAD \
+    && test "$(git rev-parse HEAD)" = "$TRAC_IK_REV" \
+    && sed -i 's@moveit/kinematics_base/kinematics_base.hpp@moveit/kinematics_base/kinematics_base.h@; s@moveit/robot_model/robot_model.hpp@moveit/robot_model/robot_model.h@' \
+       trac_ik_kinematics_plugin/include/trac_ik/trac_ik_kinematics_plugin.hpp \
+    && . /opt/ros/humble/setup.sh \
+    && cd /opt/trac_ik_ws \
+    && colcon build --packages-select trac_ik_lib trac_ik_kinematics_plugin \
+       --executor sequential --cmake-args -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF \
+    && rm -rf build log src
+
+# Keep the 2.5.10 ABI; release execution and model users before their plugin loaders.
+# https://github.com/moveit/moveit2/pull/2001
+COPY moveit-cpp-close.patch /tmp/moveit-cpp-close.patch
+ARG MOVEIT_REV=c283a36186a6f7a5985360e6674bf8fd0790e485
+RUN test "$(dpkg-query -W -f='${Version}' ros-humble-moveit-ros-planning | cut -d- -f1)" = 2.5.10 \
+    && mkdir -p /tmp/moveit \
+    && curl -fL --retry 3 "https://codeload.github.com/moveit/moveit2/tar.gz/$MOVEIT_REV" -o /tmp/moveit.tar.gz \
+    && echo '04023f9b6abeeeca6f3f5933d6f1c9ff358ecd16aab84d494369c717dc3f5246  /tmp/moveit.tar.gz' | sha256sum -c - \
+    && tar -xzf /tmp/moveit.tar.gz --strip-components=1 -C /tmp/moveit \
+    && cd /tmp/moveit \
+    && git apply --check /tmp/moveit-cpp-close.patch \
+    && git apply /tmp/moveit-cpp-close.patch \
+    && . /opt/ros/humble/setup.sh \
+    && CMAKE_BUILD_PARALLEL_LEVEL=2 colcon build --base-paths moveit_ros/planning moveit_ros/move_group \
+       --build-base /tmp/moveit-build --install-base /opt/moveit-close-fix --merge-install \
+       --packages-select moveit_ros_planning moveit_ros_move_group \
+       --cmake-args -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF \
+    && rm -rf /tmp/moveit /tmp/moveit-build /tmp/moveit-cpp-close.patch /tmp/moveit.tar.gz
+
+COPY gz-control-close.patch /tmp/gz-control-close.patch
+ARG GZ_ROS2_CONTROL_REV=392112557b08830b9c7f9bf65ab2a8325c7a85f0
+RUN curl -fsSL --retry 3 "https://codeload.github.com/ros-controls/gz_ros2_control/tar.gz/$GZ_ROS2_CONTROL_REV" -o /tmp/gz-control.tar.gz \
+    && echo 'f5c40ed4fab9247b13f5fb10852d9b20e3e22bde318ccbb5c7cf4d40982594c7  /tmp/gz-control.tar.gz' | sha256sum -c - \
+    && mkdir -p /tmp/gz-control \
+    && tar -xzf /tmp/gz-control.tar.gz --strip-components=1 -C /tmp/gz-control \
+    && cd /tmp/gz-control \
+    && git apply --check /tmp/gz-control-close.patch \
+    && git apply /tmp/gz-control-close.patch \
+    && . /opt/ros/humble/setup.sh \
+    && CMAKE_BUILD_PARALLEL_LEVEL=2 colcon build --base-paths gz_ros2_control \
+       --build-base /tmp/gz-control-build --install-base /opt/gz_ros2_control_ws/install \
+       --packages-select gz_ros2_control \
+       --cmake-args -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF \
+    && rm -rf /tmp/gz-control /tmp/gz-control-build /tmp/gz-control-close.patch /tmp/gz-control.tar.gz

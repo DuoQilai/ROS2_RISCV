@@ -25,12 +25,13 @@ dependencies=(
 mode=${1:---help}
 case "$mode" in
   --prepare-ch21-slam|--build-ch21-slam|--build-ch21-lvi|--build-ch21-frameworks) ;;
-  --dry-run|--install-deps|--install-deps-ch20-ch21|--build|--build-ch02|--build-ch03|--build-ch04|--build-ch05|--build-ch06|--build-ch07|--build-ch08|--build-ch09|--build-ch10|--build-ch16|--build-ch17|--build-ch18|--build-ch19|--build-ch20|--build-ch21|--build-ch22|--build-ch23) ;;
+  --dry-run|--install-deps|--install-deps-ch20-ch21|--install-deps-ch24-ch25|--build|--build-ch02|--build-ch03|--build-ch04|--build-ch05|--build-ch06|--build-ch07|--build-ch08|--build-ch09|--build-ch10|--build-ch16|--build-ch17|--build-ch18|--build-ch19|--build-ch20|--build-ch21|--build-ch22|--build-ch23|--build-ch24|--build-ch25) ;;
   --help)
-    printf '%s\n' 'Usage: bash setup_course_k3_com260_kit.sh --dry-run|--install-deps|--install-deps-ch20-ch21|--build|--build-ch02|--build-ch03|--build-ch04|--build-ch05|--build-ch06|--build-ch07|--build-ch08|--build-ch09|--build-ch10|--build-ch16|--build-ch17|--build-ch18|--build-ch19|--build-ch20|--build-ch21|--build-ch22|--build-ch23|--prepare-ch21-slam|--build-ch21-slam|--build-ch21-lvi|--build-ch21-frameworks' \
+    printf '%s\n' 'Usage: bash setup_course_k3_com260_kit.sh --dry-run|--install-deps|--install-deps-ch20-ch21|--install-deps-ch24-ch25|--build|--build-ch02|--build-ch03|--build-ch04|--build-ch05|--build-ch06|--build-ch07|--build-ch08|--build-ch09|--build-ch10|--build-ch16|--build-ch17|--build-ch18|--build-ch19|--build-ch20|--build-ch21|--build-ch22|--build-ch23|--build-ch24|--build-ch25|--prepare-ch21-slam|--build-ch21-slam|--build-ch21-lvi|--build-ch21-frameworks' \
       '--dry-run       Resolve chapter 1-8 dependencies without installing them.' \
       '--install-deps  Install chapter 1-8 dependencies; sudo may ask for your password.' \
       '--install-deps-ch20-ch21  Install BehaviorTree.CPP, OpenCV and Open3D dependencies.' \
+      '--install-deps-ch24-ch25  Install Eigen and Open3D for arm examples.' \
       '--build         Build/test the two chapter 1 packages in ~/ros2_course_com260_ws.' \
       '--build-ch02    Build the two chapter 2 packages in the same course workspace.' \
       '--build-ch03    Build/test the four chapter 3 packages in the same course workspace.' \
@@ -49,6 +50,8 @@ case "$mode" in
       '--build-ch21    Build/test the camera and visual SLAM teaching examples.' \
       '--build-ch22    Build the RGB-D acquisition and sensor fusion examples.' \
       '--build-ch23    Build the one-command mapping and navigation examples.' \
+      '--build-ch24    Build the arm kinematics and joint-state examples.' \
+      '--build-ch25    Build the arm models, state publisher and mesh tools.' \
       '--prepare-ch21-slam  Build pinned ORB-SLAM3 dependencies in the user directory.' \
       '--build-ch21-slam    Build the C++ RGB-D node and bag trajectory evaluator.' \
       '--build-ch21-lvi     Build LVI-SAM and its private libraries for the handheld dataset.' \
@@ -78,6 +81,12 @@ fi
 
 if [[ $mode == --build-ch21-frameworks ]]; then
   exec bash "$root/course_support/k3_com260_kit/visual_slam/build-frameworks.bash"
+fi
+if [[ $mode == --install-deps-ch24-ch25 ]]; then
+  dependencies=(libeigen3-dev libopen3d-dev)
+  apt-get --simulate --no-remove --no-upgrade --no-install-recommends install "${dependencies[@]}"
+  sudo apt-get install -y --no-remove --no-upgrade --no-install-recommends "${dependencies[@]}"
+  exit 0
 fi
 if [[ $mode == --install-deps-ch20-ch21 ]]; then
   dependencies=(libopencv-dev libopen3d-dev ros-humble-cv-bridge
@@ -209,6 +218,18 @@ if [[ $mode == --build-ch22 || $mode == --build-ch23 ]]; then
   fi
   [[ -r "$HOME/ros2_course_com260_ch09_ch10_deps_ws/install/setup.bash" ]] || die 'Prepare the chapter 10 Nav2 interface underlay first.'
 fi
+if [[ $mode == --build-ch24 || $mode == --build-ch25 ]]; then
+  workspace="$HOME/ros2_course_com260_ch24_ch25_ws"
+  workspace_marker=.com260-ch24-ch25
+  env_dir="$HOME/.config/ros2-course-com260-ch24-ch25"
+  source_root="$root/src_k3_com260_kit"
+  chapter=24
+  packages=(arm_kinematics_cpp arm_joint_pub_lab arm_description)
+  if [[ $mode == --build-ch25 ]]; then
+    chapter=25
+    packages=(arm_description my_arm_description arm_state_publisher mesh_tools_cpp)
+  fi
+fi
 sources=()
 for package in "${packages[@]}"; do
   [[ -f "$source_root/$package/package.xml" ]] || die "Missing package source: $source_root/$package; sync the chapter files first."
@@ -240,10 +261,10 @@ if [[ $chapter == 01 || $chapter == 03 ]]; then
     python3 -m colcon test-result --verbose
   fi
 fi
-if [[ $chapter == 18 || $chapter == 19 || $chapter == 20 || $chapter == 21 || $chapter == 22 || $chapter == 23 ]]; then
+if [[ $chapter == 18 || $chapter == 19 || $chapter == 20 || $chapter == 21 || $chapter == 22 || $chapter == 23 || $chapter == 24 ]]; then
   python3 -m colcon test --base-paths "${sources[@]}" --packages-select "${packages[@]}" \
     --event-handlers console_direct+ --return-code-on-test-failure
-  if [[ $chapter == 20 || $chapter == 21 || $chapter == 22 || $chapter == 23 ]]; then
+  if [[ $chapter == 20 || $chapter == 21 || $chapter == 22 || $chapter == 23 || $chapter == 24 ]]; then
     for package in "${packages[@]}"; do
       python3 -m colcon test-result --test-result-base "build/$package" --verbose
     done
@@ -332,6 +353,19 @@ EOF
   if [[ -n ${CYCLONEDDS_URI:-} ]]; then
     printf 'export CYCLONEDDS_URI=%q\n' "$CYCLONEDDS_URI" >>"$env_dir/env.bash"
   fi
+fi
+if [[ $chapter == 24 || $chapter == 25 ]]; then
+  cat >"$env_dir/env.bash" <<'EOF'
+source /opt/ros/humble/setup.bash
+source "$HOME/ros2_course_com260_ch24_ch25_ws/install/setup.bash"
+export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
+export ROS_LOCALHOST_ONLY=0
+export ROS_DOMAIN_ID=224
+export CYCLONEDDS_URI='<CycloneDDS><Domain><Discovery><ParticipantIndex>auto</ParticipantIndex><MaxAutoParticipantIndex>100</MaxAutoParticipantIndex></Discovery></Domain></CycloneDDS>'
+if [[ -r "$HOME/.config/ros2-course-com260-ch24-ch25/dds.bash" ]]; then
+  source "$HOME/.config/ros2-course-com260-ch24-ch25/dds.bash"
+fi
+EOF
 fi
 set +u
 source "$env_dir/env.bash"
