@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<robot name="simple_arm_gripper" xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <xacro:include filename="$(find my_arm_description)/urdf/simple_arm.xacro"/>
+
+    <joint name="gripper_joint" type="fixed">
+        <parent link="link3"/><child link="gripper_base"/>
+        <origin rpy="0 0 0" xyz="0 0 0.15"/>
+    </joint>
+
+    <link name="gripper_base">
+        <visual>
+            <geometry><box size="0.06 0.04 0.02"/></geometry>
+            <material name="orange"/>
+        </visual>
+    </link>
+
+    <joint name="finger1_joint" type="prismatic">
+        <parent link="gripper_base"/><child link="finger1"/>
+        <origin rpy="0 0 0" xyz="0 -0.02 0"/>
+        <axis xyz="0 1 0"/>
+        <limit effort="10" velocity="0.5" lower="0" upper="0.03"/>
+    </joint>
+
+    <link name="finger1">
+        <visual>
+            <geometry><box size="0.02 0.04 0.05"/></geometry>
+            <origin rpy="0 0 0" xyz="0 0.04 0.025"/>
+            <material name="gray"/>
+        </visual>
+    </link>
+
+    <joint name="finger2_joint" type="prismatic">
+        <parent link="gripper_base"/><child link="finger2"/>
+        <origin rpy="0 0 0" xyz="0 0.02 0"/>
+        <axis xyz="0 -1 0"/>
+        <limit effort="10" velocity="0.5" lower="0" upper="0.03"/>
+    </joint>
+
+    <link name="finger2">
+        <visual>
+            <geometry><box size="0.02 0.04 0.05"/></geometry>
+            <origin rpy="0 0 0" xyz="0 0.04 0.025"/>
+            <material name="gray"/>
+        </visual>
+    </link>
+</robot>

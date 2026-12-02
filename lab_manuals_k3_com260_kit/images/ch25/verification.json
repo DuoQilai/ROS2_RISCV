@@ -1,0 +1,156 @@
+{
+  "date": "2026-11-27",
+  "build": {
+    "COM260_ch25": 0,
+    "x86_9_packages": 0,
+    "student_ch25_workspace": 0,
+    "student_lab16_workspace": 0
+  },
+  "source_manifest": "../ch24/source_manifest.json",
+  "models": {
+    "six_dof_arm.urdf": {
+      "active": 5,
+      "fixed": 1,
+      "parse": true
+    },
+    "six_dof_arm.xacro": {
+      "active": 3,
+      "parse": true
+    },
+    "simple_arm.urdf": {
+      "active": 3,
+      "parse": true
+    },
+    "simple_arm_gripper.xacro": {
+      "active": 5,
+      "parse": true
+    },
+    "modified_arm": {
+      "link1_length_m": 0.35,
+      "joint2_limits_rad": [
+        -1.57,
+        1.57
+      ],
+      "added_joint": "joint4",
+      "active": 4,
+      "parse": true
+    }
+  },
+  "student_gui": {
+    "urdf-sliders": {
+      "capture": 0,
+      "gui": 0,
+      "feedback": 0,
+      "launch_exit": 0
+    },
+    "xacro-sliders": {
+      "capture": 0,
+      "gui": 0,
+      "feedback": 0,
+      "launch_exit": 0
+    },
+    "simple-arm": {
+      "capture": 0,
+      "gui": 0,
+      "feedback": 0,
+      "launch_exit": 0
+    },
+    "gripper-sliders": {
+      "capture": 0,
+      "gui": 0,
+      "feedback": 0,
+      "launch_exit": 0
+    },
+    "modified-arm": {
+      "capture": 0,
+      "gui": 0,
+      "feedback": 0,
+      "launch_exit": 0
+    }
+  },
+  "gripper_gui_finger_positions_m": [
+    0.021081,
+    0.021081
+  ],
+  "state_publisher": {
+    "name": "state_publisher",
+    "messages": 708,
+    "first_original_tick": 1,
+    "last_original_tick": 708,
+    "max_position_error": 1.1102230246251565e-16,
+    "median_stamp_period": 0.05000042915344238,
+    "tf_samples": 1191,
+    "tf_translation_span": [
+      0.4600071177240585,
+      0.3910554587059886,
+      0.22302307159975177
+    ],
+    "pass": true,
+    "tf_target": "link3"
+  },
+  "student_cpp_drive": {
+    "publisher_exit": 0,
+    "launch_exit": 0,
+    "video": "student-cpp.mp4",
+    "behavior": "Opposite axes with opposite signed inputs move fingers in the same direction; negative values exceed the original student model limits. RobotStatePublisher does not enforce limits."
+  },
+  "rviz_config_save_reload": true,
+  "mesh": {
+    "source": "C++ cylinder r=0.08 h=0.09",
+    "input_faces": 640,
+    "output_faces": 500,
+    "display": "RViz RobotModel Collision Enabled",
+    "fixed_parent": "world"
+  },
+  "burger": {
+    "run_id": "ch25-burger",
+    "frames": [
+      "base_link",
+      "laser_link"
+    ],
+    "translation_m": [
+      -0.032,
+      0,
+      0.162
+    ],
+    "quaternion_xyzw": [
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  "terminal_recording": "ch25-models.cast",
+  "document_lifecycle": {
+    "urdf": {
+      "commands_exit": [
+        0
+      ],
+      "launch_exit": 0,
+      "rviz_clean": true
+    },
+    "xacro": {
+      "commands_exit": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "launch_exit": 0,
+      "rviz_clean": true
+    },
+    "lab16": {
+      "commands_exit": [
+        0
+      ],
+      "launch_exit": 0,
+      "rviz_clean": true
+    },
+    "robot_description_qos": {
+      "reliability": "reliable",
+      "durability": "transient_local",
+      "depth": 1
+    },
+    "work_container_stop_exit": 0
+  }
+}

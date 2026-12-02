@@ -10,7 +10,7 @@
 
 [10 贝叶斯框架](#ch10) · [11 ICP 与 PLICP](#ch11) · [12 Hector SLAM](#ch12) · [13 粒子滤波](#ch13) · [14 AMCL](#ch14) · [15 Cartographer](#ch15)
 
-[16 Nav2 架构](#ch16) · [17 全局代价地图](#ch17) · [18 全局路径规划](#ch18) · [19 局部路径规划](#ch19) · [20 行为树与恢复行为](#ch20) · [21 视觉 SLAM](#ch21) · [22 多传感器融合](#ch22) · [23 综合实训](#ch23)
+[16 Nav2 架构](#ch16) · [17 全局代价地图](#ch17) · [18 全局路径规划](#ch18) · [19 局部路径规划](#ch19) · [20 行为树与恢复行为](#ch20) · [21 视觉 SLAM](#ch21) · [22 多传感器融合](#ch22) · [23 综合实训](#ch23) · [24 机械臂基础](#ch24) · [25 机械臂建模](#ch25)
 
 共用实验记录见[实验 10 · SLAM 建图与定位](#lab10)和[实验 11 · Nav2 自主导航](#lab11)。
 
@@ -1127,3 +1127,49 @@ FAST-LIO2、紧耦合视觉惯性和因子图示意代码用于说明算法结�
 按先结束建图 Launch、再停止仿真容器的顺序，Cartographer、RViz 和 Launch 均正常退出，退出码为 0；该退出检查为独立批次 `20261124-ch22-close-check`。
 
 第 23 章各次运行与源码核对见[结构化记录](images/ch23/validation.json)，素材信息见[媒体校验](images/ch23/media_validation.json)。
+
+
+<a id="ch24"></a>
+
+## 第 24 章 机械臂基础知识
+
+教案：[机械臂基础知识](../teaching_docs_k3_com260_kit/ch24_机械臂基础知识.md)；实验：[第15章 实验指导书](ch15_lab.md)。验证日期：2026-11-27。COM260 运行 C++17 教学节点，x86 运行模型显示和 Gazebo 仿真。
+
+| 项目 | 实际结果 |
+|---|---|
+| 构建与数值测试 | COM260 分章入口、x86 九个包构建通过；两端运动学 CTest 均为 1 项、0 失败，包含 50 组可达目标回算和不可达目标拒绝 |
+| 旋转与正运动学 | 欧拉角 `[0.1,0.2,0.3]` 的 z-y-x 组合与原数值一致；零关节位姿平移为 `(0,-0.068,0.333) m`；[终端录制](images/ch24/ch24-math.cast) |
+| 数值 IK | 示例误差 `6.9543e-7`，FK 回代矩阵差 `9.8140e-7`；50 组在已知解附近扰动的目标全部通过，最大 FK 矩阵差 `1.34938e-4`。`x=10 m` 不可达目标返回未收敛、退出 1；[截图](images/ch24/numerical-ik.png)、[正例录制](images/ch24/numerical-ik.cast) |
+| 工作空间 | 原关节范围内生成 5000 个采样点，由 x86 绘制[三维散点图](images/ch24/workspace.png) |
+| 四个发布器 | `arm_joints_pub1`、`arm_gripper`、`gripper_open_close` 各收到 708 条，`hello_arm_node` 收到 354 条；逐条与原更新序列一致，前三个中位周期约 0.050000 s，后者约 0.099999 s；关节名及空 velocity/effort 保持一致 |
+| 跨机 TF 与消息 | `base_link→tool0` 为 `(0,0,0.900) m`；Domain 225 无变换，恢复 224 后正常。订阅器接收 `joint1=0.4`，名称/位置长度不符时提示并继续运行。夹爪另采 228 个 TF，四元数分量最大跨度约 0.229413，确认手指实际旋转 |
+| Gazebo 控制器 | 三个控制器 active；MoveIt 规划返回 SUCCESS，两个 5 秒关节轨迹均 SUCCEEDED。最后回零反馈最大关节位置绝对值 `2.56e-11 rad`，最大速度绝对值 `4.52e-12 rad/s`；[Gazebo 截图](images/ch24/xarm-gazebo-motion.png)、[运动 GIF](images/ch24/xarm-gazebo-motion.gif)、[连续录像](images/ch24/xarm-gazebo-motion.mp4)、[RViz](images/ch24/xarm-rviz.png) |
+| 停止 | 四个 COM260 发布器按 SIGINT 退出 0；关节显示、Gazebo 和学生模型均通过公开停止命令。MoveIt、RViz、Gazebo、状态发布器和时钟桥正常退出，三个仿真控制器均完成关闭 |
+
+DH 表前两轴重合，数值 IK 按五个独立方向求解；上述结果不代表任意六维目标都可达。DH 教学模型和 xArm 使用不同几何参数，数值不能直接互换。
+
+关节运动素材：[往复截图](images/ch24/arm_joints_pub1.png)、[GIF](images/ch24/arm_joints_pub1.gif)、[33 秒录像](images/ch24/arm_joints_pub1.mp4)；[臂手联动](images/ch24/arm_gripper.png)、[33 秒录像](images/ch24/arm_gripper.mp4)；[夹爪](images/ch24/gripper_open_close.png)、[33 秒录像](images/ch24/gripper_open_close.mp4)；[三自由度模型](images/ch24/hello_arm_node.png)、[33 秒录像](images/ch24/hello_arm_node.mp4)。
+
+各次运行分别由素材记录中的 RUN_ID 和时间关联，不作为一次连续运行。[结构化结果](images/ch24/verification.json)、[源码哈希](images/ch24/source_manifest.json)、[媒体校验](images/ch24/media_validation.json)。本地、COM260 与 x86 的 69 个源码和支持文件 SHA-256 一致。
+
+<a id="ch25"></a>
+
+## 第 25 章 ROS2 机械臂建模
+
+教案：[ROS2机械臂建模](../teaching_docs_k3_com260_kit/ch25_ROS2机械臂建模.md)；实验：[第16章 实验指导书](ch16_lab.md)。验证日期：2026-11-27。
+
+| 项目 | 实际结果 |
+|---|---|
+| 学生建包 | 从教案和手册代码块分别新建两个空学生工作区，ament_cmake 构建、URDF 检查、Xacro 展开和关系图生成通过；[终端录制](images/ch25/ch25-models.cast) |
+| 教案模型 | URDF 为 5 个活动关节加固定末端，Xacro 为 3 个活动关节；GUI 滑块改变 JointState 与 RViz 姿态；[URDF 截图](images/ch25/urdf-sliders.png)、[20 秒录像](images/ch25/urdf-sliders.mp4)、[Xacro 截图](images/ch25/xacro-sliders.png)、[20 秒录像](images/ch25/xacro-sliders.mp4) |
+| 学生模型与夹爪 | 自建 URDF 三关节、Xacro 五滑块均可操作；两指反馈均为 `0.021081 m`，位于 `0～0.03 m` 行程内；[自建模型](images/ch25/simple-arm.png)、[20 秒录像](images/ch25/simple-arm.mp4)、[夹爪截图](images/ch25/gripper-sliders.png)、[操作 GIF](images/ch25/gripper-sliders.gif)、[25 秒连续录像](images/ch25/gripper-sliders.mp4) |
+| C++ 状态发布器 | COM260 发往 x86 的 708 条消息与原更新序列最大误差 `1.11e-16`，中位周期 `0.0500004 s`；参考模型连杆和手指运动可见；[截图](images/ch25/state_publisher.png)、[GIF](images/ch25/state_publisher.gif)、[33 秒录像](images/ch25/state_publisher.mp4) |
+| C++ 驱动学生模型 | 公开命令运行、跨机接收及退出通过；[截图](images/ch25/student-cpp.png)、[20 秒录像](images/ch25/student-cpp.mp4)。原参考发布器的正负位移与学生模型的反向轴不构成对称开合，且负值超过其下限；手册明确说明该模型差异 |
+| RViz 保存与模型修改 | Ctrl+S 保存配置后再次加载成功；link1 加长到 `0.35 m`、joint2 改为 `±1.57 rad`、添加 joint4/link4 后解析和滑块显示通过；[截图](images/ch25/modified-arm.png)、[20 秒录像](images/ch25/modified-arm.mp4) |
+| 碰撞网格 | COM260 C++ 生成底座 STL 并由 640 面简化到 500 面；取回、安装和 RViz Collision 显示通过；[截图](images/ch25/mesh-500.png) |
+| Burger TF 对照 | 原课程模型启动成功；`base_link→laser_link` 平移为 `(-0.032,0,0.162) m`、四元数 `(0,0,0,1)`；[TF 输出](images/ch25/burger-tf.png)、[Gazebo](images/ch25/burger-gazebo.png) |
+| 退出 | 教案 URDF/Xacro 和实验模型按正文顺序启动、查询、退出；Xacro 保持运行时，URDF 解析、关系图、可靠且持久的模型描述订阅及 TF 查询均返回 0。C++ 驱动和网格显示正常退出，RViz 无 -11，章节容器停止后不保留运行进程 |
+
+模型和参考发布器保持原课程的轴向、关节范围及数值更新；本章 RViz 显示检查不代表动力学或控制器限位测试。xArm 的有效 SRDF、TRAC-IK 插件和 MoveIt 显示另在原配套入口检查。
+
+[结构化结果](images/ch25/verification.json)、[媒体校验](images/ch25/media_validation.json)。截图和连续录像来自本章实际运行，GIF 从对应录像截取。

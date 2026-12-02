@@ -1,0 +1,368 @@
+{
+  "validation": "full decode and keyframe inspection",
+  "date": "2026-11-27",
+  "files": [
+    {
+      "file": "burger-gazebo.png",
+      "sha256": "d0cebffeb0ca1053d7417efe3693693cd03f6c1b3695f579821498ee711f4293",
+      "bytes": 664181,
+      "streams": [
+        {
+          "codec_name": "png",
+          "width": 1280,
+          "height": 800
+        }
+      ],
+      "decode": "pass",
+      "capture": {
+        "run_id": "ch25-burger",
+        "start_utc": "2026-11-27T03:47:48.817207+00:00",
+        "end_utc": "2026-11-27T03:47:49.183643+00:00"
+      }
+    },
+    {
+      "file": "burger-tf.png",
+      "sha256": "6b81f5f509b88a06aaab973224f0a07f8f7a2a9fc455f5f29aa307b311a70dd7",
+      "bytes": 51110,
+      "streams": [
+        {
+          "codec_name": "png",
+          "width": 1102,
+          "height": 525
+        }
+      ],
+      "decode": "pass",
+      "rendered_from": "ch25-models.cast",
+      "render_columns": 120,
+      "render_rows": 24
+    },
+    {
+      "file": "ch25-models.cast",
+      "sha256": "b46beca5962c4d76c5d767358da4e360e24f236412c9239c1e4d44f9fddd8116",
+      "bytes": 3613,
+      "format": "asciicast v3",
+      "exit": 0,
+      "timestamp": 1795751431,
+      "duration_seconds": 10.465
+    },
+    {
+      "file": "gripper-sliders.gif",
+      "sha256": "bd6853d0e9fffc450c1a0e7772633edbd4a9a9b0ea75960534aa92a1ad5c4e67",
+      "bytes": 83350,
+      "streams": [
+        {
+          "codec_name": "gif",
+          "width": 720,
+          "height": 524
+        }
+      ],
+      "duration_seconds": 18.0,
+      "decode": "pass",
+      "capture": {
+        "run_id": "ch25-student",
+        "start_utc": "2026-11-27T03:45:11.725173+00:00",
+        "end_utc": "2026-11-27T03:45:37.245198+00:00"
+      },
+      "derived_from": "gripper-sliders.mp4",
+      "clip_start_seconds": 3
+    },
+    {
+      "file": "gripper-sliders.mp4",
+      "sha256": "8b5c89ed0109938c930c6b23c3011fa8b033a5323bc824022c6ff2422308f8e2",
+      "bytes": 150399,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1100,
+          "height": 800
+        }
+      ],
+      "duration_seconds": 25.0,
+      "decode": "pass",
+      "capture": {
+        "run_id": "ch25-student",
+        "start_utc": "2026-11-27T03:45:11.725173+00:00",
+        "end_utc": "2026-11-27T03:45:37.245198+00:00"
+      }
+    },
+    {
+      "file": "gripper-sliders.png",
+      "sha256": "47a46962991ad2a5a5aa4111299c3fa5ecd40d49dd5cf3c08cfa1eaec69b23b0",
+      "bytes": 41283,
+      "streams": [
+        {
+          "codec_name": "png",
+          "width": 1100,
+          "height": 800
+        }
+      ],
+      "decode": "pass",
+      "capture": {
+        "run_id": "ch25-student",
+        "start_utc": "2026-11-27T03:45:11.725173+00:00",
+        "end_utc": "2026-11-27T03:45:37.245198+00:00"
+      }
+    },
+    {
+      "file": "mesh-500.png",
+      "sha256": "0c877ff20f6b6e6e2d0771697de19b8a77b6687449277d3d7e8cac9c0bff4e17",
+      "bytes": 42805,
+      "streams": [
+        {
+          "codec_name": "png",
+          "width": 1100,
+          "height": 800
+        }
+      ],
+      "decode": "pass",
+      "capture": {
+        "run_id": "ch25-mesh-final",
+        "start_utc": "2026-11-27T03:58:07.421222+00:00",
+        "end_utc": "2026-11-27T03:58:15.949927+00:00"
+      }
+    },
+    {
+      "file": "modified-arm.mp4",
+      "sha256": "7c52719c511bf103d6fbba2403a6bb189d859034c8e52dd69f32b211b842c838",
+      "bytes": 86801,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1100,
+          "height": 800
+        }
+      ],
+      "duration_seconds": 20.0,
+      "decode": "pass",
+      "capture": {
+        "run_id": "ch25-student",
+        "start_utc": "2026-11-27T03:36:48.325530+00:00",
+        "end_utc": "2026-11-27T03:37:08.843260+00:00"
+      }
+    },
+    {
+      "file": "modified-arm.png",
+      "sha256": "35c473b31bfc9de24385526210d92da3fb05f2594331830944eab72183499bbf",
+      "bytes": 41695,
+      "streams": [
+        {
+          "codec_name": "png",
+          "width": 1100,
+          "height": 800
+        }
+      ],
+      "decode": "pass",
+      "capture": {
+        "run_id": "ch25-student",
+        "start_utc": "2026-11-27T03:36:48.325530+00:00",
+        "end_utc": "2026-11-27T03:37:08.843260+00:00"
+      }
+    },
+    {
+      "file": "simple-arm.mp4",
+      "sha256": "299aa2aaec990ad1fb28618a4195080dc1a1ba52eeb12109d28e0d1711599d0e",
+      "bytes": 84160,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1100,
+          "height": 800
+        }
+      ],
+      "duration_seconds": 20.0,
+      "decode": "pass",
+      "capture": {
+        "run_id": "ch25-student",
+        "start_utc": "2026-11-27T03:32:48.399084+00:00",
+        "end_utc": "2026-11-27T03:33:08.913431+00:00"
+      }
+    },
+    {
+      "file": "simple-arm.png",
+      "sha256": "f339b3ee88b817323b0b1537a24c55b5d329043191bc3f7afbc80d9d288bb42c",
+      "bytes": 40603,
+      "streams": [
+        {
+          "codec_name": "png",
+          "width": 1100,
+          "height": 800
+        }
+      ],
+      "decode": "pass",
+      "capture": {
+        "run_id": "ch25-student",
+        "start_utc": "2026-11-27T03:32:48.399084+00:00",
+        "end_utc": "2026-11-27T03:33:08.913431+00:00"
+      }
+    },
+    {
+      "file": "state_publisher.gif",
+      "sha256": "79ccec7f93d8a1bde53d5d9fd74466bdc8ca3c91840d266736893838aaa3ea84",
+      "bytes": 716736,
+      "streams": [
+        {
+          "codec_name": "gif",
+          "width": 720,
+          "height": 524
+        }
+      ],
+      "duration_seconds": 14.0,
+      "decode": "pass",
+      "capture": {
+        "run_id": "ch25-reference",
+        "start_utc": "2026-11-27T03:23:02.930693+00:00",
+        "end_utc": "2026-11-27T03:23:36.452417+00:00"
+      },
+      "derived_from": "state_publisher.mp4",
+      "clip_start_seconds": 3
+    },
+    {
+      "file": "state_publisher.mp4",
+      "sha256": "01359bdf6021d90c2189043d0efb93191b8f9d04cef1911e9f59d707d4095be5",
+      "bytes": 1290069,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1100,
+          "height": 800
+        }
+      ],
+      "duration_seconds": 33.0,
+      "decode": "pass",
+      "capture": {
+        "run_id": "ch25-reference",
+        "start_utc": "2026-11-27T03:23:02.930693+00:00",
+        "end_utc": "2026-11-27T03:23:36.452417+00:00"
+      }
+    },
+    {
+      "file": "state_publisher.png",
+      "sha256": "5b652dde1ecbe524810a5269207812898fb11fb0d4f301dd2c1992d90bea638f",
+      "bytes": 43345,
+      "streams": [
+        {
+          "codec_name": "png",
+          "width": 1100,
+          "height": 800
+        }
+      ],
+      "decode": "pass",
+      "capture": {
+        "run_id": "ch25-reference",
+        "start_utc": "2026-11-27T03:23:02.930693+00:00",
+        "end_utc": "2026-11-27T03:23:36.452417+00:00"
+      }
+    },
+    {
+      "file": "student-cpp.mp4",
+      "sha256": "386ced1e6b5fbd7c7052269797c764e877453a0106aad3b9512bdb5e7f8881d3",
+      "bytes": 684358,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1100,
+          "height": 800
+        }
+      ],
+      "duration_seconds": 20.0,
+      "decode": "pass",
+      "capture": {
+        "run_id": "ch25-student",
+        "start_utc": "2026-11-27T03:44:08.848287+00:00",
+        "end_utc": "2026-11-27T03:44:29.371240+00:00"
+      }
+    },
+    {
+      "file": "student-cpp.png",
+      "sha256": "8a4e723246cf94e3211e3c7256b9340fe79e12892d528d5d03bb6803416b0e7e",
+      "bytes": 44676,
+      "streams": [
+        {
+          "codec_name": "png",
+          "width": 1100,
+          "height": 800
+        }
+      ],
+      "decode": "pass",
+      "capture": {
+        "run_id": "ch25-student",
+        "start_utc": "2026-11-27T03:44:08.848287+00:00",
+        "end_utc": "2026-11-27T03:44:29.371240+00:00"
+      }
+    },
+    {
+      "file": "urdf-sliders.mp4",
+      "sha256": "8dd751ce92b1cdc16f17df287b2f8e3579f8006034dcee875e250f37640afc1f",
+      "bytes": 86553,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1100,
+          "height": 800
+        }
+      ],
+      "duration_seconds": 20.0,
+      "decode": "pass",
+      "capture": {
+        "run_id": "ch25-student",
+        "start_utc": "2026-11-27T03:31:46.969933+00:00",
+        "end_utc": "2026-11-27T03:32:07.486273+00:00"
+      }
+    },
+    {
+      "file": "urdf-sliders.png",
+      "sha256": "2d8f2efa895ccfdfdb51064ed6fb2d8a5193e99be23f39a845ce06b710371d46",
+      "bytes": 41050,
+      "streams": [
+        {
+          "codec_name": "png",
+          "width": 1100,
+          "height": 800
+        }
+      ],
+      "decode": "pass",
+      "capture": {
+        "run_id": "ch25-student",
+        "start_utc": "2026-11-27T03:31:46.969933+00:00",
+        "end_utc": "2026-11-27T03:32:07.486273+00:00"
+      }
+    },
+    {
+      "file": "xacro-sliders.mp4",
+      "sha256": "464716299b20bc9936927bdaa155646bff05ebc14c7f15eba776d2dcd8a1ec9c",
+      "bytes": 91658,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1100,
+          "height": 800
+        }
+      ],
+      "duration_seconds": 20.0,
+      "decode": "pass",
+      "capture": {
+        "run_id": "ch25-student",
+        "start_utc": "2026-11-27T03:32:17.585665+00:00",
+        "end_utc": "2026-11-27T03:32:38.105370+00:00"
+      }
+    },
+    {
+      "file": "xacro-sliders.png",
+      "sha256": "2af9e1c9a948c9a7d54bc3e517fcd94bf369ac98342ccb68419e6ae15ba83d06",
+      "bytes": 39827,
+      "streams": [
+        {
+          "codec_name": "png",
+          "width": 1100,
+          "height": 800
+        }
+      ],
+      "decode": "pass",
+      "capture": {
+        "run_id": "ch25-student",
+        "start_utc": "2026-11-27T03:32:17.585665+00:00",
+        "end_utc": "2026-11-27T03:32:38.105370+00:00"
+      }
+    }
+  ]
+}
