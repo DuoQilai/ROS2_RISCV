@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="xarm">
+  <xacro:arg name="use_ros2_control" default="false" />
+  <xacro:arg name="include_world_joint" default="false" />
+  <xacro:include filename="$(find xarm_ros2_arm_only)/urdf/arm_only_xarm.urdf.xacro" />
+</robot>

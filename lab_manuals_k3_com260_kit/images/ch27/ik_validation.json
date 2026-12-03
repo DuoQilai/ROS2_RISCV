@@ -1,0 +1,554 @@
+{
+  "ik-planner": {
+    "node_exit": 0,
+    "executions": 6,
+    "joint_samples": 6721,
+    "targets": [
+      {
+        "target_xyz": [
+          0.3,
+          0.0,
+          0.3
+        ],
+        "completed_epoch": 1795776311.4713392,
+        "feedback_epoch": 1795776311.6499403,
+        "actual_xyz": [
+          0.3023262946447768,
+          0.007245524983668188,
+          0.30383528600633236
+        ],
+        "position_error_m": 0.0085216605080023,
+        "orientation_angle_rad": 0.017960104448401067,
+        "orientation_axis_errors_rad": [
+          0.0046362671890590275,
+          0.009798363897916846,
+          0.014297381501535433
+        ],
+        "orientation_max_axis_error_rad": 0.014297381501535433
+      },
+      {
+        "target_xyz": [
+          0.2,
+          0.15,
+          0.3
+        ],
+        "completed_epoch": 1795776323.3515744,
+        "feedback_epoch": 1795776323.531369,
+        "actual_xyz": [
+          0.19408077303965038,
+          0.15169783745662505,
+          0.3038090822437574
+        ],
+        "position_error_m": 0.007240787759419347,
+        "orientation_angle_rad": 0.025874193226706785,
+        "orientation_axis_errors_rad": [
+          0.011990894082768795,
+          0.01925515806000314,
+          0.01233266956192381
+        ],
+        "orientation_max_axis_error_rad": 0.01925515806000314
+      },
+      {
+        "target_xyz": [
+          0.2,
+          -0.15,
+          0.3
+        ],
+        "completed_epoch": 1795776344.9529102,
+        "feedback_epoch": 1795776345.1300528,
+        "actual_xyz": [
+          0.20398280421009302,
+          -0.1426961155242213,
+          0.3009002257119248
+        ],
+        "position_error_m": 0.008367787290787588,
+        "orientation_angle_rad": 0.01415078094829767,
+        "orientation_axis_errors_rad": [
+          -0.0036498639677286443,
+          0.0063930884449429504,
+          0.012096879276896488
+        ],
+        "orientation_max_axis_error_rad": 0.012096879276896488
+      },
+      {
+        "target_xyz": [
+          0.2,
+          0.0,
+          0.35
+        ],
+        "completed_epoch": 1795776354.821521,
+        "feedback_epoch": 1795776354.9996877,
+        "actual_xyz": [
+          0.19994049525522659,
+          0.007609850906523653,
+          0.35177019571993634
+        ],
+        "position_error_m": 0.007813255692798645,
+        "orientation_angle_rad": 0.016788730662656893,
+        "orientation_axis_errors_rad": [
+          -0.007952186067058893,
+          -0.009539731424732767,
+          -0.011334890986923422
+        ],
+        "orientation_max_axis_error_rad": 0.011334890986923422
+      }
+    ],
+    "final_joint_positions": {
+      "arm_1_joint": -4.65319822542369e-06,
+      "arm_2_joint": -9.751523486338557e-05,
+      "arm_3_joint": -9.234117004089058e-05,
+      "arm_4_joint": 7.694208016619087e-05,
+      "arm_5_joint": 3.4600023878738275e-05,
+      "arm_6_joint": -2.567452867515385e-05,
+      "gripper_1_joint": 0.0,
+      "gripper_2_joint": 0.0
+    },
+    "home_max_joint_error_rad": 9.751523486338557e-05
+  },
+  "student-ik-planner": {
+    "node_exit": 0,
+    "executions": 6,
+    "joint_samples": 6224,
+    "targets": [
+      {
+        "target_xyz": [
+          0.3,
+          0.0,
+          0.3
+        ],
+        "completed_epoch": 1795776390.3511477,
+        "feedback_epoch": 1795776390.5297284,
+        "actual_xyz": [
+          0.29940136609768314,
+          -0.006622816047611875,
+          0.3034264631823417
+        ],
+        "position_error_m": 0.007480688797794732,
+        "orientation_angle_rad": 0.02298775264152492,
+        "orientation_axis_errors_rad": [
+          0.003912670695000764,
+          -0.017451838151960202,
+          -0.014407749235495156
+        ],
+        "orientation_max_axis_error_rad": 0.017451838151960202
+      },
+      {
+        "target_xyz": [
+          0.2,
+          0.15,
+          0.3
+        ],
+        "completed_epoch": 1795776401.0220163,
+        "feedback_epoch": 1795776401.1998389,
+        "actual_xyz": [
+          0.20349141580299873,
+          0.15609864241545468,
+          0.2986033246877093
+        ],
+        "position_error_m": 0.007164783705665825,
+        "orientation_angle_rad": 0.023830570650061132,
+        "orientation_axis_errors_rad": [
+          0.008132813833377335,
+          0.012810389261916546,
+          -0.01842755135913265
+        ],
+        "orientation_max_axis_error_rad": 0.01842755135913265
+      },
+      {
+        "target_xyz": [
+          0.2,
+          -0.15,
+          0.3
+        ],
+        "completed_epoch": 1795776419.461361,
+        "feedback_epoch": 1795776419.6398144,
+        "actual_xyz": [
+          0.20158333729289837,
+          -0.14256550364843656,
+          0.29611984444977935
+        ],
+        "position_error_m": 0.008534301381976191,
+        "orientation_angle_rad": 0.016192103599948108,
+        "orientation_axis_errors_rad": [
+          0.00898064906293394,
+          -0.013207153285991,
+          0.0027254084391323424
+        ],
+        "orientation_max_axis_error_rad": 0.013207153285991
+      },
+      {
+        "target_xyz": [
+          0.2,
+          0.0,
+          0.35
+        ],
+        "completed_epoch": 1795776428.9810178,
+        "feedback_epoch": 1795776429.1599767,
+        "actual_xyz": [
+          0.196391222702259,
+          -0.0029744272977522577,
+          0.34374027702768617
+        ],
+        "position_error_m": 0.007813745774237725,
+        "orientation_angle_rad": 0.014086514027800952,
+        "orientation_axis_errors_rad": [
+          0.0011969319428117825,
+          0.012091668619486448,
+          -0.007133910104997085
+        ],
+        "orientation_max_axis_error_rad": 0.012091668619486448
+      }
+    ],
+    "final_joint_positions": {
+      "arm_1_joint": 3.4752775961533196e-05,
+      "arm_2_joint": -1.0643795598298301e-06,
+      "arm_3_joint": -7.168873711489142e-05,
+      "arm_4_joint": 3.7715242803096775e-05,
+      "arm_5_joint": -3.0381270777434118e-05,
+      "arm_6_joint": -4.128156886436046e-05,
+      "gripper_1_joint": 0.0,
+      "gripper_2_joint": 0.0
+    },
+    "home_max_joint_error_rad": 7.168873711489142e-05
+  },
+  "pose-sequence": {
+    "node_exit": 0,
+    "executions": 6,
+    "joint_samples": 11530,
+    "targets": [
+      {
+        "target_xyz": [
+          0.35,
+          0.15,
+          0.25
+        ],
+        "completed_epoch": 1795776476.002175,
+        "feedback_epoch": 1795776476.1800475,
+        "actual_xyz": [
+          0.349552497404901,
+          0.16265644684193284,
+          0.25488138020792
+        ],
+        "position_error_m": 0.013572537639276058,
+        "orientation_angle_rad": 0.019480879696951912,
+        "orientation_axis_errors_rad": [
+          -0.0021844179354031695,
+          0.018044199959749256,
+          0.007029823460766399
+        ],
+        "orientation_max_axis_error_rad": 0.018044199959749256
+      },
+      {
+        "target_xyz": [
+          0.35,
+          -0.15,
+          0.25
+        ],
+        "completed_epoch": 1795776520.5016747,
+        "feedback_epoch": 1795776520.6801553,
+        "actual_xyz": [
+          0.34869585666531244,
+          -0.14621187093952198,
+          0.25076607977303955
+        ],
+        "position_error_m": 0.0040789201800118975,
+        "orientation_angle_rad": 0.0300288713951973,
+        "orientation_axis_errors_rad": [
+          0.009235164117196989,
+          -0.019343757432983437,
+          0.021120051904874402
+        ],
+        "orientation_max_axis_error_rad": 0.021120051904874402
+      },
+      {
+        "target_xyz": [
+          0.4,
+          -0.05,
+          0.4
+        ],
+        "completed_epoch": 1795776565.3420844,
+        "feedback_epoch": 1795776565.5204363,
+        "actual_xyz": [
+          0.38169975889392055,
+          -0.05385227406139726,
+          0.40262793786397083
+        ],
+        "position_error_m": 0.018885044278519614,
+        "orientation_angle_rad": 0.02077495801283758,
+        "orientation_axis_errors_rad": [
+          -0.009968610737983365,
+          -0.015852962891534646,
+          -0.009074569307866612
+        ],
+        "orientation_max_axis_error_rad": 0.015852962891534646
+      }
+    ],
+    "final_joint_positions": {
+      "arm_1_joint": 0.5716821802381536,
+      "arm_2_joint": -0.49537525089152706,
+      "arm_3_joint": 2.597300648848383,
+      "arm_4_joint": 1.4821034467334275,
+      "arm_5_joint": 0.27392403849409513,
+      "arm_6_joint": -0.3173543546090297,
+      "gripper_1_joint": 0.0,
+      "gripper_2_joint": 0.0
+    }
+  },
+  "direct-ik-1": {
+    "node_exit": 0,
+    "target_xyz": [
+      0.4,
+      0.2,
+      0.2
+    ],
+    "reported_joint_precision": 6,
+    "actual_xyz": [
+      0.40000002266865087,
+      0.20000000179273886,
+      0.19999995926316275
+    ],
+    "position_error_m": 4.6653741050839416e-08,
+    "orientation_angle_rad": 3.680315326222342e-07,
+    "orientation_axis_errors_rad": [
+      -3.4117828491541663e-07,
+      1.1802950544500666e-07,
+      -6.68375919067673e-08
+    ],
+    "orientation_max_axis_error_rad": 3.4117828491541663e-07
+  },
+  "ik-services-1": {
+    "node_exit": 0,
+    "target_xyz": [
+      0.35,
+      0,
+      0.4
+    ],
+    "reported_joint_precision": 4,
+    "actual_xyz": [
+      0.34999245670951373,
+      -9.835067425112887e-07,
+      0.4000036294931769
+    ],
+    "position_error_m": 8.428626079827751e-06,
+    "orientation_angle_rad": 1.7355433042852407e-05,
+    "orientation_axis_errors_rad": [
+      -9.577969327481593e-06,
+      -1.3698687363026304e-06,
+      -1.4408211542713954e-05
+    ],
+    "orientation_max_axis_error_rad": 1.4408211542713954e-05
+  },
+  "ik-services-2": {
+    "node_exit": 0,
+    "target_xyz": [
+      0.35,
+      0,
+      0.4
+    ],
+    "reported_joint_precision": 4,
+    "actual_xyz": [
+      0.34999245670951373,
+      -9.835067425112887e-07,
+      0.4000036294931769
+    ],
+    "position_error_m": 8.428626079827751e-06,
+    "orientation_angle_rad": 1.7355433042852407e-05,
+    "orientation_axis_errors_rad": [
+      -9.577969327481593e-06,
+      -1.3698687363026304e-06,
+      -1.4408211542713954e-05
+    ],
+    "orientation_max_axis_error_rad": 1.4408211542713954e-05
+  },
+  "state_validity": [
+    {
+      "name": "ik-planner-1",
+      "valid": true,
+      "contacts": 0,
+      "constraints": [
+        {
+          "satisfied": true,
+          "distance": 0.008521660508002323
+        },
+        {
+          "satisfied": true,
+          "distance": 0.02873201258851037
+        }
+      ]
+    },
+    {
+      "name": "ik-planner-2",
+      "valid": true,
+      "contacts": 0,
+      "constraints": [
+        {
+          "satisfied": true,
+          "distance": 0.0072407877594192465
+        },
+        {
+          "satisfied": true,
+          "distance": 0.043578721704694755
+        }
+      ]
+    },
+    {
+      "name": "ik-planner-3",
+      "valid": true,
+      "contacts": 0,
+      "constraints": [
+        {
+          "satisfied": true,
+          "distance": 0.008367787290787554
+        },
+        {
+          "satisfied": true,
+          "distance": 0.022139831689568304
+        }
+      ]
+    },
+    {
+      "name": "ik-planner-4",
+      "valid": true,
+      "contacts": 0,
+      "constraints": [
+        {
+          "satisfied": true,
+          "distance": 0.007813255692798624
+        },
+        {
+          "satisfied": true,
+          "distance": 0.028826808478715854
+        }
+      ]
+    },
+    {
+      "name": "student-ik-planner-1",
+      "valid": true,
+      "contacts": 0,
+      "constraints": [
+        {
+          "satisfied": true,
+          "distance": 0.0074806887977948155
+        },
+        {
+          "satisfied": true,
+          "distance": 0.03577225808245653
+        }
+      ]
+    },
+    {
+      "name": "student-ik-planner-2",
+      "valid": true,
+      "contacts": 0,
+      "constraints": [
+        {
+          "satisfied": true,
+          "distance": 0.007164783705665842
+        },
+        {
+          "satisfied": true,
+          "distance": 0.03937075445442595
+        }
+      ]
+    },
+    {
+      "name": "student-ik-planner-3",
+      "valid": true,
+      "contacts": 0,
+      "constraints": [
+        {
+          "satisfied": true,
+          "distance": 0.008534301381976011
+        },
+        {
+          "satisfied": true,
+          "distance": 0.024913210788057208
+        }
+      ]
+    },
+    {
+      "name": "student-ik-planner-4",
+      "valid": true,
+      "contacts": 0,
+      "constraints": [
+        {
+          "satisfied": true,
+          "distance": 0.00781374577423773
+        },
+        {
+          "satisfied": true,
+          "distance": 0.020422510667294808
+        }
+      ]
+    },
+    {
+      "name": "pose-sequence-1",
+      "valid": true,
+      "contacts": 0,
+      "constraints": [
+        {
+          "satisfied": true,
+          "distance": 0.013572537639276055
+        },
+        {
+          "satisfied": true,
+          "distance": 0.02725844135591949
+        }
+      ]
+    },
+    {
+      "name": "pose-sequence-2",
+      "valid": true,
+      "contacts": 0,
+      "constraints": [
+        {
+          "satisfied": true,
+          "distance": 0.0040789201800118255
+        },
+        {
+          "satisfied": true,
+          "distance": 0.04969897345505454
+        }
+      ]
+    },
+    {
+      "name": "pose-sequence-3",
+      "valid": true,
+      "contacts": 0,
+      "constraints": [
+        {
+          "satisfied": true,
+          "distance": 0.018885044278519465
+        },
+        {
+          "satisfied": true,
+          "distance": 0.034896142937384404
+        }
+      ]
+    }
+  ],
+  "direct_ik_repetition": {
+    "board": {
+      "runs": 10,
+      "clean_exits": 10,
+      "target_xyz": [
+        0.4,
+        0.2,
+        0.2
+      ],
+      "max_reported_fk_position_error_m": 2.449489742796959e-06,
+      "timeout_seconds": 0.1
+    },
+    "x86": {
+      "runs": 10,
+      "clean_exits": 10,
+      "target_xyz": [
+        0.4,
+        0.2,
+        0.2
+      ],
+      "max_reported_fk_position_error_m": 2.449489742796959e-06,
+      "timeout_seconds": 0.1
+    }
+  }
+}
