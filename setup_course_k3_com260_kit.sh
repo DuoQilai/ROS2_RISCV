@@ -24,10 +24,10 @@ dependencies=(
 )
 mode=${1:---help}
 case "$mode" in
-  --prepare-ch21-slam|--build-ch21-slam|--build-ch21-lvi|--build-ch21-frameworks) ;;
+  --prepare-ch21-slam|--build-ch21-slam|--build-ch21-lvi|--build-ch21-frameworks|--prepare-ch26-moveit|--build-ch26|--build-ch27) ;;
   --dry-run|--install-deps|--install-deps-ch20-ch21|--install-deps-ch24-ch25|--build|--build-ch02|--build-ch03|--build-ch04|--build-ch05|--build-ch06|--build-ch07|--build-ch08|--build-ch09|--build-ch10|--build-ch16|--build-ch17|--build-ch18|--build-ch19|--build-ch20|--build-ch21|--build-ch22|--build-ch23|--build-ch24|--build-ch25) ;;
   --help)
-    printf '%s\n' 'Usage: bash setup_course_k3_com260_kit.sh --dry-run|--install-deps|--install-deps-ch20-ch21|--install-deps-ch24-ch25|--build|--build-ch02|--build-ch03|--build-ch04|--build-ch05|--build-ch06|--build-ch07|--build-ch08|--build-ch09|--build-ch10|--build-ch16|--build-ch17|--build-ch18|--build-ch19|--build-ch20|--build-ch21|--build-ch22|--build-ch23|--build-ch24|--build-ch25|--prepare-ch21-slam|--build-ch21-slam|--build-ch21-lvi|--build-ch21-frameworks' \
+    printf '%s\n' 'Usage: bash setup_course_k3_com260_kit.sh --dry-run|--install-deps|--install-deps-ch20-ch21|--install-deps-ch24-ch25|--build|--build-ch02|--build-ch03|--build-ch04|--build-ch05|--build-ch06|--build-ch07|--build-ch08|--build-ch09|--build-ch10|--build-ch16|--build-ch17|--build-ch18|--build-ch19|--build-ch20|--build-ch21|--build-ch22|--build-ch23|--build-ch24|--build-ch25|--prepare-ch21-slam|--build-ch21-slam|--build-ch21-lvi|--build-ch21-frameworks|--prepare-ch26-moveit|--build-ch26|--build-ch27' \
       '--dry-run       Resolve chapter 1-8 dependencies without installing them.' \
       '--install-deps  Install chapter 1-8 dependencies; sudo may ask for your password.' \
       '--install-deps-ch20-ch21  Install BehaviorTree.CPP, OpenCV and Open3D dependencies.' \
@@ -52,6 +52,9 @@ case "$mode" in
       '--build-ch23    Build the one-command mapping and navigation examples.' \
       '--build-ch24    Build the arm kinematics and joint-state examples.' \
       '--build-ch25    Build the arm models, state publisher and mesh tools.' \
+      '--prepare-ch26-moveit  Extract native MoveIt dependencies in a private directory.' \
+      '--build-ch26    Build the MoveIt configuration, services and planning examples.' \
+      '--build-ch27    Build the MoveIt C++ motion and kinematics examples.' \
       '--prepare-ch21-slam  Build pinned ORB-SLAM3 dependencies in the user directory.' \
       '--build-ch21-slam    Build the C++ RGB-D node and bag trajectory evaluator.' \
       '--build-ch21-lvi     Build LVI-SAM and its private libraries for the handheld dataset.' \
@@ -70,6 +73,10 @@ dpkg --compare-versions "${VERSION_ID:-0}" ge 4.0.1 || die 'Bianbu 4.0.1 or late
 model=$(tr -d '\0' </proc/device-tree/model)
 [[ $model == *K3*Com260* ]] || die 'This installer requires a SpacemiT K3 COM260 board.'
 printf 'MODEL=%s OS=%s ROS=humble WORKSPACE=%s\n' "$model" "$VERSION_ID" "$workspace"
+
+if [[ $mode == --prepare-ch26-moveit ]]; then
+  exec bash "$root/course_support/k3_com260_kit/scripts/prepare-moveit-deps.bash"
+fi
 
 if [[ $mode == --build-ch21-lvi ]]; then
   exec bash "$root/course_support/k3_com260_kit/lvi_sam/build.bash"
@@ -230,11 +237,24 @@ if [[ $mode == --build-ch24 || $mode == --build-ch25 ]]; then
     packages=(arm_description my_arm_description arm_state_publisher mesh_tools_cpp)
   fi
 fi
+if [[ $mode == --build-ch26 || $mode == --build-ch27 ]]; then
+  workspace="$HOME/ros2_course_com260_ch26_ch27_ws"
+  workspace_marker=.com260-ch26-ch27
+  env_dir="$HOME/.config/ros2-course-com260-ch26-ch27"
+  source_root="$root/src_k3_com260_kit"
+  chapter=${mode#--build-ch}
+  packages=(xarm_ros2_arm_only xarm_moveit_config moveit_fk_ik_lab_cpp moveit_motion_lab_cpp moveit_basics_cpp moveit_planning_cpp)
+  [[ -r "$HOME/ros2_course_com260_ch26_ch27_deps/env.bash" ]] || die 'Run --prepare-ch26-moveit first.'
+fi
 sources=()
 for package in "${packages[@]}"; do
   [[ -f "$source_root/$package/package.xml" ]] || die "Missing package source: $source_root/$package; sync the chapter files first."
   sources+=("$source_root/$package")
 done
+if [[ $chapter == 26 || $chapter == 27 ]]; then
+  sources+=("$root/src/xarm_description")
+  packages+=(xarm_description)
+fi
 [[ ! -e $workspace || -f $workspace/$workspace_marker ]] || die "Refusing to reuse an unmarked workspace: $workspace"
 mkdir -p "$workspace"
 touch "$workspace/$workspace_marker"
@@ -246,12 +266,21 @@ fi
 if [[ $chapter == 10 || $chapter == 16 || $chapter == 17 || $chapter == 18 || $chapter == 19 || $chapter == 20 || $chapter == 21 || $chapter == 22 || $chapter == 23 ]]; then
   source "$HOME/ros2_course_com260_ch09_ch10_deps_ws/install/setup.bash"
 fi
+cmake_extra=()
+if [[ $chapter == 26 || $chapter == 27 ]]; then
+  source "$HOME/ros2_course_com260_ch26_ch27_deps/env.bash"
+  cmake_extra=(-DCMAKE_FIND_ROOT_PATH="$COM260_MOVEIT_ROOT" -DCMAKE_FIND_ROOT_PATH_MODE_PROGRAM=NEVER
+    -DCMAKE_FIND_ROOT_PATH_MODE_PACKAGE=BOTH -DCMAKE_FIND_ROOT_PATH_MODE_LIBRARY=BOTH -DCMAKE_FIND_ROOT_PATH_MODE_INCLUDE=BOTH
+    -Dfcl_DIR="$HOME/ros2_course_com260_ch26_ch27_deps/fcl/lib/cmake/fcl"
+    -Doctomap_DIR="$COM260_MOVEIT_ROOT/opt/ros/humble/share/octomap")
+  export CMAKE_BUILD_PARALLEL_LEVEL=2
+fi
 set -u
 cd "$workspace"
 python3 -m colcon list --base-paths "${sources[@]}"
 python3 -m colcon build --base-paths "${sources[@]}" --packages-select "${packages[@]}" \
   --executor sequential --symlink-install --event-handlers console_direct+ \
-  --cmake-args -DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+  --cmake-args -DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON "${cmake_extra[@]}"
 if [[ $chapter == 01 || $chapter == 03 ]]; then
   python3 -m colcon test --base-paths "${sources[@]}" --packages-select "${packages[@]}" \
     --event-handlers console_direct+ --return-code-on-test-failure
@@ -365,6 +394,13 @@ export CYCLONEDDS_URI='<CycloneDDS><Domain><Discovery><ParticipantIndex>auto</Pa
 if [[ -r "$HOME/.config/ros2-course-com260-ch24-ch25/dds.bash" ]]; then
   source "$HOME/.config/ros2-course-com260-ch24-ch25/dds.bash"
 fi
+EOF
+fi
+if [[ $chapter == 26 || $chapter == 27 ]]; then
+  cat >"$env_dir/env.bash" <<'EOF'
+source "$HOME/ros2_course_com260_ch26_ch27_deps/env.bash"
+source "$HOME/ros2_course_com260_ch26_ch27_ws/install/setup.bash"
+source "$HOME/.config/ros2-course-com260-ch26-ch27/dds.bash"
 EOF
 fi
 set +u

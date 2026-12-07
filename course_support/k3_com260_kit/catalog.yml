@@ -301,6 +301,30 @@ chapters:
         zh:
           lesson: https://github.com/DuoQilai/ROS2_RISCV/blob/master/teaching_docs/ch25_ROS2%E6%9C%BA%E6%A2%B0%E8%87%82%E5%BB%BA%E6%A8%A1.md
           lab: https://github.com/DuoQilai/ROS2_RISCV/blob/master/lab_manuals/ch16_lab.md
+  - id: ch26
+    title:
+      zh: MoveIt2基础
+    documents:
+      riscv:
+        zh:
+          lesson: https://github.com/DuoQilai/ROS2_RISCV/blob/master/teaching_docs_k3_com260_kit/ch26_MoveIt2%E5%9F%BA%E7%A1%80.md
+          lab: https://github.com/DuoQilai/ROS2_RISCV/blob/master/lab_manuals_k3_com260_kit/ch17_lab.md
+      x86:
+        zh:
+          lesson: https://github.com/DuoQilai/ROS2_RISCV/blob/master/teaching_docs/ch26_MoveIt2%E5%9F%BA%E7%A1%80.md
+          lab: https://github.com/DuoQilai/ROS2_RISCV/blob/master/lab_manuals/ch17_lab.md
+  - id: ch27
+    title:
+      zh: MoveIt2 C++规划
+    documents:
+      riscv:
+        zh:
+          lesson: https://github.com/DuoQilai/ROS2_RISCV/blob/master/teaching_docs_k3_com260_kit/ch27_MoveIt2_C%2B%2B%E8%A7%84%E5%88%92.md
+          lab: https://github.com/DuoQilai/ROS2_RISCV/blob/master/lab_manuals_k3_com260_kit/ch17_lab.md
+      x86:
+        zh:
+          lesson: https://github.com/DuoQilai/ROS2_RISCV/blob/master/teaching_docs/ch27_MoveIt2_Python%E8%A7%84%E5%88%92.md
+          lab: https://github.com/DuoQilai/ROS2_RISCV/blob/master/lab_manuals/ch17_lab.md
 introduction_source: https://github.com/DuoQilai/ROS2_RISCV/blob/master/README.md
 editions:
   riscv:

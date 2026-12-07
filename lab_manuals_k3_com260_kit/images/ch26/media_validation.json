@@ -1,0 +1,628 @@
+{
+  "validation": "full decode and keyframe inspection",
+  "date": "2026-11-27",
+  "files": [
+    {
+      "file": "student-config-demo.png",
+      "media_type": "image",
+      "sha256": "b9ced1399f523551300faf6de7afd0a77ff1323ae4100b2d84d704042d51e7ee",
+      "bytes": 235058,
+      "streams": [
+        {
+          "codec_name": "png",
+          "width": 1280,
+          "height": 780,
+          "r_frame_rate": "25/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass",
+      "source": {
+        "run_id": "20261127-ch26-student-demo-final",
+        "original_file": "ch26-student-plan-execute.mp4",
+        "original_sha256": "451a0ff6e9ebb23a6589021d86d3a189e4df86766a6f2d4d19b9dddf2ffef3e1",
+        "capture_start_utc": "2026-11-27T06:54:52.816305+00:00",
+        "clip_start_seconds": 24,
+        "clip_end_seconds": 24,
+        "playback_speed": 1.0
+      },
+      "content_check": "Generated MoveIt configuration demo with xarm group, Home goal and Executed status."
+    },
+    {
+      "file": "student-config-demo.mp4",
+      "media_type": "video",
+      "sha256": "30cffa94f047fd224b3219d62e1e91bd4c5903dba4f239a06ee1fc197c3c7dee",
+      "bytes": 991786,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 780,
+          "r_frame_rate": "12/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass",
+      "source": {
+        "run_id": "20261127-ch26-student-demo-final",
+        "original_file": "ch26-student-plan-execute.mp4",
+        "original_sha256": "451a0ff6e9ebb23a6589021d86d3a189e4df86766a6f2d4d19b9dddf2ffef3e1",
+        "capture_start_utc": "2026-11-27T06:54:52.816305+00:00",
+        "clip_start_seconds": 8,
+        "clip_end_seconds": 100,
+        "playback_speed": 1.0
+      },
+      "duration_seconds": 92.0,
+      "content_check": "Continuous generated-package demo: Home Plan and Execute, followed by vertical Plan & Execute."
+    },
+    {
+      "file": "rviz-vertical.png",
+      "media_type": "image",
+      "sha256": "387d0c963e8212c578eff937da762be96ede6e5406775cf2dc53139009b19ad4",
+      "bytes": 292976,
+      "streams": [
+        {
+          "codec_name": "png",
+          "width": 1280,
+          "height": 780,
+          "r_frame_rate": "25/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass",
+      "source": {
+        "run_id": "20261127-ch26-gui-fixed",
+        "original_file": "ch26-rviz-planning.mp4",
+        "original_sha256": "535fab6c1cb2d9287f8ee649c33b603da9fca63ebd2aa5241b15c4e310c0754d",
+        "capture_start_utc": "2026-11-27T07:11:45.794182+00:00",
+        "clip_start_seconds": 18,
+        "clip_end_seconds": 18,
+        "playback_speed": 1.0
+      },
+      "content_check": "Gray current-state robot moving toward the stationary orange vertical goal."
+    },
+    {
+      "file": "rviz-vertical.gif",
+      "media_type": "animation",
+      "sha256": "79cb3f0b567f52922ba8df8cc90c843f504b4c179c795313c1e6de854491fd58",
+      "bytes": 1488782,
+      "streams": [
+        {
+          "codec_name": "gif",
+          "width": 960,
+          "height": 585,
+          "r_frame_rate": "12/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass",
+      "source": {
+        "run_id": "20261127-ch26-gui-fixed",
+        "original_file": "ch26-rviz-planning.mp4",
+        "original_sha256": "535fab6c1cb2d9287f8ee649c33b603da9fca63ebd2aa5241b15c4e310c0754d",
+        "capture_start_utc": "2026-11-27T07:11:45.794182+00:00",
+        "clip_start_seconds": 10,
+        "clip_end_seconds": 26,
+        "playback_speed": 1.0
+      },
+      "duration_seconds": 16.0,
+      "content_check": "Original-speed complete Home-to-vertical motion of the gray current-state robot."
+    },
+    {
+      "file": "rviz-current-state.png",
+      "media_type": "image",
+      "sha256": "52593eef298d1308f301becceb96892076025da3d41ef6807afb572d1de51820",
+      "bytes": 263594,
+      "streams": [
+        {
+          "codec_name": "png",
+          "width": 1280,
+          "height": 780,
+          "r_frame_rate": "25/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass",
+      "source": {
+        "run_id": "20261127-ch26-gui-fixed",
+        "original_file": "ch26-rviz-planning.mp4",
+        "original_sha256": "535fab6c1cb2d9287f8ee649c33b603da9fca63ebd2aa5241b15c4e310c0754d",
+        "capture_start_utc": "2026-11-27T07:11:45.794182+00:00",
+        "clip_start_seconds": 106,
+        "clip_end_seconds": 106,
+        "playback_speed": 1.0
+      },
+      "content_check": "Gray current-state robot with query-goal and trajectory overlays hidden."
+    },
+    {
+      "file": "rviz-vertical.mp4",
+      "media_type": "video",
+      "sha256": "b9820d52728a3679b85ce1bb2d8f800df5d1fbb5e707c5f245145c34eaf2a59c",
+      "bytes": 284422,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 780,
+          "r_frame_rate": "12/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass",
+      "source": {
+        "run_id": "20261127-ch26-gui-fixed",
+        "original_file": "ch26-rviz-planning.mp4",
+        "original_sha256": "535fab6c1cb2d9287f8ee649c33b603da9fca63ebd2aa5241b15c4e310c0754d",
+        "capture_start_utc": "2026-11-27T07:11:45.794182+00:00",
+        "clip_start_seconds": 4,
+        "clip_end_seconds": 28,
+        "playback_speed": 1.0
+      },
+      "duration_seconds": 24.0,
+      "content_check": "Continuous vertical goal selection, Plan & Execute, gray robot motion and Executed status."
+    },
+    {
+      "file": "planner-comparison.png",
+      "media_type": "image",
+      "sha256": "3dd44de8bdbeca2c2ff31f06f6bb4042a8ce7f5f6348c76bd8092f3bc2f3f1e6",
+      "bytes": 265318,
+      "streams": [
+        {
+          "codec_name": "png",
+          "width": 1280,
+          "height": 780,
+          "r_frame_rate": "25/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass",
+      "source": {
+        "run_id": "ch2627-final-matrix-20261127-01",
+        "original_file": "ch26-planners.mp4",
+        "original_sha256": "3a598471c703aca0aeba3d7a7f95e63e908211ed8f1a686bad8d1749cf78890e",
+        "capture_start_utc": "2026-11-27T07:22:54.371415+00:00",
+        "clip_start_seconds": 116,
+        "clip_end_seconds": 116,
+        "playback_speed": 1.0
+      },
+      "content_check": "Gray current-state robot after the RRTstar target motion completed."
+    },
+    {
+      "file": "planner-comparison.gif",
+      "media_type": "animation",
+      "sha256": "6556aefb7b7f933c059d9409e96a41ea29703fe31caa699c62976d3597e905dc",
+      "bytes": 1164500,
+      "streams": [
+        {
+          "codec_name": "gif",
+          "width": 960,
+          "height": 585,
+          "r_frame_rate": "12/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass",
+      "source": {
+        "run_id": "ch2627-final-matrix-20261127-01",
+        "original_file": "ch26-planners.mp4",
+        "original_sha256": "3a598471c703aca0aeba3d7a7f95e63e908211ed8f1a686bad8d1749cf78890e",
+        "capture_start_utc": "2026-11-27T07:22:54.371415+00:00",
+        "clip_start_seconds": 97,
+        "clip_end_seconds": 117,
+        "playback_speed": 1.0
+      },
+      "content_check": "Original-speed RRTstar target motion excerpt; gray robot shows joint feedback.",
+      "duration_seconds": 20.0
+    },
+    {
+      "file": "planner-comparison.mp4",
+      "media_type": "video",
+      "sha256": "998f0160888772636d4c2f94382abb8836d01da349611652e7e718790f078834",
+      "bytes": 698789,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 780,
+          "r_frame_rate": "12/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass",
+      "source": {
+        "run_id": "ch2627-final-matrix-20261127-01",
+        "original_file": "ch26-planners.mp4",
+        "original_sha256": "3a598471c703aca0aeba3d7a7f95e63e908211ed8f1a686bad8d1749cf78890e",
+        "capture_start_utc": "2026-11-27T07:22:54.371415+00:00",
+        "clip_start_seconds": 26,
+        "clip_end_seconds": 118,
+        "playback_speed": 1.0
+      },
+      "content_check": "Continuous C++ planner_compare run: three planner target motions and two returns to the saved start.",
+      "duration_seconds": 92.0
+    },
+    {
+      "file": "planner-comparison.cast",
+      "media_type": "terminal_recording",
+      "sha256": "6a97c9186563d4efedd446461f66ad1aad6d23d3fd11b769731e449ec858264b",
+      "bytes": 7580,
+      "format": "asciicast v3",
+      "exit": 0,
+      "timestamp": 1795764197,
+      "duration_seconds": 93.703,
+      "terminal": {
+        "cols": 140,
+        "rows": 42
+      },
+      "source": {
+        "run_id": "ch2627-final-matrix-20261127-01",
+        "original_file": "ch26-planners-2.cast",
+        "original_sha256": "6a97c9186563d4efedd446461f66ad1aad6d23d3fd11b769731e449ec858264b",
+        "clip_start_seconds": 0,
+        "clip_end_seconds": 93.703,
+        "playback_speed": 1.0
+      },
+      "content_check": "Live SSH terminal recording with three successful planner results, five successful executions and clean process exit."
+    },
+    {
+      "file": "random-goal-planning.mp4",
+      "media_type": "video",
+      "sha256": "957f7e0453c8b9886f8e0313c091eb88a5d64ebe2e36e8f8208585fd8cd1330b",
+      "bytes": 252575,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 780,
+          "r_frame_rate": "12/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass",
+      "source": {
+        "run_id": "20261127-ch26-interactive-final",
+        "original_file": "interactive.mp4",
+        "original_sha256": "8f7e1a305cccae1e86fc65b27c9f1c3ce84880319ff6b0d9de7159d4b3a48592",
+        "capture_start_utc": "2026-11-27T08:06:16.110105+00:00",
+        "clip_start_seconds": 116,
+        "clip_end_seconds": 142,
+        "playback_speed": 1.0
+      },
+      "content_check": "Continuous random-valid goal selection, successful Plan animation and Joints target-angle inspection; controller joint feedback stays stationary during this planning-only demonstration.",
+      "duration_seconds": 26.0
+    },
+    {
+      "file": "random-goal-joints.png",
+      "media_type": "image",
+      "sha256": "b0b01d0a535d080da4cc49d063575c1adaafa80f8c3e2fa343d1735be8d151f6",
+      "bytes": 266296,
+      "streams": [
+        {
+          "codec_name": "png",
+          "width": 1280,
+          "height": 780,
+          "r_frame_rate": "25/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass",
+      "source": {
+        "run_id": "20261127-ch26-interactive-final",
+        "original_file": "interactive.mp4",
+        "original_sha256": "8f7e1a305cccae1e86fc65b27c9f1c3ce84880319ff6b0d9de7159d4b3a48592",
+        "capture_start_utc": "2026-11-27T08:06:16.110105+00:00",
+        "clip_start_seconds": 132,
+        "clip_end_seconds": 132,
+        "playback_speed": 1.0
+      },
+      "content_check": "Joints panel displays goal-state joint values in degrees: 20, -108, -37, -93, 121, -61; orange goal robot differs from stationary current-state robot."
+    },
+    {
+      "file": "box-plan-execute.mp4",
+      "media_type": "video",
+      "sha256": "24d1be893d0b7378570d8a7b549658bd133cf702d9c8a2bb68e9e435b0f29b07",
+      "bytes": 197842,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 780,
+          "r_frame_rate": "12/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass",
+      "source": {
+        "run_id": "20261127-ch26-box-final",
+        "original_file": "box.mp4",
+        "original_sha256": "779dabe49dc2dd5e88a1d82a46b1a3de48bdd5aabef9aa57a2666b9e785f9559",
+        "capture_start_utc": "2026-11-27T08:16:12.315835+00:00",
+        "clip_start_seconds": 144,
+        "clip_end_seconds": 164,
+        "playback_speed": 1.0
+      },
+      "content_check": "Continuous Joints goal inspection, Plan, Execute and successful completion with the green box present; actual joint feedback changes by up to 0.834518 rad.",
+      "duration_seconds": 20.0
+    },
+    {
+      "file": "box-plan-execute.png",
+      "media_type": "image",
+      "sha256": "399e1f8b7909c8418a70485cc0dd0a34e13ded6f0c13b8a040edc915b0a6e6f1",
+      "bytes": 294278,
+      "streams": [
+        {
+          "codec_name": "png",
+          "width": 1280,
+          "height": 780,
+          "r_frame_rate": "25/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass",
+      "source": {
+        "run_id": "20261127-ch26-box-final",
+        "original_file": "box.mp4",
+        "original_sha256": "779dabe49dc2dd5e88a1d82a46b1a3de48bdd5aabef9aa57a2666b9e785f9559",
+        "capture_start_utc": "2026-11-27T08:16:12.315835+00:00",
+        "clip_start_seconds": 158,
+        "clip_end_seconds": 158,
+        "playback_speed": 1.0
+      },
+      "content_check": "Current-state robot moves above the green box toward the orange goal during controller execution."
+    },
+    {
+      "file": "box-plan-execute.gif",
+      "media_type": "animation",
+      "sha256": "20e0e6b194031d246cf6c59b3548e1d2999d9a1b93a76d58d2659bce648be50e",
+      "bytes": 909360,
+      "streams": [
+        {
+          "codec_name": "gif",
+          "width": 960,
+          "height": 585,
+          "r_frame_rate": "12/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass",
+      "source": {
+        "run_id": "20261127-ch26-box-final",
+        "original_file": "box.mp4",
+        "original_sha256": "779dabe49dc2dd5e88a1d82a46b1a3de48bdd5aabef9aa57a2666b9e785f9559",
+        "capture_start_utc": "2026-11-27T08:16:12.315835+00:00",
+        "clip_start_seconds": 155,
+        "clip_end_seconds": 163,
+        "playback_speed": 1.0
+      },
+      "content_check": "Original-speed complete execution with the green box present; current-state robot moves to the goal beyond the box.",
+      "duration_seconds": 8.0
+    },
+    {
+      "file": "rviz-drag-execute.mp4",
+      "media_type": "video",
+      "sha256": "39a8391d6b6c88234c412d307960d7c5c4123e65e8c17d0d09e9916be6a12f8a",
+      "bytes": 766632,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 780,
+          "r_frame_rate": "12/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass",
+      "source": {
+        "run_id": "20261127-ch26-box-final",
+        "original_file": "box.mp4",
+        "original_sha256": "779dabe49dc2dd5e88a1d82a46b1a3de48bdd5aabef9aa57a2666b9e785f9559",
+        "capture_start_utc": "2026-11-27T08:16:12.315835+00:00",
+        "clip_start_seconds": 230,
+        "clip_end_seconds": 389,
+        "playback_speed": 1.0
+      },
+      "content_check": "The marker accepted an intermediate drag pose, followed by Plan and Execute. Actual joint feedback and independent FK confirm about 7.5 mm end-effector displacement. The final mouse-release pose was not accepted.",
+      "duration_seconds": 159.0
+    },
+    {
+      "file": "rviz-drag-execute.png",
+      "media_type": "image",
+      "sha256": "79be72b13933c806bab05aea8817cd3fa566cd4a299f932a6e02b89e5d6ec707",
+      "bytes": 288090,
+      "streams": [
+        {
+          "codec_name": "png",
+          "width": 1280,
+          "height": 780,
+          "r_frame_rate": "25/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass",
+      "source": {
+        "run_id": "20261127-ch26-box-final",
+        "original_file": "box.mp4",
+        "original_sha256": "779dabe49dc2dd5e88a1d82a46b1a3de48bdd5aabef9aa57a2666b9e785f9559",
+        "capture_start_utc": "2026-11-27T08:16:12.315835+00:00",
+        "clip_start_seconds": 385,
+        "clip_end_seconds": 385,
+        "playback_speed": 1.0
+      },
+      "content_check": "The marker accepted an intermediate drag pose, followed by Plan and Execute. Actual joint feedback and independent FK confirm about 7.5 mm end-effector displacement. The final mouse-release pose was not accepted."
+    },
+    {
+      "file": "gazebo-joint-target.mp4",
+      "media_type": "video",
+      "sha256": "e4023765e53baad13e62a42284510a630f03cdcb906fca7224729186fc8d1363",
+      "bytes": 210324,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 780,
+          "r_frame_rate": "12/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass",
+      "source": {
+        "run_id": "20261127-ch26-gazebo-fixed",
+        "original_file": "gazebo.mp4",
+        "original_sha256": "760b4f73113844351660d40127f8be055ca8689d3780fcf3a1bca44ee84ce251",
+        "capture_start_utc": "2026-11-27T08:28:01.985272+00:00",
+        "clip_start_seconds": 18,
+        "clip_end_seconds": 38,
+        "playback_speed": 1.0
+      },
+      "content_check": "The Gazebo arm moves from Home to the original joint target [0, 0.5, -0.5, 0, 0, 0]. COM260 move_group_demo reports successful execution and exits normally; actual final joint feedback differs from the target by at most 9.77e-5 rad.",
+      "duration_seconds": 20.0
+    },
+    {
+      "file": "gazebo-joint-target.gif",
+      "media_type": "animation",
+      "sha256": "902d02950952004c2267bacab9076bae45fd61ac6136dd57f2d35db0bf46e3d4",
+      "bytes": 1496040,
+      "streams": [
+        {
+          "codec_name": "gif",
+          "width": 960,
+          "height": 585,
+          "r_frame_rate": "12/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass",
+      "source": {
+        "run_id": "20261127-ch26-gazebo-fixed",
+        "original_file": "gazebo.mp4",
+        "original_sha256": "760b4f73113844351660d40127f8be055ca8689d3780fcf3a1bca44ee84ce251",
+        "capture_start_utc": "2026-11-27T08:28:01.985272+00:00",
+        "clip_start_seconds": 20,
+        "clip_end_seconds": 36,
+        "playback_speed": 1.0
+      },
+      "content_check": "The Gazebo arm moves from Home to the original joint target [0, 0.5, -0.5, 0, 0, 0]. COM260 move_group_demo reports successful execution and exits normally; actual final joint feedback differs from the target by at most 9.77e-5 rad.",
+      "duration_seconds": 16.0
+    },
+    {
+      "file": "gazebo-joint-target.png",
+      "media_type": "image",
+      "sha256": "a6e2e0fd849f4c5aa322abdb402352ea995e3d166c2e74424583e34e617994b7",
+      "bytes": 372270,
+      "streams": [
+        {
+          "codec_name": "png",
+          "width": 1280,
+          "height": 780,
+          "r_frame_rate": "25/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass",
+      "source": {
+        "run_id": "20261127-ch26-gazebo-fixed",
+        "original_file": "gazebo.mp4",
+        "original_sha256": "760b4f73113844351660d40127f8be055ca8689d3780fcf3a1bca44ee84ce251",
+        "capture_start_utc": "2026-11-27T08:28:01.985272+00:00",
+        "clip_start_seconds": 35.5,
+        "clip_end_seconds": 35.5,
+        "playback_speed": 1.0
+      },
+      "content_check": "The Gazebo arm moves from Home to the original joint target [0, 0.5, -0.5, 0, 0, 0]. COM260 move_group_demo reports successful execution and exits normally; actual final joint feedback differs from the target by at most 9.77e-5 rad."
+    },
+    {
+      "file": "ik-service.png",
+      "sha256": "4546b36f2d03fbe32e86dffe99adb15fd968067719a01dd6ef8200f94b9960fb",
+      "bytes": 53421,
+      "source": {
+        "run_id": "ch2627-ik-adapted-motion-20261127",
+        "original_file": "ik-services-2.cast",
+        "original_sha256": "aab3f85b91c09c2c5cb4cb7c8c106c6dcc7f8430fd6d3158096991e38f8d9f47",
+        "clip_start_seconds": 4.913,
+        "clip_end_seconds": 6.127000000000001,
+        "playback_speed": 1,
+        "rendering": "Original terminal recording rendered with agg; calculation only, no robot motion."
+      },
+      "media_type": "image",
+      "streams": [
+        {
+          "codec_name": "png",
+          "width": 1198,
+          "height": 334,
+          "r_frame_rate": "25/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass"
+    },
+    {
+      "file": "ik-service.gif",
+      "sha256": "de6fe96beff50f4b3ca3e359bfae98ea092915b2dc59f6d8db3726afc21c2775",
+      "bytes": 11542,
+      "source": {
+        "run_id": "ch2627-ik-adapted-motion-20261127",
+        "original_file": "ik-services-2.cast",
+        "original_sha256": "aab3f85b91c09c2c5cb4cb7c8c106c6dcc7f8430fd6d3158096991e38f8d9f47",
+        "clip_start_seconds": 4.913,
+        "clip_end_seconds": 6.127000000000001,
+        "playback_speed": 1,
+        "rendering": "Original terminal recording rendered with agg; calculation only, no robot motion."
+      },
+      "media_type": "animation",
+      "streams": [
+        {
+          "codec_name": "gif",
+          "width": 1197,
+          "height": 333,
+          "r_frame_rate": "20/3"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass",
+      "duration_seconds": 4.1
+    },
+    {
+      "file": "ik-service.mp4",
+      "sha256": "266187b6b4663e8d72c8a224515e2801f20156d9203642e985a003b6145a5e94",
+      "bytes": 17041,
+      "source": {
+        "run_id": "ch2627-ik-adapted-motion-20261127",
+        "original_file": "ik-services-2.cast",
+        "original_sha256": "aab3f85b91c09c2c5cb4cb7c8c106c6dcc7f8430fd6d3158096991e38f8d9f47",
+        "clip_start_seconds": 4.913,
+        "clip_end_seconds": 6.127000000000001,
+        "playback_speed": 1,
+        "rendering": "Original terminal recording rendered with agg; calculation only, no robot motion."
+      },
+      "media_type": "video",
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1198,
+          "height": 334,
+          "r_frame_rate": "12/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass",
+      "duration_seconds": 4.083333
+    },
+    {
+      "file": "ik-service.cast",
+      "sha256": "aab3f85b91c09c2c5cb4cb7c8c106c6dcc7f8430fd6d3158096991e38f8d9f47",
+      "bytes": 1870,
+      "source": {
+        "run_id": "ch2627-ik-adapted-motion-20261127",
+        "original_file": "ik-services-2.cast",
+        "original_sha256": "aab3f85b91c09c2c5cb4cb7c8c106c6dcc7f8430fd6d3158096991e38f8d9f47",
+        "clip_start_seconds": 4.913,
+        "clip_end_seconds": 6.127000000000001,
+        "playback_speed": 1,
+        "rendering": "Original terminal recording rendered with agg; calculation only, no robot motion."
+      },
+      "media_type": "terminal",
+      "version": 3,
+      "exit_code": 0
+    }
+  ]
+}

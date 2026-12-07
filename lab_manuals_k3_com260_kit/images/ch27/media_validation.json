@@ -1,0 +1,1034 @@
+{
+  "validation": "full decode and keyframe inspection",
+  "date": "2026-11-27",
+  "files": [
+    {
+      "file": "fk-demo.mp4",
+      "media_type": "video",
+      "sha256": "12db464049abd553dfc57febd058f6dd296f309882e558bf5679e732fb293beb",
+      "bytes": 1115589,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 780,
+          "r_frame_rate": "12/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass",
+      "source": {
+        "run_id": "ch2627-final-matrix-20261127-01",
+        "original_file": "lab17-reference.mp4",
+        "original_sha256": "b79098ddff9b4ad93da288d65081fb9fb554e7eea5943e0278ed2c69663ed0da",
+        "capture_start_utc": "2026-11-27T07:25:52.796681+00:00",
+        "clip_start_seconds": 4.438251,
+        "clip_end_seconds": 140.026994,
+        "playback_speed": 1.0
+      },
+      "content_check": "Continuous C++ fk_demo sequence: zero joint target, original joint target, gripper open, gripper close, then Home; gray current-state robot shown.",
+      "duration_seconds": 135.583333
+    },
+    {
+      "file": "fk-demo.png",
+      "media_type": "image",
+      "sha256": "f1695b39750f730f5b4060ba99f8c12493a02bb8cd3d38882b38e813d092c301",
+      "bytes": 266341,
+      "streams": [
+        {
+          "codec_name": "png",
+          "width": 1280,
+          "height": 780,
+          "r_frame_rate": "25/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass",
+      "source": {
+        "run_id": "ch2627-final-matrix-20261127-01",
+        "original_file": "lab17-reference.mp4",
+        "original_sha256": "b79098ddff9b4ad93da288d65081fb9fb554e7eea5943e0278ed2c69663ed0da",
+        "capture_start_utc": "2026-11-27T07:25:52.796681+00:00",
+        "clip_start_seconds": 79.8,
+        "clip_end_seconds": 79.8,
+        "playback_speed": 1.0
+      },
+      "content_check": "Current-state robot at the original six-joint target with the gripper open."
+    },
+    {
+      "file": "ik-demo.mp4",
+      "media_type": "video",
+      "sha256": "a1e657b9b91f45431612e3d45e28a0906647f4bd427c297b1b93872a540cd6f7",
+      "bytes": 914853,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 780,
+          "r_frame_rate": "12/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass",
+      "source": {
+        "run_id": "ch2627-final-matrix-20261127-01",
+        "original_file": "lab17-reference.mp4",
+        "original_sha256": "b79098ddff9b4ad93da288d65081fb9fb554e7eea5943e0278ed2c69663ed0da",
+        "capture_start_utc": "2026-11-27T07:25:52.796681+00:00",
+        "clip_start_seconds": 140.028148,
+        "clip_end_seconds": 240.498947,
+        "playback_speed": 1.0
+      },
+      "content_check": "Continuous C++ ik_demo sequence: Home, (0.3, 0.1, 0.25), (0.35, 0.1, 0.25), then Home; both pose targets use RPY (0, pi/2, 0).",
+      "duration_seconds": 100.416667
+    },
+    {
+      "file": "ik-demo.png",
+      "media_type": "image",
+      "sha256": "48a2e1404dfba4118263775ea46f2c9632c566e898d860554a6d65a622da5d4b",
+      "bytes": 260639,
+      "streams": [
+        {
+          "codec_name": "png",
+          "width": 1280,
+          "height": 780,
+          "r_frame_rate": "25/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass",
+      "source": {
+        "run_id": "ch2627-final-matrix-20261127-01",
+        "original_file": "lab17-reference.mp4",
+        "original_sha256": "b79098ddff9b4ad93da288d65081fb9fb554e7eea5943e0278ed2c69663ed0da",
+        "capture_start_utc": "2026-11-27T07:25:52.796681+00:00",
+        "clip_start_seconds": 194.5,
+        "clip_end_seconds": 194.5,
+        "playback_speed": 1.0
+      },
+      "content_check": "Current-state robot at the second IK target (0.35, 0.1, 0.25)."
+    },
+    {
+      "file": "fk-ik-exercise.mp4",
+      "media_type": "video",
+      "sha256": "6b0335fe0e035f6a42af89b29710d32239ec61ce9281080e395e3ef27d4dd924",
+      "bytes": 1401783,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 780,
+          "r_frame_rate": "12/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass",
+      "source": {
+        "run_id": "ch2627-final-matrix-20261127-01",
+        "original_file": "lab17-reference.mp4",
+        "original_sha256": "b79098ddff9b4ad93da288d65081fb9fb554e7eea5943e0278ed2c69663ed0da",
+        "capture_start_utc": "2026-11-27T07:25:52.796681+00:00",
+        "clip_start_seconds": 240.500046,
+        "clip_end_seconds": 403.864756,
+        "playback_speed": 1.0
+      },
+      "content_check": "Continuous C++ fk_ik_exercise sequence: original pose target, original six-joint target, then Home.",
+      "duration_seconds": 163.333333
+    },
+    {
+      "file": "fk-ik-exercise.png",
+      "media_type": "image",
+      "sha256": "d8faa3c72f221337de4974abed32fb5ac8fedf78575d199461495d4ba7846f02",
+      "bytes": 255906,
+      "streams": [
+        {
+          "codec_name": "png",
+          "width": 1280,
+          "height": 780,
+          "r_frame_rate": "25/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass",
+      "source": {
+        "run_id": "ch2627-final-matrix-20261127-01",
+        "original_file": "lab17-reference.mp4",
+        "original_sha256": "b79098ddff9b4ad93da288d65081fb9fb554e7eea5943e0278ed2c69663ed0da",
+        "capture_start_utc": "2026-11-27T07:25:52.796681+00:00",
+        "clip_start_seconds": 357.4,
+        "clip_end_seconds": 357.4,
+        "playback_speed": 1.0
+      },
+      "content_check": "Current-state robot at the original six-joint target after completing the pose target."
+    },
+    {
+      "file": "rectangle-exercise.mp4",
+      "media_type": "video",
+      "sha256": "df38eea822ee9191cab5502990abf4192f5c5aafcd1e28c7d4ceec254d5a9a93",
+      "bytes": 1021411,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 780,
+          "r_frame_rate": "12/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass",
+      "source": {
+        "run_id": "ch2627-final-matrix-20261127-01",
+        "original_file": "lab17-reference.mp4",
+        "original_sha256": "b79098ddff9b4ad93da288d65081fb9fb554e7eea5943e0278ed2c69663ed0da",
+        "capture_start_utc": "2026-11-27T07:25:52.796681+00:00",
+        "clip_start_seconds": 403.866112,
+        "clip_end_seconds": 520.390839,
+        "playback_speed": 1.0
+      },
+      "content_check": "Continuous C++ rectangle_exercise sequence: Home, original start pose, complete 0.12 m by 0.20 m Cartesian rectangle, then Home; Cartesian fraction is 1.",
+      "duration_seconds": 116.5
+    },
+    {
+      "file": "rectangle-exercise.png",
+      "media_type": "image",
+      "sha256": "e6b5991676acc54eeaf7fd993ab2146c3576829bf511c113930e692ee33ccaee",
+      "bytes": 275794,
+      "streams": [
+        {
+          "codec_name": "png",
+          "width": 1280,
+          "height": 780,
+          "r_frame_rate": "25/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass",
+      "source": {
+        "run_id": "ch2627-final-matrix-20261127-01",
+        "original_file": "lab17-reference.mp4",
+        "original_sha256": "b79098ddff9b4ad93da288d65081fb9fb554e7eea5943e0278ed2c69663ed0da",
+        "capture_start_utc": "2026-11-27T07:25:52.796681+00:00",
+        "clip_start_seconds": 470.3,
+        "clip_end_seconds": 470.3,
+        "playback_speed": 1.0
+      },
+      "content_check": "Current-state robot moving along the lower edge of the Cartesian rectangle."
+    },
+    {
+      "file": "ik-demo.gif",
+      "media_type": "animation",
+      "sha256": "311cb6a740bc80e0e9f3ca384d6a65caf37ac15cdea2b28a5a7e29c0774dc3b2",
+      "bytes": 1127191,
+      "streams": [
+        {
+          "codec_name": "gif",
+          "width": 960,
+          "height": 585,
+          "r_frame_rate": "12/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass",
+      "source": {
+        "run_id": "ch2627-final-matrix-20261127-01",
+        "original_file": "lab17-reference.mp4",
+        "original_sha256": "b79098ddff9b4ad93da288d65081fb9fb554e7eea5943e0278ed2c69663ed0da",
+        "capture_start_utc": "2026-11-27T07:25:52.796681+00:00",
+        "clip_start_seconds": 180.0,
+        "clip_end_seconds": 195.0,
+        "playback_speed": 1.0
+      },
+      "content_check": "Original-speed excerpt from the end of the first IK target through the complete motion to the second target.",
+      "duration_seconds": 15.0
+    },
+    {
+      "file": "rectangle-exercise.gif",
+      "media_type": "animation",
+      "sha256": "0ba668be26fdcb0b82e1adb632f8e8d6fc55a6f2659ea4983ab893e0dec112c3",
+      "bytes": 1150024,
+      "streams": [
+        {
+          "codec_name": "gif",
+          "width": 960,
+          "height": 585,
+          "r_frame_rate": "12/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass",
+      "source": {
+        "run_id": "ch2627-final-matrix-20261127-01",
+        "original_file": "lab17-reference.mp4",
+        "original_sha256": "b79098ddff9b4ad93da288d65081fb9fb554e7eea5943e0278ed2c69663ed0da",
+        "capture_start_utc": "2026-11-27T07:25:52.796681+00:00",
+        "clip_start_seconds": 461.3,
+        "clip_end_seconds": 476.3,
+        "playback_speed": 1.0
+      },
+      "content_check": "Original-speed excerpt including the complete Cartesian rectangle execution.",
+      "duration_seconds": 15.0
+    },
+    {
+      "file": "fk-ik-reference.cast",
+      "media_type": "terminal_recording",
+      "sha256": "71aa80af66b8d23ea81b4d990c0c14870e541149cce6cabfa9f8893614b3406a",
+      "bytes": 22722,
+      "format": "asciicast v3",
+      "exit_code": 0,
+      "duration_seconds": 520.989,
+      "terminal": {
+        "cols": 140,
+        "rows": 42
+      },
+      "decode": "pass",
+      "source": {
+        "run_id": "ch2627-final-matrix-20261127-01",
+        "original_file": "lab17-reference-1.cast",
+        "original_sha256": "71aa80af66b8d23ea81b4d990c0c14870e541149cce6cabfa9f8893614b3406a",
+        "clip_start_seconds": 0,
+        "clip_end_seconds": 520.989,
+        "playback_speed": 1.0
+      },
+      "content_check": "Actual COM260 SSH terminal capture of all four reference programs, with 16 successful executions and four clean child exits."
+    },
+    {
+      "file": "student-joint-space.mp4",
+      "media_type": "video",
+      "sha256": "a163a3cb1485b1509662f9717cff20c34d1fc365414b0e2e4c07c298f6b1e8ca",
+      "bytes": 226063,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 780,
+          "r_frame_rate": "12/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass",
+      "source": {
+        "run_id": "ch2627-final-matrix-20261127-01",
+        "original_file": "lab17-motion-student.mp4",
+        "original_sha256": "7c80ac3830a237688b36e414670e1e7700e230a9128cfe36ad333054ce20426e",
+        "capture_start_utc": "2026-11-27T07:41:15.279449+00:00",
+        "clip_start_seconds": 47.5,
+        "clip_end_seconds": 64.0,
+        "playback_speed": 1.0
+      },
+      "content_check": "Continuous original-speed excerpt of the student joint-space planner moving from its second nonzero joint target to its third, complete motion.",
+      "duration_seconds": 16.5
+    },
+    {
+      "file": "student-joint-space.png",
+      "media_type": "image",
+      "sha256": "dc7c0f1ab4bfb97e132833202bc2a810ce892f9687e3ccb5d72f67827203bf73",
+      "bytes": 264884,
+      "streams": [
+        {
+          "codec_name": "png",
+          "width": 1280,
+          "height": 780,
+          "r_frame_rate": "25/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass",
+      "source": {
+        "run_id": "ch2627-final-matrix-20261127-01",
+        "original_file": "lab17-motion-student.mp4",
+        "original_sha256": "7c80ac3830a237688b36e414670e1e7700e230a9128cfe36ad333054ce20426e",
+        "capture_start_utc": "2026-11-27T07:41:15.279449+00:00",
+        "clip_start_seconds": 63.7,
+        "clip_end_seconds": 63.7,
+        "playback_speed": 1.0
+      },
+      "content_check": "Student joint-space planner at its third nonzero joint target [0, -1.2, 1, -0.5, 0.3, 0]."
+    },
+    {
+      "file": "student-velocity.mp4",
+      "media_type": "video",
+      "sha256": "0f75102a21a8cd0e86f227da503e53106be192cd29187926777a222bacee0da1",
+      "bytes": 353208,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 780,
+          "r_frame_rate": "12/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass",
+      "source": {
+        "run_id": "ch2627-final-matrix-20261127-01",
+        "original_file": "lab17-motion-student.mp4",
+        "original_sha256": "7c80ac3830a237688b36e414670e1e7700e230a9128cfe36ad333054ce20426e",
+        "capture_start_utc": "2026-11-27T07:41:15.279449+00:00",
+        "clip_start_seconds": 249.301763,
+        "clip_end_seconds": 275.845118,
+        "playback_speed": 1.0
+      },
+      "content_check": "Complete student velocity comparison using factors 0.2, 0.5 and 1.0, including Home returns after the first two targets.",
+      "duration_seconds": 26.583333
+    },
+    {
+      "file": "student-velocity.png",
+      "media_type": "image",
+      "sha256": "4faa9ef7eede03d21b3797706c1fbe7cee928796324cf4db51fab5d4b5ea3c83",
+      "bytes": 269127,
+      "streams": [
+        {
+          "codec_name": "png",
+          "width": 1280,
+          "height": 780,
+          "r_frame_rate": "25/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass",
+      "source": {
+        "run_id": "ch2627-final-matrix-20261127-01",
+        "original_file": "lab17-motion-student.mp4",
+        "original_sha256": "7c80ac3830a237688b36e414670e1e7700e230a9128cfe36ad333054ce20426e",
+        "capture_start_utc": "2026-11-27T07:41:15.279449+00:00",
+        "clip_start_seconds": 258.9,
+        "clip_end_seconds": 258.9,
+        "playback_speed": 1.0
+      },
+      "content_check": "Current-state robot at the common six-joint target after the factor 0.2 motion."
+    },
+    {
+      "file": "student-gripper.mp4",
+      "media_type": "video",
+      "sha256": "ca7ed19a6f2be9e5a5848e8d7cda32fd838a83f56ab632581361113740f558ee",
+      "bytes": 176081,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 780,
+          "r_frame_rate": "12/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass",
+      "source": {
+        "run_id": "ch2627-final-matrix-20261127-01",
+        "original_file": "lab17-motion-student.mp4",
+        "original_sha256": "7c80ac3830a237688b36e414670e1e7700e230a9128cfe36ad333054ce20426e",
+        "capture_start_utc": "2026-11-27T07:41:15.279449+00:00",
+        "clip_start_seconds": 297.5,
+        "clip_end_seconds": 321.0,
+        "playback_speed": 1.0
+      },
+      "content_check": "Continuous student gripper excerpt: finish closing, move to [0.3, 0.3], then open to [0.65, 0.65].",
+      "duration_seconds": 23.5
+    },
+    {
+      "file": "student-gripper.png",
+      "media_type": "image",
+      "sha256": "d6e1c88ce19de7282ba9304ffd15e2a9c5626840583043a4f8c251325ba1ca49",
+      "bytes": 263050,
+      "streams": [
+        {
+          "codec_name": "png",
+          "width": 1280,
+          "height": 780,
+          "r_frame_rate": "25/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass",
+      "source": {
+        "run_id": "ch2627-final-matrix-20261127-01",
+        "original_file": "lab17-motion-student.mp4",
+        "original_sha256": "7c80ac3830a237688b36e414670e1e7700e230a9128cfe36ad333054ce20426e",
+        "capture_start_utc": "2026-11-27T07:41:15.279449+00:00",
+        "clip_start_seconds": 308.4,
+        "clip_end_seconds": 308.4,
+        "playback_speed": 1.0
+      },
+      "content_check": "Student gripper controller at the half-open target [0.3, 0.3]."
+    },
+    {
+      "file": "student-complete-sequence.mp4",
+      "media_type": "video",
+      "sha256": "708e7b5df2e432d60a7bfb326f4a438a7f489ec80da79915270ad3e7b7093039",
+      "bytes": 1503058,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 780,
+          "r_frame_rate": "12/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass",
+      "source": {
+        "run_id": "ch2627-final-matrix-20261127-01",
+        "original_file": "lab17-motion-student.mp4",
+        "original_sha256": "7c80ac3830a237688b36e414670e1e7700e230a9128cfe36ad333054ce20426e",
+        "capture_start_utc": "2026-11-27T07:41:15.279449+00:00",
+        "clip_start_seconds": 321.29184,
+        "clip_end_seconds": 486.843716,
+        "playback_speed": 1.0
+      },
+      "content_check": "Complete continuous nine-action student sequence: Home, prepare, open, grasp pose, close, lift pose, place pose, open, Home; no attached object.",
+      "duration_seconds": 165.583333
+    },
+    {
+      "file": "student-complete-sequence.png",
+      "media_type": "image",
+      "sha256": "33951e7426ac34c5b2aa34e74bc0742e677e59129d51d2153341278ee7620f13",
+      "bytes": 268375,
+      "streams": [
+        {
+          "codec_name": "png",
+          "width": 1280,
+          "height": 780,
+          "r_frame_rate": "25/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass",
+      "source": {
+        "run_id": "ch2627-final-matrix-20261127-01",
+        "original_file": "lab17-motion-student.mp4",
+        "original_sha256": "7c80ac3830a237688b36e414670e1e7700e230a9128cfe36ad333054ce20426e",
+        "capture_start_utc": "2026-11-27T07:41:15.279449+00:00",
+        "clip_start_seconds": 415.8,
+        "clip_end_seconds": 415.8,
+        "playback_speed": 1.0
+      },
+      "content_check": "Current-state robot at the lift joint target with closed gripper in the complete sequence."
+    },
+    {
+      "file": "student-joint-space.gif",
+      "media_type": "animation",
+      "sha256": "b5a8eae3a4742d8aa05371b1a7aaeb8885173c90345488a5efcfbdf935b35f4c",
+      "bytes": 1552650,
+      "streams": [
+        {
+          "codec_name": "gif",
+          "width": 960,
+          "height": 585,
+          "r_frame_rate": "12/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass",
+      "source": {
+        "run_id": "ch2627-final-matrix-20261127-01",
+        "original_file": "lab17-motion-student.mp4",
+        "original_sha256": "7c80ac3830a237688b36e414670e1e7700e230a9128cfe36ad333054ce20426e",
+        "capture_start_utc": "2026-11-27T07:41:15.279449+00:00",
+        "clip_start_seconds": 47.5,
+        "clip_end_seconds": 64.0,
+        "playback_speed": 1.0
+      },
+      "content_check": "Original-speed complete motion from the second nonzero joint target to the third in the student joint-space planner.",
+      "duration_seconds": 16.5
+    },
+    {
+      "file": "goal-targets.mp4",
+      "media_type": "video",
+      "sha256": "8ee72adeed0b74ec8ac68368b98b3ae5b36cd91a709e044642b688078dbaddbd",
+      "bytes": 338157,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 780,
+          "r_frame_rate": "12/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass",
+      "source": {
+        "run_id": "ch2627-final-matrix-20261127-01",
+        "original_file": "ch27-planning.mp4",
+        "original_sha256": "50c7bc57d60a0c3ae27a5abbb9bde68b310911bc431e78ff13ca6446d2b856a3",
+        "capture_start_utc": "2026-11-27T07:49:37.708366+00:00",
+        "clip_start_seconds": 21.333333,
+        "clip_end_seconds": 49.666667,
+        "playback_speed": 1.0
+      },
+      "content_check": "Continuous C++ goal_targets run: joint list, the same joint dictionary, Home, then the original pose (0.4, 0.1, 0.3) with quaternion x=1, w=0; four successful executions and clean child exit. RViz shows the current-state robot.",
+      "duration_seconds": 28.333333
+    },
+    {
+      "file": "joint-sequence.mp4",
+      "media_type": "video",
+      "sha256": "62a24b2f91496bdbecc41757f700a2504bd8d3e64b0fa0401aebab5a008024d9",
+      "bytes": 419401,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 780,
+          "r_frame_rate": "12/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass",
+      "source": {
+        "run_id": "ch2627-final-matrix-20261127-01",
+        "original_file": "ch27-planning.mp4",
+        "original_sha256": "50c7bc57d60a0c3ae27a5abbb9bde68b310911bc431e78ff13ca6446d2b856a3",
+        "capture_start_utc": "2026-11-27T07:49:37.708366+00:00",
+        "clip_start_seconds": 130.5,
+        "clip_end_seconds": 177.0,
+        "playback_speed": 1.0
+      },
+      "content_check": "Original-speed continuous excerpt of C++ joint_sequence from gripper opening through both original joint targets, including their full movements and pause. No unrelated program is included.",
+      "duration_seconds": 46.5
+    },
+    {
+      "file": "multi-target-planner.mp4",
+      "media_type": "video",
+      "sha256": "ad14808a4d03c262158bf58fa95dc73b421f606d208ee1de2c64455b845b98a4",
+      "bytes": 680874,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 780,
+          "r_frame_rate": "12/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass",
+      "source": {
+        "run_id": "ch2627-final-matrix-20261127-01",
+        "original_file": "ch27-planning.mp4",
+        "original_sha256": "50c7bc57d60a0c3ae27a5abbb9bde68b310911bc431e78ff13ca6446d2b856a3",
+        "capture_start_utc": "2026-11-27T07:49:37.708366+00:00",
+        "clip_start_seconds": 251.583333,
+        "clip_end_seconds": 333.75,
+        "playback_speed": 1.0
+      },
+      "content_check": "Continuous C++ multi_target_planner run: Home, original joint target, Home, then original pose (0.4, 0.0, 0.3); four successful executions and clean child exit. RViz shows the current-state robot.",
+      "duration_seconds": 82.166667
+    },
+    {
+      "file": "goal-targets.png",
+      "media_type": "image",
+      "sha256": "8cedc1d948695f2a8fc354edfef4e29c60b7ab3bdce1a1c21191f62ab4bfb116",
+      "bytes": 273295,
+      "streams": [
+        {
+          "codec_name": "png",
+          "width": 1280,
+          "height": 780,
+          "r_frame_rate": "25/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass",
+      "source": {
+        "run_id": "ch2627-final-matrix-20261127-01",
+        "original_file": "ch27-planning.mp4",
+        "original_sha256": "50c7bc57d60a0c3ae27a5abbb9bde68b310911bc431e78ff13ca6446d2b856a3",
+        "capture_start_utc": "2026-11-27T07:49:37.708366+00:00",
+        "clip_start_seconds": 48.8,
+        "clip_end_seconds": 48.8,
+        "playback_speed": 1.0
+      },
+      "content_check": "Current-state robot after the final goal_targets pose; the program reported measured end-effector position (0.397, 0.095, 0.302) m."
+    },
+    {
+      "file": "joint-sequence.png",
+      "media_type": "image",
+      "sha256": "3517c9ae067fa796373a759acd3214747aaddd03d8126a67a55f8798486c9aa7",
+      "bytes": 267007,
+      "streams": [
+        {
+          "codec_name": "png",
+          "width": 1280,
+          "height": 780,
+          "r_frame_rate": "25/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass",
+      "source": {
+        "run_id": "ch2627-final-matrix-20261127-01",
+        "original_file": "ch27-planning.mp4",
+        "original_sha256": "50c7bc57d60a0c3ae27a5abbb9bde68b310911bc431e78ff13ca6446d2b856a3",
+        "capture_start_utc": "2026-11-27T07:49:37.708366+00:00",
+        "clip_start_seconds": 176.7,
+        "clip_end_seconds": 176.7,
+        "playback_speed": 1.0
+      },
+      "content_check": "Current-state robot at the second original joint target [-0.5, -0.5, 0.8, 0, 0, 0]; nearest recorded joint feedback has maximum absolute error below 0.0001 rad."
+    },
+    {
+      "file": "multi-target-planner.png",
+      "media_type": "image",
+      "sha256": "36a9c9a1f762b7ea57add69db3a6142c642f5fea02457e80d005fd8ea56182ab",
+      "bytes": 271474,
+      "streams": [
+        {
+          "codec_name": "png",
+          "width": 1280,
+          "height": 780,
+          "r_frame_rate": "25/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass",
+      "source": {
+        "run_id": "ch2627-final-matrix-20261127-01",
+        "original_file": "ch27-planning.mp4",
+        "original_sha256": "50c7bc57d60a0c3ae27a5abbb9bde68b310911bc431e78ff13ca6446d2b856a3",
+        "capture_start_utc": "2026-11-27T07:49:37.708366+00:00",
+        "clip_start_seconds": 332.6,
+        "clip_end_seconds": 332.6,
+        "playback_speed": 1.0
+      },
+      "content_check": "Current-state robot at the final pose of the multi_target_planner run."
+    },
+    {
+      "file": "joint-sequence.gif",
+      "media_type": "animation",
+      "sha256": "d3acec344fbed97345e3e9df6d5f045214807f4fbe7b4daee94bdcc003e10417",
+      "bytes": 1349082,
+      "streams": [
+        {
+          "codec_name": "gif",
+          "width": 960,
+          "height": 585,
+          "r_frame_rate": "12/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass",
+      "source": {
+        "run_id": "ch2627-final-matrix-20261127-01",
+        "original_file": "ch27-planning.mp4",
+        "original_sha256": "50c7bc57d60a0c3ae27a5abbb9bde68b310911bc431e78ff13ca6446d2b856a3",
+        "capture_start_utc": "2026-11-27T07:49:37.708366+00:00",
+        "clip_start_seconds": 131.0,
+        "clip_end_seconds": 146.75,
+        "playback_speed": 1.0
+      },
+      "content_check": "Original-speed continuous excerpt showing the complete motion from Home to the first original joint target [0.5, -0.3, 0.2, 0, 0, 0]. Start and end joint feedback match within 0.0001 rad.",
+      "duration_seconds": 15.75
+    },
+    {
+      "file": "student-ik-planner.png",
+      "sha256": "65adddfdfdde0bcf3d84cc2e640bae02887242a42fd47e800bc7d6c061b881d5",
+      "bytes": 270086,
+      "source": {
+        "name": "student-ik-planner",
+        "run_id": "ch2627-ik-adapted-motion-20261127",
+        "original_file": "student-ik-planner.mp4",
+        "original_sha256": "553bf60c51ce22af009d37bda363fb3ddae8275ba74966753bfa17e71f3fdb37",
+        "capture_start_utc": "2026-11-27T10:46:13.186498+00:00",
+        "clip_start_seconds": 4.78664755821228,
+        "clip_end_seconds": 68.06645469665527,
+        "gif_start_seconds": 8.078089237213135,
+        "gif_end_seconds": 17.764108753204347,
+        "screenshot_seconds": 28.235518360137938,
+        "playback_speed": 1
+      },
+      "media_type": "image",
+      "streams": [
+        {
+          "codec_name": "png",
+          "width": 1280,
+          "height": 780,
+          "r_frame_rate": "25/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass"
+    },
+    {
+      "file": "student-ik-planner.gif",
+      "sha256": "d062990665398821de938fc12a0357652037741911882de10923f3e310db366d",
+      "bytes": 831766,
+      "source": {
+        "name": "student-ik-planner",
+        "run_id": "ch2627-ik-adapted-motion-20261127",
+        "original_file": "student-ik-planner.mp4",
+        "original_sha256": "553bf60c51ce22af009d37bda363fb3ddae8275ba74966753bfa17e71f3fdb37",
+        "capture_start_utc": "2026-11-27T10:46:13.186498+00:00",
+        "clip_start_seconds": 4.78664755821228,
+        "clip_end_seconds": 68.06645469665527,
+        "gif_start_seconds": 8.078089237213135,
+        "gif_end_seconds": 17.764108753204347,
+        "screenshot_seconds": 28.235518360137938,
+        "playback_speed": 1
+      },
+      "media_type": "animation",
+      "streams": [
+        {
+          "codec_name": "gif",
+          "width": 960,
+          "height": 585,
+          "r_frame_rate": "8/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass",
+      "duration_seconds": 9.76
+    },
+    {
+      "file": "student-ik-planner.mp4",
+      "sha256": "55c40979de80062f0758074703ad8f79a9d8304c53b33e7d2fb419132b744843",
+      "bytes": 814464,
+      "source": {
+        "name": "student-ik-planner",
+        "run_id": "ch2627-ik-adapted-motion-20261127",
+        "original_file": "student-ik-planner.mp4",
+        "original_sha256": "553bf60c51ce22af009d37bda363fb3ddae8275ba74966753bfa17e71f3fdb37",
+        "capture_start_utc": "2026-11-27T10:46:13.186498+00:00",
+        "clip_start_seconds": 4.78664755821228,
+        "clip_end_seconds": 68.06645469665527,
+        "gif_start_seconds": 8.078089237213135,
+        "gif_end_seconds": 17.764108753204347,
+        "screenshot_seconds": 28.235518360137938,
+        "playback_speed": 1
+      },
+      "media_type": "video",
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 780,
+          "r_frame_rate": "12/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass",
+      "duration_seconds": 63.25
+    },
+    {
+      "file": "student-ik-planner.cast",
+      "sha256": "ebc300d66af3d71ea24e1bffffd90958e9ff94378d303a059cb5775ca1e6ef54",
+      "bytes": 7768,
+      "source": {
+        "name": "student-ik-planner",
+        "run_id": "ch2627-ik-adapted-motion-20261127",
+        "original_file": "student-ik-planner.mp4",
+        "original_sha256": "553bf60c51ce22af009d37bda363fb3ddae8275ba74966753bfa17e71f3fdb37",
+        "capture_start_utc": "2026-11-27T10:46:13.186498+00:00",
+        "clip_start_seconds": 4.78664755821228,
+        "clip_end_seconds": 68.06645469665527,
+        "gif_start_seconds": 8.078089237213135,
+        "gif_end_seconds": 17.764108753204347,
+        "screenshot_seconds": 28.235518360137938,
+        "playback_speed": 1
+      },
+      "media_type": "terminal",
+      "version": 3,
+      "exit_code": 0
+    },
+    {
+      "file": "pose-sequence.png",
+      "sha256": "44ad79b5d13a03750ec1cdf0df8c980ad5f3c917810185b70c763f93031c2e7e",
+      "bytes": 275428,
+      "source": {
+        "name": "pose-sequence",
+        "run_id": "ch2627-ik-adapted-motion-20261127",
+        "original_file": "pose-sequence.mp4",
+        "original_sha256": "f6fe6e5c763a437014407b1be5c0a16711dd9242d8d7e8063a1e158a5f53a411",
+        "capture_start_utc": "2026-11-27T10:47:27.177281+00:00",
+        "clip_start_seconds": 3.7637689113616943,
+        "clip_end_seconds": 120.31749181747436,
+        "gif_start_seconds": 7.082849025726318,
+        "gif_end_seconds": 29.4239324092865,
+        "screenshot_seconds": 29.224894189834593,
+        "playback_speed": 1
+      },
+      "media_type": "image",
+      "streams": [
+        {
+          "codec_name": "png",
+          "width": 1280,
+          "height": 780,
+          "r_frame_rate": "25/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass"
+    },
+    {
+      "file": "pose-sequence.gif",
+      "sha256": "b4f3e7a0c40f19cc2a3adc347d7a96057eccf5d49ce72dad2e6d55ebc2ace8cd",
+      "bytes": 1825750,
+      "source": {
+        "name": "pose-sequence",
+        "run_id": "ch2627-ik-adapted-motion-20261127",
+        "original_file": "pose-sequence.mp4",
+        "original_sha256": "f6fe6e5c763a437014407b1be5c0a16711dd9242d8d7e8063a1e158a5f53a411",
+        "capture_start_utc": "2026-11-27T10:47:27.177281+00:00",
+        "clip_start_seconds": 3.7637689113616943,
+        "clip_end_seconds": 120.31749181747436,
+        "gif_start_seconds": 7.082849025726318,
+        "gif_end_seconds": 29.4239324092865,
+        "screenshot_seconds": 29.224894189834593,
+        "playback_speed": 1
+      },
+      "media_type": "animation",
+      "streams": [
+        {
+          "codec_name": "gif",
+          "width": 960,
+          "height": 585,
+          "r_frame_rate": "8/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass",
+      "duration_seconds": 22.38
+    },
+    {
+      "file": "pose-sequence.mp4",
+      "sha256": "a6d94666cea287a0c2129037d5bc8ed4b327e638c4caed7ddde731bc6a984255",
+      "bytes": 1750604,
+      "source": {
+        "name": "pose-sequence",
+        "run_id": "ch2627-ik-adapted-motion-20261127",
+        "original_file": "pose-sequence.mp4",
+        "original_sha256": "f6fe6e5c763a437014407b1be5c0a16711dd9242d8d7e8063a1e158a5f53a411",
+        "capture_start_utc": "2026-11-27T10:47:27.177281+00:00",
+        "clip_start_seconds": 3.7637689113616943,
+        "clip_end_seconds": 120.31749181747436,
+        "gif_start_seconds": 7.082849025726318,
+        "gif_end_seconds": 29.4239324092865,
+        "screenshot_seconds": 29.224894189834593,
+        "playback_speed": 1
+      },
+      "media_type": "video",
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 780,
+          "r_frame_rate": "12/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass",
+      "duration_seconds": 116.5
+    },
+    {
+      "file": "pose-sequence.cast",
+      "sha256": "c40a3375f30f832073c7574b4521aabd158da3045a20917888bae80ac3743d44",
+      "bytes": 7860,
+      "source": {
+        "name": "pose-sequence",
+        "run_id": "ch2627-ik-adapted-motion-20261127",
+        "original_file": "pose-sequence.mp4",
+        "original_sha256": "f6fe6e5c763a437014407b1be5c0a16711dd9242d8d7e8063a1e158a5f53a411",
+        "capture_start_utc": "2026-11-27T10:47:27.177281+00:00",
+        "clip_start_seconds": 3.7637689113616943,
+        "clip_end_seconds": 120.31749181747436,
+        "gif_start_seconds": 7.082849025726318,
+        "gif_end_seconds": 29.4239324092865,
+        "screenshot_seconds": 29.224894189834593,
+        "playback_speed": 1
+      },
+      "media_type": "terminal",
+      "version": 3,
+      "exit_code": 0
+    },
+    {
+      "file": "direct-ik.png",
+      "sha256": "38452f18e6c5e91f7914977591736b42813d01a29a3881f8ad1cb61fe46a17ba",
+      "bytes": 277502,
+      "source": {
+        "run_id": "ch2627-ik-final-direct-20261127",
+        "original_file": "direct-ik-1.cast",
+        "original_sha256": "e72936c78e00fdf1e7a8c1dc7ea48855566e8413e24797060d88911e3b14adf2",
+        "clip_start_seconds": 3.976,
+        "clip_end_seconds": 6.1240000000000006,
+        "playback_speed": 1,
+        "rendering": "Original terminal recording rendered with agg; calculation only, no robot motion."
+      },
+      "media_type": "image",
+      "streams": [
+        {
+          "codec_name": "png",
+          "width": 1198,
+          "height": 510,
+          "r_frame_rate": "25/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass"
+    },
+    {
+      "file": "direct-ik.gif",
+      "sha256": "0757c82749538d7b357b159c871d59414579cb9a8ae32d4e2a4aad5cd43c83c3",
+      "bytes": 62412,
+      "source": {
+        "run_id": "ch2627-ik-final-direct-20261127",
+        "original_file": "direct-ik-1.cast",
+        "original_sha256": "e72936c78e00fdf1e7a8c1dc7ea48855566e8413e24797060d88911e3b14adf2",
+        "clip_start_seconds": 3.976,
+        "clip_end_seconds": 6.1240000000000006,
+        "playback_speed": 1,
+        "rendering": "Original terminal recording rendered with agg; calculation only, no robot motion."
+      },
+      "media_type": "animation",
+      "streams": [
+        {
+          "codec_name": "gif",
+          "width": 1197,
+          "height": 510,
+          "r_frame_rate": "271/12"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass",
+      "duration_seconds": 5.09
+    },
+    {
+      "file": "direct-ik.mp4",
+      "sha256": "d0f04e2b2a11574a2310c740ff29e2194a56cbcd8737f04179c1a76844b547e1",
+      "bytes": 82084,
+      "source": {
+        "run_id": "ch2627-ik-final-direct-20261127",
+        "original_file": "direct-ik-1.cast",
+        "original_sha256": "e72936c78e00fdf1e7a8c1dc7ea48855566e8413e24797060d88911e3b14adf2",
+        "clip_start_seconds": 3.976,
+        "clip_end_seconds": 6.1240000000000006,
+        "playback_speed": 1,
+        "rendering": "Original terminal recording rendered with agg; calculation only, no robot motion."
+      },
+      "media_type": "video",
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1198,
+          "height": 510,
+          "r_frame_rate": "12/1"
+        }
+      ],
+      "decode": "pass",
+      "visual_inspection": "pass",
+      "duration_seconds": 5.083333
+    },
+    {
+      "file": "direct-ik.cast",
+      "sha256": "e72936c78e00fdf1e7a8c1dc7ea48855566e8413e24797060d88911e3b14adf2",
+      "bytes": 3298,
+      "source": {
+        "run_id": "ch2627-ik-final-direct-20261127",
+        "original_file": "direct-ik-1.cast",
+        "original_sha256": "e72936c78e00fdf1e7a8c1dc7ea48855566e8413e24797060d88911e3b14adf2",
+        "clip_start_seconds": 3.976,
+        "clip_end_seconds": 6.1240000000000006,
+        "playback_speed": 1,
+        "rendering": "Original terminal recording rendered with agg; calculation only, no robot motion."
+      },
+      "media_type": "terminal",
+      "version": 3,
+      "exit_code": 0
+    }
+  ]
+}
