@@ -975,3 +975,75 @@ bash course_support/k3_com260_kit/scripts/x86-ch24-ch25.bash exec ch25 bash
 ```
 
 在容器终端按教案执行建包、编辑和显示命令；开始下一个模型前按 Ctrl+C 结束上一组 launch。工作结束执行 `exit`，然后在 x86 宿主机执行 `stop ch25`。
+
+<a id="ch26"></a>
+
+## 第 26 章 MoveIt 环境
+
+COM260 运行 C++ MoveIt 程序；x86 运行规划服务、控制器和 RViz。两端使用包含本章内容的仓库副本 `~/ROS2_RISCV_COM260_CH26_CH27`。x86 需要已完成[机械臂环境](#ch24)的容器镜像，并保持 X11 桌面登录。
+
+首次准备时，在两端各自已下载的课程仓库根目录执行以下命令，复制本章源码与运行脚本：
+
+```bash
+course_copy="$HOME/ROS2_RISCV_COM260_CH26_CH27"
+mkdir -p "$course_copy"/{course_support,src,src_k3_com260_kit}
+cp setup_course_k3_com260_kit.sh "$course_copy/"
+cp -a course_support/k3_com260_kit "$course_copy/course_support/"
+cp -a src/xarm_description "$course_copy/src/"
+cp -a src_k3_com260_kit/{xarm_ros2_arm_only,xarm_moveit_config,moveit_fk_ik_lab_cpp,moveit_motion_lab_cpp,moveit_basics_cpp,moveit_planning_cpp} \
+  "$course_copy/src_k3_com260_kit/"
+```
+
+先在两端配置有线 DDS 地址。下面是 COM260 地址为 `192.168.1.88`、x86 地址为 `192.168.1.172` 的示例；地址以各自 `ip -br address` 的输出为准。
+
+```bash
+# COM260 终端
+cd ~/ROS2_RISCV_COM260_CH26_CH27
+bash course_support/k3_com260_kit/scripts/configure-moveit-dds.bash 192.168.1.88 192.168.1.172
+bash setup_course_k3_com260_kit.sh --prepare-ch26-moveit
+bash setup_course_k3_com260_kit.sh --build-ch26
+```
+
+MoveIt 依赖保存在 `~/ros2_course_com260_ch26_ch27_deps`；准备脚本校验下载文件，并在该目录编译与 ROS OctoMap 1.9 配套的 FCL。构建工作区为 `~/ros2_course_com260_ch26_ch27_ws`。每个新的 COM260 终端先加载：
+
+```bash
+source ~/.config/ros2-course-com260-ch26-ch27/env.bash
+```
+
+**x86 终端：**
+
+```bash
+cd ~/ROS2_RISCV_COM260_CH26_CH27
+bash course_support/k3_com260_kit/scripts/configure-moveit-dds.bash 192.168.1.172 192.168.1.88
+bash course_support/k3_com260_kit/scripts/x86-ch26-ch27.bash build
+```
+
+x86 工作区为 `~/ros2_course_com260_ch26_ch27_humble_ws`，容器内对应 `/workspace`。DDS 域为 226，各终端通过上述环境或章节脚本加载相同配置。
+
+模式选项如下：
+
+| 模式 | 启动选项 | 客户端时钟 | 运行编号 |
+|------|----------|------------|----------|
+| Mock 控制器、MoveIt 和 RViz | `start`，默认 `gazebo:=false` | `use_sim_time:=false` | `ch26-moveit` |
+| Gazebo、MoveIt 和 RViz | `start`，追加 `gazebo:=true` | `use_sim_time:=true` | `ch26-moveit` |
+| Setup Assistant、自建配置包 | `start-workspace`，仅提供工作环境 | 由所启动的演示配置决定 | `ch26-config` |
+
+完成以上配置和构建后，按教案或实验手册启动所需模式。`ch26-moveit` 的启动、进入和停止命令始终使用同一个运行编号；配置助手使用独立的 `ch26-config`。同一时间只运行一个课程容器，切换前先结束客户端与 GUI 程序，再停止已有容器。
+
+规划期间按 Ctrl+C 时，等待当前规划返回后程序退出，并跳过该次轨迹的执行。
+
+Mock 与 Gazebo 模式启动后，确认 `joint_state_broadcaster`、`xarm_controller` 和 `gripper_controller` 均为 `active`，再运行 COM260 程序。每次只执行一个运动规划程序；两端时钟设置必须与所选模式一致。
+
+<a id="ch27"></a>
+
+## 第 27 章 MoveIt 编程环境
+
+先完成[MoveIt 双端配置](#ch26)。本章 C++ 程序在 COM260 运行，使用相同规划组和控制器：
+
+```bash
+cd ~/ROS2_RISCV_COM260_CH26_CH27
+bash setup_course_k3_com260_kit.sh --build-ch27
+source ~/.config/ros2-course-com260-ch26-ch27/env.bash
+```
+
+`moveit_planning_cpp` 提供教案示例，`moveit_fk_ik_lab_cpp` 与 `moveit_motion_lab_cpp` 提供[第17章实验指导书](ch17_lab.md)的参考程序。每次只运行一个运动入口；各节命令中所用时钟必须与当前 Mock 或 Gazebo 模式一致。

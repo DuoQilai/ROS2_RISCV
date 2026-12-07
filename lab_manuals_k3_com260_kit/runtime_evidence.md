@@ -1173,3 +1173,51 @@ DH 表前两轴重合，数值 IK 按五个独立方向求解；上述结果不�
 模型和参考发布器保持原课程的轴向、关节范围及数值更新；本章 RViz 显示检查不代表动力学或控制器限位测试。xArm 的有效 SRDF、TRAC-IK 插件和 MoveIt 显示另在原配套入口检查。
 
 [结构化结果](images/ch25/verification.json)、[媒体校验](images/ch25/media_validation.json)。截图和连续录像来自本章实际运行，GIF 从对应录像截取。
+
+
+<a id="ch26"></a>
+
+## 第 26 章 MoveIt2 基础
+
+教案：[MoveIt2 基础](../teaching_docs_k3_com260_kit/ch26_MoveIt2基础.md)；实验：[第17章 实验指导书](ch17_lab.md)。验证日期：2026-11-27。
+
+COM260 运行 C++17 客户端，x86 运行 MoveIt、控制器和 RViz；DDS 域为 226。Mock 模式使用系统时钟，Gazebo 模式使用 `/clock`。
+
+| 项目 | 实际结果 |
+|---|---|
+| 双端构建 | COM260 与 x86 的 7 个包构建通过；板端使用用户目录中的 MoveIt 依赖及与 ROS OctoMap 1.9 配套的 FCL |
+| 配置助手 | 按实验生成 `my_xarm_moveit_config`，构建后 3 个控制器 active；Home、vertical 均执行成功，vertical 最终最大关节误差为 `8.97e-5 rad`；[截图](images/ch26/student-config-demo.png)、[连续录像](images/ch26/student-config-demo.mp4) |
+| OMPL 比较 | RRTConnect、PRM、RRTstar 均完成原目标，连同两次返回起点共 5 次执行成功；最终关节误差均小于 `1e-4 rad`，程序退出 0；[截图](images/ch26/planner-comparison.png)、[GIF](images/ch26/planner-comparison.gif)、[连续录像](images/ch26/planner-comparison.mp4)、[终端录制](images/ch26/planner-comparison.cast) |
+| 规划中取消 | 在 RRTstar 规划计算期间按 Ctrl+C，COM260／x86 客户端分别在 10.233／10.039 秒后退出 130，未升级为 SIGTERM 或 SIGKILL；信号发出后没有新增执行请求，分别采集的 1,223／1,204 条关节反馈中各关节位置跨度均为 0 |
+| RViz 操作 | 默认配置下 vertical 执行成功；随机有效目标完成规划，拖拽后按 Plan、Execute 分别执行，独立关节反馈确认末端移动约 7.5 mm；[拖拽截图](images/ch26/rviz-drag-execute.png)、[连续录像](images/ch26/rviz-drag-execute.mp4)。该次执行采用被接受的中间姿态，最终鼠标落点未被采用 |
+| 规划场景 | box、cylinder、sphere 的添加、查询和移除均成功；移除后碰撞检查返回 `collision=false`、`contacts=0`。原盒体在场时规划、执行成功，末端到达其后方；[截图](images/ch26/box-plan-execute.png)、[GIF](images/ch26/box-plan-execute.gif)、[连续录像](images/ch26/box-plan-execute.mp4) |
+| Mock 执行 | 默认入口下 3 个控制器 active，模型描述为单一发布者；COM260 原关节目标执行成功，1,806 条反馈的最终最大误差 `8.13e-5 rad`，程序退出 0，公开停止入口返回 0 |
+| Gazebo 执行 | 3 个控制器 active；COM260 的 `move_group_demo` 从 Home 执行原关节目标 `[0,0.5,-0.5,0,0,0]`，收到 1,801 条关节反馈，最终最大误差 `9.77e-5 rad`，程序退出 0；[截图](images/ch26/gazebo-joint-target.png)、[GIF](images/ch26/gazebo-joint-target.gif)、[连续录像](images/ch26/gazebo-joint-target.mp4) |
+| 暂停与退出 | Gazebo 暂停时 `/clock` 停止递增，状态监控没有新增输出；Ctrl+C 后 0.467 秒退出 130，无信号升级。恢复时钟后，RViz、Gazebo、MoveIt、状态发布器和时钟桥均正常退出，容器退出 0 |
+| 服务与命令行 | 参考包及学生自建包的 FK 服务均成功，指定关节输入的末端位置为 `(0.1290,-0.0702,0.7705) m`；命令行记录、修改和执行关节目标成功 |
+| IK 服务 | 参考包和按手册构建的学生包均对 `(0.35,0,0.4)`、单位四元数、零种子返回成功，进程退出 0；按输出的四位小数关节值独立 FK 回算，位置误差为 `8.43e-6 m`。与原版的位置差异见[对应步骤](ch17_lab.md#17111-逆运动学验证)；[截图](images/ch26/ik-service.png)、[GIF](images/ch26/ik-service.gif)、[终端视频](images/ch26/ik-service.mp4)、[CAST](images/ch26/ik-service.cast) |
+
+规划中取消时，客户端等待当前规划调用返回，再检查中断状态；该次规划得到的轨迹不会执行。课程启动入口留出 15 秒退出宽限，本次检查使用原来的 10 秒规划时间。
+
+截图和录像中的灰色模型为实际关节反馈；目标模型和规划动画不作为运动完成依据。媒体信息见[校验记录](images/ch26/media_validation.json)。 本地、COM260 与 x86 的 85 个源码及支持文件哈希一致，见[源码清单](images/ch26/source_manifest.json)。
+
+<a id="ch27"></a>
+
+## 第 27 章 MoveIt2 C++ 规划
+
+教案：[MoveIt2 C++ 规划](../teaching_docs_k3_com260_kit/ch27_MoveIt2_C++规划.md)；实验：[第17章 实验指导书](ch17_lab.md)。验证日期：2026-11-27。
+
+| 项目 | 实际结果 |
+|---|---|
+| 基本规划与目标设置 | `basic_planner` 完成 1 次执行；`goal_targets` 完成列表、字典、Home 和末端位姿共 4 次执行，均退出 0 |
+| 关节与多目标序列 | `joint_sequence` 完成 6 次执行，`multi_target_planner` 完成 4 次执行；两者均退出 0 |
+| 直接 FK | 默认状态、指定关节值和当前反馈均计算成功，程序退出 0 |
+| 四个运动学参考程序 | FK、IK、综合练习和矩形分别完成 5、4、3、4 次执行；均返回 Home，最大关节误差小于 `1e-4 rad`；矩形轨迹比例为 1.0。对应截图、GIF和连续录像见[参考程序](ch17_lab.md#1721-运行参考代码-moveit_fk_ik_lab_cpp) |
+| 学生工作区 | 按手册建包后，关节规划、速度比较、手爪和完整序列分别完成 5、5、4、9 次执行，程序退出 0；每次动作的终点关节误差均小于 `1e-4 rad`。状态监控每约 2 秒输出一次，Ctrl+C 后退出 130 |
+| 实验 IK 四目标 | 参考包和学生包均按表中顺序完成四目标及前后 Home，共 6 次执行、退出 0；分别采集 6,721／6,224 条关节反馈，最大位置误差 `0.008522／0.008534 m`，最大姿态轴误差 `0.019256／0.018428 rad`，满足原 `0.01 m`／各轴 `0.02 rad` 容差；最后 Home 最大关节误差均小于 `1e-4 rad`。[目标差异与操作](ch17_lab.md#1725-编写逆运动学规划程序)、[截图](images/ch27/student-ik-planner.png)、[GIF](images/ch27/student-ik-planner.gif)、[完整视频](images/ch27/student-ik-planner.mp4) |
+| 教案位姿序列 | 三个目标均保持原 RPY=`(π,0,0)`，每个目标前返回 Home，共 6 次执行、退出 0；11,530 条反馈的最大位置误差 `0.018886 m`、最大姿态轴误差 `0.021121 rad`，满足原 `0.02 m`／各轴 `0.03 rad` 容差。[位置差异与操作](../teaching_docs_k3_com260_kit/ch27_MoveIt2_C++规划.md#2741-设置末端位姿目标)、[截图](images/ch27/pose-sequence.png)、[GIF](images/ch27/pose-sequence.gif)、[完整视频](images/ch27/pose-sequence.mp4) |
+| 直接 IK | COM260 位置为 `(0.4,0.2,0.2)`，保留原 RPY=`(π,0,0)`、默认种子和 0.1 秒超时；两端最终 C++ 程序各连续 10 次成功、正常退出。正式录制中，输出关节值独立 FK 回算的位置误差为 `4.67e-8 m`；只求解，不执行轨迹。[对应示例](../teaching_docs_k3_com260_kit/ch27_MoveIt2_C++规划.md#2742-直接逆运动学求解)、[截图](images/ch27/direct-ik.png)、[GIF](images/ch27/direct-ik.gif)、[终端视频](images/ch27/direct-ik.mp4)、[CAST](images/ch27/direct-ik.cast) |
+| 执行中取消 | 两端客户端均在运动中响应 Ctrl+C，随后关节反馈稳定、进程退出 130；单独退出状态监控不会停止另一运动程序 |
+| 规划中取消 | 使用同一 C++ 运行封装和启动入口；两端 RRTstar 检查均在规划返回后退出 130，没有执行被中断的规划结果，详细时间和关节反馈见[第 26 章记录](#ch26) |
+
+位置适配只涉及对应示例的目标坐标；姿态、关节限位、求解种子、超时、容差、目标数量和实验顺序保持不变。三组运动的全部关节采样均在原限位内；11 个位姿终点另由 MoveIt `check_state_validity` 服务检查，原位置／姿态约束全部满足，碰撞接触数均为 0。数值见[IK 验证结果](images/ch27/ik_validation.json)，媒体信息见[校验记录](images/ch27/media_validation.json)。
