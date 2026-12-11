@@ -1047,3 +1047,62 @@ source ~/.config/ros2-course-com260-ch26-ch27/env.bash
 ```
 
 `moveit_planning_cpp` 提供教案示例，`moveit_fk_ik_lab_cpp` 与 `moveit_motion_lab_cpp` 提供[第17章实验指导书](ch17_lab.md)的参考程序。每次只运行一个运动入口；各节命令中所用时钟必须与当前 Mock 或 Gazebo 模式一致。
+
+
+<a id="ch28"></a>
+
+## 第 28 章笛卡尔路径与规划场景环境
+
+先完成[MoveIt 双端依赖和 DDS 配置](#ch26)。本章使用独立源码副本与工作区，COM260 运行 C++ 程序，x86 运行 Gazebo、MoveIt 与 RViz。两端各自在包含本章内容的课程仓库根目录执行：
+
+```bash
+course_copy="$HOME/ROS2_RISCV_COM260_CH28_CH29"
+mkdir -p "$course_copy"/{course_support,src,src_k3_com260_kit}
+cp setup_course_k3_com260_kit.sh "$course_copy/"
+cp -a course_support/k3_com260_kit "$course_copy/course_support/"
+cp -a src/xarm_description "$course_copy/src/"
+cp -a src_k3_com260_kit/{xarm_ros2_arm_only,xarm_moveit_config,moveit_fk_ik_lab_cpp,moveit_motion_lab_cpp,moveit_basics_cpp,moveit_planning_cpp,moveit_cartesian_cpp,moveit_cartesian_lab_cpp,moveit_scene_cpp,moveit_grasp_cpp,moveit_pick_place_lab_cpp} \
+  "$course_copy/src_k3_com260_kit/"
+```
+
+在 COM260 终端构建：
+
+```bash
+cd ~/ROS2_RISCV_COM260_CH28_CH29
+bash setup_course_k3_com260_kit.sh --build-ch28
+source ~/.config/ros2-course-com260-ch28-ch29/env.bash
+```
+
+在 x86 宿主机终端构建：
+
+```bash
+cd ~/ROS2_RISCV_COM260_CH28_CH29
+bash course_support/k3_com260_kit/scripts/x86-ch28-ch29.bash build-image
+bash course_support/k3_com260_kit/scripts/x86-ch28-ch29.bash build
+```
+
+本章镜像包含完整规划场景替换和时钟桥退出修正，用于清除 RViz 中已移除的物体，并正常结束 Gazebo 时钟桥；其他章节继续使用各自镜像。
+
+本章启动入口将 Gazebo 位置跟踪比例增益设为 1.0，使机械臂跟随连续笛卡尔轨迹；模型的默认值仍为 0.1。关节速度限制、目标姿态和路径尺寸不变。
+
+COM260 工作区为 `~/ros2_course_com260_ch28_ch29_ws`，x86 工作区为 `~/ros2_course_com260_ch28_ch29_humble_ws`。两端继续使用域 226 和有线 CycloneDDS 配置。地址变化时按第 26 章步骤更新双方的 DDS 文件，并重启相关节点。
+
+每个新的 COM260 终端先加载 `~/.config/ros2-course-com260-ch28-ch29/env.bash`。构建生成的 `moveit-client.yaml` 包含模型、规划组与 `use_sim_time: true`；运动程序用 `--params-file` 加载它。交互式程序直接使用 `ros2 run`，按 Enter 推进，按 Ctrl+C 取消。
+
+x86 需要保持 X11 桌面登录。同一时间只启动一个课程仿真容器；若上一章仍在运行，先结束其客户端并用上一章的 `stop` 命令关闭容器，再按本章教案启动 `ch28-moveit`。
+
+<a id="ch29"></a>
+
+## 第 29 章抓取与放置环境
+
+完成[第 28 章双端环境](#ch28)，在 COM260 终端构建抓放示例与实验包：
+
+```bash
+cd ~/ROS2_RISCV_COM260_CH28_CH29
+bash setup_course_k3_com260_kit.sh --build-ch29
+source ~/.config/ros2-course-com260-ch28-ch29/env.bash
+```
+
+`moveit_grasp_cpp` 提供抓取姿态、夹爪、附着和抓放示例；`moveit_pick_place_lab_cpp` 提供[第18章实验指导书](ch18_lab.md)中的关节空间、笛卡尔和服务入口。x86 的 `build` 已包含这些包。
+
+若 `ch28-moveit` 已运行，继续使用；无需重复启动。先等上一运动程序退出，再开始下一示例。实验结束时，先停止 COM260 客户端，再在 x86 宿主机执行对应的 `stop ch28-moveit`。

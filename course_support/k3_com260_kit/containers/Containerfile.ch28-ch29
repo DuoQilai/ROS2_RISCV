@@ -1,0 +1,34 @@
+FROM localhost/ros2-course-com260:ch24-ch25 AS build
+
+COPY moveit-cpp-close.patch moveit-scene-replace.patch /tmp/
+ARG MOVEIT_REV=c283a36186a6f7a5985360e6674bf8fd0790e485
+RUN curl -fL --retry 3 "https://codeload.github.com/moveit/moveit2/tar.gz/$MOVEIT_REV" -o /tmp/moveit.tar.gz \
+    && echo '04023f9b6abeeeca6f3f5933d6f1c9ff358ecd16aab84d494369c717dc3f5246  /tmp/moveit.tar.gz' | sha256sum -c - \
+    && mkdir /tmp/moveit \
+    && tar -xzf /tmp/moveit.tar.gz --strip-components=1 -C /tmp/moveit \
+    && cd /tmp/moveit \
+    && git apply /tmp/moveit-cpp-close.patch /tmp/moveit-scene-replace.patch \
+    && . /opt/ros/humble/setup.sh \
+    && CMAKE_BUILD_PARALLEL_LEVEL=2 colcon build --base-paths moveit_ros/planning \
+       --build-base /tmp/moveit-build --install-base /opt/moveit-scene-fix --merge-install \
+       --packages-select moveit_ros_planning \
+       --cmake-args -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF
+
+FROM localhost/ros2-course-com260:ch24-ch25 AS bridge-build
+
+COPY ros-gz-close.patch /tmp/
+ARG ROS_GZ_REV=78d3398d5817c06d2bc0ecdaee77f3ab6735e4bf
+RUN curl -fL --retry 3 "https://codeload.github.com/gazebosim/ros_gz/tar.gz/$ROS_GZ_REV" -o /tmp/ros-gz.tar.gz \
+    && echo 'd3ddc5d2649b25ee9a42812152f1e9e0ac06fcf385955fca0391f498da5cfd72  /tmp/ros-gz.tar.gz' | sha256sum -c - \
+    && mkdir /tmp/ros-gz \
+    && tar -xzf /tmp/ros-gz.tar.gz --strip-components=1 -C /tmp/ros-gz \
+    && cd /tmp/ros-gz \
+    && git apply /tmp/ros-gz-close.patch \
+    && . /opt/ros/humble/setup.sh \
+    && GZ_VERSION=harmonic CMAKE_BUILD_PARALLEL_LEVEL=2 colcon build --base-paths ros_gz_bridge \
+       --build-base /tmp/bridge-build --install-base /opt/ros-gz-close-fix --merge-install \
+       --cmake-args -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF
+
+FROM localhost/ros2-course-com260:ch24-ch25
+COPY --from=build /opt/moveit-scene-fix /opt/moveit-scene-fix
+COPY --from=bridge-build /opt/ros-gz-close-fix /opt/ros-gz-close-fix
