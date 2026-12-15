@@ -1,0 +1,131 @@
+# Backport node ownership and shutdown fixes from gazebosim/ros_gz PRs #956 and #977.
+--- a/ros_gz_bridge/src/bridge_handle.hpp
++++ b/ros_gz_bridge/src/bridge_handle.hpp
+@@ -91,7 +91,10 @@
+ 
+ protected:
+   /// \brief The ROS node used to create publishers/subscriptions
+-  rclcpp::Node::SharedPtr ros_node_;
++  rclcpp::Node::SharedPtr RosNode() const;
++
++  // The owning bridge node must not be retained by its handles.
++  rclcpp::Node::WeakPtr ros_node_;
+ 
+   /// \brief The Gazebo node used to create publishers/subscriptions
+   std::shared_ptr<gz::transport::Node> gz_node_;
+--- a/ros_gz_bridge/src/bridge_handle.cpp
++++ b/ros_gz_bridge/src/bridge_handle.cpp
+@@ -14,6 +14,7 @@
+ //
+ #include "bridge_handle.hpp"
+ 
++#include <stdexcept>
+ #include <memory>
+ #include <string>
+ 
+@@ -33,6 +34,15 @@
+ }
+ 
+ BridgeHandle::~BridgeHandle() = default;
++
++rclcpp::Node::SharedPtr BridgeHandle::RosNode() const
++{
++  auto node = this->ros_node_.lock();
++  if (!node) {
++    throw std::runtime_error("ROS node expired while bridge handle was active");
++  }
++  return node;
++}
+ 
+ bool BridgeHandle::IsLazy() const
+ {
+@@ -58,13 +68,13 @@
+ 
+   if (this->HasSubscriber() && this->NumSubscriptions() == 0) {
+     RCLCPP_DEBUG(
+-      this->ros_node_->get_logger(),
++      this->RosNode()->get_logger(),
+       "Bridge [%s] - No subscriptions found, stopping bridge",
+       config_.ros_topic_name.c_str());
+     this->StopSubscriber();
+   } else if (!this->HasSubscriber() && this->NumSubscriptions() > 0) {
+     RCLCPP_DEBUG(
+-      this->ros_node_->get_logger(),
++      this->RosNode()->get_logger(),
+       "Bridge [%s] - Subscriptions found, starting bridge",
+       config_.ros_topic_name.c_str());
+     this->StartSubscriber();
+--- a/ros_gz_bridge/src/bridge_handle_gz_to_ros.cpp
++++ b/ros_gz_bridge/src/bridge_handle_gz_to_ros.cpp
+@@ -29,11 +29,12 @@
+   if (this->ros_publisher_ != nullptr) {
+     // Use info_by_topic rather than get_subscription_count
+     // to filter out potential bidirectional bridge
+-    auto topic_info = this->ros_node_->get_subscriptions_info_by_topic(
++    auto node = this->RosNode();
++    auto topic_info = node->get_subscriptions_info_by_topic(
+       this->config_.ros_topic_name);
+ 
+     for (auto & topic : topic_info) {
+-      if (topic.node_name() == this->ros_node_->get_name()) {
++      if (topic.node_name() == node->get_name()) {
+         continue;
+       }
+       valid_subscriptions++;
+@@ -52,7 +53,7 @@
+ {
+   // Start ROS publisher
+   this->ros_publisher_ = this->factory_->create_ros_publisher(
+-    this->ros_node_,
++    this->RosNode(),
+     this->config_.ros_topic_name,
+     this->config_.publisher_queue_size);
+ }
+--- a/ros_gz_bridge/src/bridge_handle_ros_to_gz.cpp
++++ b/ros_gz_bridge/src/bridge_handle_ros_to_gz.cpp
+@@ -61,7 +61,7 @@
+ {
+   // Start ROS subscriber
+   this->ros_subscriber_ = this->factory_->create_ros_subscriber(
+-    this->ros_node_,
++    this->RosNode(),
+     this->config_.ros_topic_name,
+     this->config_.subscriber_queue_size,
+     this->gz_publisher_);
+--- a/ros_gz_bridge/src/factory.hpp
++++ b/ros_gz_bridge/src/factory.hpp
+@@ -85,7 +85,7 @@
+       &Factory<ROS_T, GZ_T>::ros_callback,
+       std::placeholders::_1, gz_pub,
+       ros_type_name_, gz_type_name_,
+-      ros_node);
++      ros_node->get_logger());
+     auto options = rclcpp::SubscriptionOptions();
+     // Ignore messages that are published from this bridge.
+     options.ignore_local_publications = true;
+@@ -126,13 +126,13 @@
+     gz::transport::Node::Publisher & gz_pub,
+     const std::string & ros_type_name,
+     const std::string & gz_type_name,
+-    rclcpp::Node::SharedPtr ros_node)
++    const rclcpp::Logger & logger)
+   {
+     GZ_T gz_msg;
+     convert_ros_to_gz(*ros_msg, gz_msg);
+     gz_pub.Publish(gz_msg);
+     RCLCPP_INFO_ONCE(
+-      ros_node->get_logger(),
++      logger,
+       "Passing message from ROS %s to Gazebo %s (showing msg only once per type)",
+       ros_type_name.c_str(), gz_type_name.c_str());
+   }
+--- a/ros_gz_bridge/src/parameter_bridge.cpp
++++ b/ros_gz_bridge/src/parameter_bridge.cpp
+@@ -171,6 +171,7 @@
+ 
+   // ROS 2 spinner
+   rclcpp::spin(bridge_node);
++  rclcpp::shutdown();
+ 
+   return 0;
+ }

@@ -49,6 +49,8 @@ def _launch_setup(context):
                     " controllers_file:=",
                     controllers_file,
                     " include_world_joint:=true",
+                    " position_proportional_gain:=",
+                    LaunchConfiguration("position_proportional_gain"),
                     " base_height:=",
                     LaunchConfiguration("base_height"),
                 ]
@@ -219,6 +221,7 @@ def generate_launch_description() -> LaunchDescription:
                 default_value=os.path.join(package_share, "config", "arm_only_moveit.rviz"),
             ),
             DeclareLaunchArgument("base_height", default_value="0.0"),
+            DeclareLaunchArgument("position_proportional_gain", default_value="0.1"),
             DeclareLaunchArgument("use_gazebo", default_value="true"),
             DeclareLaunchArgument("gz_headless", default_value="false"),
             DeclareLaunchArgument("use_rviz", default_value="true"),

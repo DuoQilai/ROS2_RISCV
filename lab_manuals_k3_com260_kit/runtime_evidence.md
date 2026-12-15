@@ -1221,3 +1221,57 @@ COM260 运行 C++17 客户端，x86 运行 MoveIt、控制器和 RViz；DDS 域�
 | 规划中取消 | 使用同一 C++ 运行封装和启动入口；两端 RRTstar 检查均在规划返回后退出 130，没有执行被中断的规划结果，详细时间和关节反馈见[第 26 章记录](#ch26) |
 
 位置适配只涉及对应示例的目标坐标；姿态、关节限位、求解种子、超时、容差、目标数量和实验顺序保持不变。三组运动的全部关节采样均在原限位内；11 个位姿终点另由 MoveIt `check_state_validity` 服务检查，原位置／姿态约束全部满足，碰撞接触数均为 0。数值见[IK 验证结果](images/ch27/ik_validation.json)，媒体信息见[校验记录](images/ch27/media_validation.json)。
+
+<a id="ch28"></a>
+
+## 第 28 章 MoveIt2 笛卡尔空间与避障
+
+教案：[MoveIt2笛卡尔空间与避障](../teaching_docs_k3_com260_kit/ch28_MoveIt2笛卡尔空间与避障.md)；实验：[第18章 实验指导书](ch18_lab.md)。
+
+COM260 原生运行 C++17 客户端；x86 运行 Gazebo Harmonic、MoveIt 2 与 RViz，使用 Humble、CycloneDDS 和域 226。运动结论同时依据执行结果与独立关节反馈。
+
+| 项目 | 实际结果 |
+|---|---|
+| 双端构建 | 第 28 章和第 29 章统一构建入口通过；包含抓放包的完整工作区两端各 12 个包，27 个新增示例均为原生 ELF64 / RISC-V 可执行文件。手册代码另在两个学生工作区构建；64 个共同源码和配置文件在本地、COM260、x86 的 SHA-256 一致 |
+| 环境与退出 | 默认模型生成结果不变；本章使用位置跟踪增益 1.0。时钟桥连续 20 次正常接收和退出、完整仿真 3 次正常停止、最终场景无残留物体；[平台检查](images/ch28/platform_validation.json) |
+| 矩形、S 形与锯齿形 | 矩形完成 4 次执行，曲线完成 5 次执行，均退出 0；[截图](images/ch28/rectangle.png)、[GIF](images/ch28/rectangle.gif)、[完整录像](images/ch28/rectangle.mp4)、[终端记录](images/ch28/rectangle.cast)；[曲线录像](images/ch28/curves.mp4) |
+| 整圆 | 圆心 `(0.4,0,0.35)` m、半径 0.10 m、419 个原角度采样点，fraction=1，4 次执行并返回 Home。实际圆周扫过 6.266662 rad，最大半径误差 0.904 mm，最大 x 偏差 0.039 mm；[截图](images/ch28/arc.png)、[GIF](images/ch28/arc.gif)、[完整录像](images/ch28/arc.mp4)、[终端记录](images/ch28/arc.cast)；[Gazebo 录像](images/ch28/arc-gazebo.mp4) |
+| 位置、姿态和关节约束 | 5 次执行成功。球心最远距离 0.163194 m，小于原半径 0.30 m；最大姿态总角误差 0.000172 rad，arm_1 最大变化 0.018196 rad，均小于原 0.10 rad 约束；[截图](images/ch28/constraints.png)、[GIF](images/ch28/constraints.gif)、[完整录像](images/ch28/constraints.mp4)、[终端记录](images/ch28/constraints.cast) |
+| 避障与场景物体 | 教案障碍物、两侧盒体避障分别完成 2、2 次执行；参考障碍物按 Enter 依次添加、变色、运动及移除，完成 3 次执行；[教案录像](images/ch28/obstacles.mp4)、[参考程序录像](images/ch28/reference-obstacles.mp4) |
+| 附着与分离 | 教案工具附着完成 3 次执行；参考程序完成目标、Down、Home 和分离，共 4 次执行。释放物体位置由实际末端变换得到；[截图](images/ch28/reference-attachment.png)、[GIF](images/ch28/reference-attachment.gif)、[完整录像](images/ch28/reference-attachment.mp4)、[终端记录](images/ch28/reference-attachment.cast) |
+| 三角形路径 | 初始障碍物场景、笛卡尔模式、逐点模式分别完成 4、4、7 次执行，退出 0；[障碍物场景录像](images/ch28/intro-triangle.mp4)、[笛卡尔录像](images/ch28/triangle.mp4)、[逐点录像](images/ch28/triangle-joint.mp4) |
+| 学生路径程序 | 从手册新建的直线、方形、避障、两种模式对比程序分别完成 2、3、1、5 次执行，均退出 0；[直线](images/ch28/student-line.mp4)、[方形](images/ch28/student-square.mp4)、[避障](images/ch28/student-avoidance.mp4)、[模式对比](images/ch28/student-comparison.mp4) |
+| 目标话题 | `/target_pose` 和 `/target_marker` 的坐标、关系式、坐标系及 20 Hz ROS 时钟频率通过检查；Ctrl+C 正常退出 0；[截图](images/ch28/target-publisher.png)、[GIF](images/ch28/target-publisher.gif)、[完整录像](images/ch28/target-publisher.mp4)、[终端记录](images/ch28/target-publisher.cast) |
+| 碰撞余量 | 0.02 m 本地余量检查中，空场景、加入与机械臂重叠的盒体、移除盒体后依次为 collision=0、1、0，程序均退出 0；[终端记录](images/ch28/collision_margin.cast)、[终端回放](images/ch28/collision_margin.mp4) |
+| 运动中取消 | 运动期间 Ctrl+C，程序退出 130；收尾采样的最大关节速度 5.05e-11 rad/s；[截图](images/ch28/cancel.png)、[GIF](images/ch28/cancel.gif)、[完整录像](images/ch28/cancel.mp4)、[终端记录](images/ch28/cancel.cast) |
+
+`eef_step` 表示笛卡尔插值步长，不是跟踪误差。学生直线、方形和模式对比的实际末端到请求折线最大距离分别为 8.681、0.903、27.182 mm；这些值由 Gazebo 关节反馈独立进行正运动学计算得到。
+
+逐项命令、执行次数、关节反馈与几何检查见[结构化结果](images/ch28/runtime_validation.json)。[源码清单](images/ch28/source_manifest.json)、[媒体校验](images/ch28/media_validation.json)。不同运行分别标记 RUN_ID；GIF 为对应连续录像的原速片段，终端示例的 GIF/MP4 由实际 CAST 渲染。
+
+<a id="ch29"></a>
+
+## 第 29 章 抓取与放置编程
+
+教案：[抓取与放置编程](../teaching_docs_k3_com260_kit/ch29_抓取与放置编程.md)；实验：[第18章 实验指导书](ch18_lab.md)。
+
+COM260 运行 C++17，Gazebo 提供机械臂和夹爪反馈；物体由 MoveIt 规划场景的 attach/detach 关系随末端搬运，释放后的位置由当时的末端变换确定。
+
+| 项目 | 实际结果 |
+|---|---|
+| 抓取位姿计算 | 原已知输入的顶部、侧面、接近与撤离位姿及变换矩阵往返检查通过，进程退出 0；[截图](images/ch29/grasp_poses.png)、[终端回放](images/ch29/grasp_poses.mp4) |
+| 夹爪控制 | 完成原开合序列、0.3 速度/加速度缩放及前半段轨迹，共 8 次执行，退出 0；[截图](images/ch29/gripper.png)、[GIF](images/ch29/gripper.gif)、[完整录像](images/ch29/gripper.mp4)、[终端记录](images/ch29/gripper.cast) |
+| 盒体与圆柱体 | 两类物体均完成附着、携带、归位、分离和移除，5 次执行成功；[截图](images/ch29/shapes.png)、[GIF](images/ch29/shapes.gif)、[完整录像](images/ch29/shapes.mp4)、[终端记录](images/ch29/shapes.cast) |
+| 完整抓放 | 接近、闭合、附着、提起、搬运、下降、打开、分离、撤离和归位共 11 次执行成功；[截图](images/ch29/grasp.png)、[GIF](images/ch29/grasp.gif)、[完整录像](images/ch29/grasp.mp4)、[终端记录](images/ch29/grasp.cast) |
+| 三物体分拣 | red、blue、plain 依次送往 red_zone、blue_zone、default，共 28 次执行，退出 0；[截图](images/ch29/sort.png)、[GIF](images/ch29/sort.gif)、[完整录像](images/ch29/sort.mp4)、[终端记录](images/ch29/sort.cast) |
+| 参考抓放 | 保留接近方向和放置候选顺序，11 次执行成功并归位；[截图](images/ch29/reference-grasp.png)、[GIF](images/ch29/reference-grasp.gif)、[完整录像](images/ch29/reference-grasp.mp4)、[终端记录](images/ch29/reference-grasp.cast) |
+| 学生关节抓放 | 保留原关节数组，10 次执行成功，物体附着和释放位置通过实际关节反馈回算；[截图](images/ch29/student-joint-grasp.png)、[GIF](images/ch29/student-joint-grasp.gif)、[完整录像](images/ch29/student-joint-grasp.mp4)、[终端记录](images/ch29/student-joint-grasp.cast) |
+| 学生笛卡尔抓放 | 默认物体完成 9 次执行，退出 0；三段实际 z 位移为 -0.190000, 0.140000, -0.169995 m，对应要求 −0.19、+0.14、−0.17 m。物体释放位置 (0.349967, -0.199960, 0.299943) m，与独立 FK 回算相差 0.000031 mm；[截图](images/ch29/student-cartesian-grasp.png)、[GIF](images/ch29/student-cartesian-grasp.gif)、[完整录像](images/ch29/student-cartesian-grasp.mp4)、[终端记录](images/ch29/student-cartesian-grasp.cast)；[Gazebo 录像](images/ch29/student-cartesian-grasp-gazebo.mp4) |
+| 修改位置和尺寸 | 物体中心 `(0.4,0.1,0.33)` m，尺寸 `(0.06,0.06,0.06)` m，完整抓放 9 次执行成功、释放反馈通过，退出 0；[截图](images/ch29/student-modified-grasp.png)、[GIF](images/ch29/student-modified-grasp.gif)、[完整录像](images/ch29/student-modified-grasp.mp4)、[终端记录](images/ch29/student-modified-grasp.cast) |
+| 服务触发 | 学生服务完成原 6 次运动并返回 success=true，随后 Ctrl+C 退出 130；[截图](images/ch29/student-service.png)、[GIF](images/ch29/student-service.gif)、[完整录像](images/ch29/student-service.mp4)、[终端记录](images/ch29/student-service.cast) |
+| 话题触发 | 原检测位姿输入后完成 6 次运动、打印处理完成，随后 Ctrl+C 退出 130；[截图](images/ch29/conveyor.png)、[GIF](images/ch29/conveyor.gif)、[完整录像](images/ch29/conveyor.mp4)、[终端记录](images/ch29/conveyor.cast) |
+| 码垛位姿 | 按原示例生成两层、每层三点共 6 个放置位姿，退出 0；此入口生成位姿序列；[截图](images/ch29/palletizing.png)、[终端回放](images/ch29/palletizing.mp4) |
+
+各运动结束后的关节速度均小于 0.001 rad/s。必要的位置差异在对应示例正文列明，仿真跟踪配置见公共环境；原 x86 文档和源码、路径尺寸、姿态与实验顺序保持不变。
+
+命令、动作结果、实际释放位置和停止反馈见[结构化结果](images/ch29/runtime_validation.json)。[源码清单](images/ch29/source_manifest.json)、[媒体校验](images/ch29/media_validation.json)。截图取自实际运行窗口，GIF 来自对应原速录像；位姿计算的终端回放由实际 CAST 渲染。

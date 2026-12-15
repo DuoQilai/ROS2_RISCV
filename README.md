@@ -140,6 +140,8 @@ COM260 Kit 教案第 9～15 章（配套实验 9、10）：[Gazebo 实验](lab_m
 | 第 25 章 | [ROS2机械臂建模](teaching_docs_k3_com260_kit/ch25_ROS2机械臂建模.md) | [环境配置](lab_manuals_k3_com260_kit/ch00_common_setup.md#ch25) | [第16章 实验指导书：机械臂 URDF 建模与状态发布](lab_manuals_k3_com260_kit/ch16_lab.md) | [实测记录](lab_manuals_k3_com260_kit/runtime_evidence.md#ch25) |
 | 第 26 章 | [MoveIt2基础](teaching_docs_k3_com260_kit/ch26_MoveIt2基础.md) | [环境配置](lab_manuals_k3_com260_kit/ch00_common_setup.md#ch26) | [第17章 实验指导书：MoveIt2 基础与运动学规划](lab_manuals_k3_com260_kit/ch17_lab.md) | [实测记录](lab_manuals_k3_com260_kit/runtime_evidence.md#ch26) |
 | 第 27 章 | [MoveIt2 C++规划](teaching_docs_k3_com260_kit/ch27_MoveIt2_C++规划.md) | [环境配置](lab_manuals_k3_com260_kit/ch00_common_setup.md#ch27) | [第17章 实验指导书：MoveIt2 基础与运动学规划](lab_manuals_k3_com260_kit/ch17_lab.md) | [实测记录](lab_manuals_k3_com260_kit/runtime_evidence.md#ch27) |
+| 第 28 章 | [MoveIt2笛卡尔空间与避障](teaching_docs_k3_com260_kit/ch28_MoveIt2笛卡尔空间与避障.md) | [环境配置](lab_manuals_k3_com260_kit/ch00_common_setup.md#ch28) | [第18章 实验指导书：MoveIt2 规划场景、避障与抓取放置](lab_manuals_k3_com260_kit/ch18_lab.md) | [实测记录](lab_manuals_k3_com260_kit/runtime_evidence.md#ch28) |
+| 第 29 章 | [抓取与放置编程](teaching_docs_k3_com260_kit/ch29_抓取与放置编程.md) | [环境配置](lab_manuals_k3_com260_kit/ch00_common_setup.md#ch29) | [第18章 实验指导书：MoveIt2 规划场景、避障与抓取放置](lab_manuals_k3_com260_kit/ch18_lab.md) | [实测记录](lab_manuals_k3_com260_kit/runtime_evidence.md#ch29) |
 
 ---
 

@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>moveit_cartesian_lab_cpp</name><version>0.1.0</version>
+  <description>Cartesian line, square and comparison laboratory.</description>
+  <maintainer email="duoqilai@outlook.com">DuoQilai</maintainer>
+  <license>Apache-2.0</license><buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>moveit_cartesian_cpp</depend><depend>moveit_scene_cpp</depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

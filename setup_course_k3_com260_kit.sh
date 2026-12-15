@@ -24,10 +24,10 @@ dependencies=(
 )
 mode=${1:---help}
 case "$mode" in
-  --prepare-ch21-slam|--build-ch21-slam|--build-ch21-lvi|--build-ch21-frameworks|--prepare-ch26-moveit|--build-ch26|--build-ch27) ;;
+  --prepare-ch21-slam|--build-ch21-slam|--build-ch21-lvi|--build-ch21-frameworks|--prepare-ch26-moveit|--build-ch26|--build-ch27|--build-ch28|--build-ch29) ;;
   --dry-run|--install-deps|--install-deps-ch20-ch21|--install-deps-ch24-ch25|--build|--build-ch02|--build-ch03|--build-ch04|--build-ch05|--build-ch06|--build-ch07|--build-ch08|--build-ch09|--build-ch10|--build-ch16|--build-ch17|--build-ch18|--build-ch19|--build-ch20|--build-ch21|--build-ch22|--build-ch23|--build-ch24|--build-ch25) ;;
   --help)
-    printf '%s\n' 'Usage: bash setup_course_k3_com260_kit.sh --dry-run|--install-deps|--install-deps-ch20-ch21|--install-deps-ch24-ch25|--build|--build-ch02|--build-ch03|--build-ch04|--build-ch05|--build-ch06|--build-ch07|--build-ch08|--build-ch09|--build-ch10|--build-ch16|--build-ch17|--build-ch18|--build-ch19|--build-ch20|--build-ch21|--build-ch22|--build-ch23|--build-ch24|--build-ch25|--prepare-ch21-slam|--build-ch21-slam|--build-ch21-lvi|--build-ch21-frameworks|--prepare-ch26-moveit|--build-ch26|--build-ch27' \
+    printf '%s\n' 'Usage: bash setup_course_k3_com260_kit.sh --dry-run|--install-deps|--install-deps-ch20-ch21|--install-deps-ch24-ch25|--build|--build-ch02|--build-ch03|--build-ch04|--build-ch05|--build-ch06|--build-ch07|--build-ch08|--build-ch09|--build-ch10|--build-ch16|--build-ch17|--build-ch18|--build-ch19|--build-ch20|--build-ch21|--build-ch22|--build-ch23|--build-ch24|--build-ch25|--prepare-ch21-slam|--build-ch21-slam|--build-ch21-lvi|--build-ch21-frameworks|--prepare-ch26-moveit|--build-ch26|--build-ch27|--build-ch28|--build-ch29' \
       '--dry-run       Resolve chapter 1-8 dependencies without installing them.' \
       '--install-deps  Install chapter 1-8 dependencies; sudo may ask for your password.' \
       '--install-deps-ch20-ch21  Install BehaviorTree.CPP, OpenCV and Open3D dependencies.' \
@@ -55,6 +55,8 @@ case "$mode" in
       '--prepare-ch26-moveit  Extract native MoveIt dependencies in a private directory.' \
       '--build-ch26    Build the MoveIt configuration, services and planning examples.' \
       '--build-ch27    Build the MoveIt C++ motion and kinematics examples.' \
+      '--build-ch28    Build the Cartesian path and obstacle planning examples.' \
+      '--build-ch29    Build the grasp pose and pick-and-place examples.' \
       '--prepare-ch21-slam  Build pinned ORB-SLAM3 dependencies in the user directory.' \
       '--build-ch21-slam    Build the C++ RGB-D node and bag trajectory evaluator.' \
       '--build-ch21-lvi     Build LVI-SAM and its private libraries for the handheld dataset.' \
@@ -237,7 +239,7 @@ if [[ $mode == --build-ch24 || $mode == --build-ch25 ]]; then
     packages=(arm_description my_arm_description arm_state_publisher mesh_tools_cpp)
   fi
 fi
-if [[ $mode == --build-ch26 || $mode == --build-ch27 ]]; then
+if [[ $mode == --build-ch26 || $mode == --build-ch27 || $mode == --build-ch28 || $mode == --build-ch29 ]]; then
   workspace="$HOME/ros2_course_com260_ch26_ch27_ws"
   workspace_marker=.com260-ch26-ch27
   env_dir="$HOME/.config/ros2-course-com260-ch26-ch27"
@@ -245,13 +247,20 @@ if [[ $mode == --build-ch26 || $mode == --build-ch27 ]]; then
   chapter=${mode#--build-ch}
   packages=(xarm_ros2_arm_only xarm_moveit_config moveit_fk_ik_lab_cpp moveit_motion_lab_cpp moveit_basics_cpp moveit_planning_cpp)
   [[ -r "$HOME/ros2_course_com260_ch26_ch27_deps/env.bash" ]] || die 'Run --prepare-ch26-moveit first.'
+  if [[ $chapter == 28 || $chapter == 29 ]]; then
+    workspace="$HOME/ros2_course_com260_ch28_ch29_ws"
+    workspace_marker=.com260-ch28-ch29
+    env_dir="$HOME/.config/ros2-course-com260-ch28-ch29"
+    packages+=(moveit_cartesian_cpp moveit_cartesian_lab_cpp moveit_scene_cpp)
+    if [[ $mode == --build-ch29 ]]; then packages+=(moveit_grasp_cpp moveit_pick_place_lab_cpp); fi
+  fi
 fi
 sources=()
 for package in "${packages[@]}"; do
   [[ -f "$source_root/$package/package.xml" ]] || die "Missing package source: $source_root/$package; sync the chapter files first."
   sources+=("$source_root/$package")
 done
-if [[ $chapter == 26 || $chapter == 27 ]]; then
+if [[ $chapter == 26 || $chapter == 27 || $chapter == 28 || $chapter == 29 ]]; then
   sources+=("$root/src/xarm_description")
   packages+=(xarm_description)
 fi
@@ -267,7 +276,7 @@ if [[ $chapter == 10 || $chapter == 16 || $chapter == 17 || $chapter == 18 || $c
   source "$HOME/ros2_course_com260_ch09_ch10_deps_ws/install/setup.bash"
 fi
 cmake_extra=()
-if [[ $chapter == 26 || $chapter == 27 ]]; then
+if [[ $chapter == 26 || $chapter == 27 || $chapter == 28 || $chapter == 29 ]]; then
   source "$HOME/ros2_course_com260_ch26_ch27_deps/env.bash"
   cmake_extra=(-DCMAKE_FIND_ROOT_PATH="$COM260_MOVEIT_ROOT" -DCMAKE_FIND_ROOT_PATH_MODE_PROGRAM=NEVER
     -DCMAKE_FIND_ROOT_PATH_MODE_PACKAGE=BOTH -DCMAKE_FIND_ROOT_PATH_MODE_LIBRARY=BOTH -DCMAKE_FIND_ROOT_PATH_MODE_INCLUDE=BOTH
@@ -403,9 +412,38 @@ source "$HOME/ros2_course_com260_ch26_ch27_ws/install/setup.bash"
 source "$HOME/.config/ros2-course-com260-ch26-ch27/dds.bash"
 EOF
 fi
+if [[ $chapter == 28 || $chapter == 29 ]]; then
+  cat >"$env_dir/env.bash" <<'EOF'
+source "$HOME/ros2_course_com260_ch26_ch27_deps/env.bash"
+source "$HOME/ros2_course_com260_ch28_ch29_ws/install/setup.bash"
+source "$HOME/.config/ros2-course-com260-ch26-ch27/dds.bash"
+EOF
+fi
 set +u
 source "$env_dir/env.bash"
 set -u
+if [[ $chapter == 28 || $chapter == 29 ]]; then
+  python3 - "$env_dir/moveit-client.yaml" <<'PYMODEL'
+from pathlib import Path
+import sys
+import xacro
+import yaml
+from ament_index_python.packages import get_package_share_directory
+arm = Path(get_package_share_directory("xarm_ros2_arm_only"))
+config = Path(get_package_share_directory("xarm_moveit_config")) / "config"
+parameters = {
+    "robot_description": xacro.process_file(str(arm / "urdf/arm_only_xarm.urdf.xacro"),
+        mappings={"use_ros2_control": "false"}).toxml(),
+    "robot_description_semantic": (config / "xarm.srdf").read_text(),
+    "robot_description_kinematics": {"xarm": {
+        "kinematics_solver": "kdl_kinematics_plugin/KDLKinematicsPlugin",
+        "kinematics_solver_timeout": 0.2}},
+    "robot_description_planning": yaml.safe_load((arm / "config/arm_only_joint_limits.yaml").read_text()),
+    "use_sim_time": True,
+}
+Path(sys.argv[1]).write_text(yaml.safe_dump({"/**": {"ros__parameters": parameters}}))
+PYMODEL
+fi
 for package in "${packages[@]}"; do ros2 pkg prefix "$package"; done
 if [[ $chapter == 01 ]]; then
   printf 'COM260_CH01_BUILD_TEST_EXIT=0\n'

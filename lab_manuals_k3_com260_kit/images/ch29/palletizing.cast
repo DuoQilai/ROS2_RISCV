@@ -1,0 +1,5 @@
+{"version":3,"term":{"cols":120,"rows":28},"timestamp":1796911371,"command":"ssh -tt -o BatchMode=yes com260 'bash -lc '\"'\"'source ~/.config/ros2-course-com260-ch28-ch29/env.bash; set -ex; ros2 run moveit_grasp_cpp palletizing --ros-args --params-file /home/com260/.config/ros2-course-com260-ch28-ch29/moveit-client.yaml'\"'\"''","title":"COM260 C++ palletizing","env":{"SHELL":"/bin/zsh"}}
+[1.999, "o", "+ ros2 run moveit_grasp_cpp palletizing --ros-args --params-file /home/com260/.config/ros2-course-com260-ch28-ch29/moveit-client.yaml\r\n"]
+[0.602, "o", "放置位姿: 0.2,-0.1,0.15 orientation.w=1\r\n放置位姿: 0.2,0,0.15 orientation.w=1\r\n放置位姿: 0.2,0.1,0.15 orientation.w=1\r\n放置位姿: 0.25,-0.1,0.25 orientation.w=1\r\n放置位姿: 0.25,0,0.25 orientation.w=1\r\n放置位姿: 0.25,0.1,0.25 orientation.w=1\r\n码垛已满\r\n"]
+[0.068, "o", "Connection to 192.168.1.88 closed.\r\r\n"]
+[0.002, "x", "0"]
