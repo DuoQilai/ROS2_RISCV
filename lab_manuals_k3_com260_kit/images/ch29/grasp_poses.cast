@@ -1,0 +1,5 @@
+{"version":3,"term":{"cols":120,"rows":28},"timestamp":1796911369,"command":"ssh -tt -o BatchMode=yes com260 'bash -lc '\"'\"'source ~/.config/ros2-course-com260-ch28-ch29/env.bash; set -ex; ros2 run moveit_grasp_cpp grasp_poses --ros-args --params-file /home/com260/.config/ros2-course-com260-ch28-ch29/moveit-client.yaml'\"'\"''","title":"COM260 C++ grasp_poses","env":{"SHELL":"/bin/zsh"}}
+[1.990, "o", "+ ros2 run moveit_grasp_cpp grasp_poses --ros-args --params-file /home/com260/.config/ros2-course-com260-ch28-ch29/moveit-client.yaml\r\n"]
+[0.639, "o", "0.4,0.1,0.2\r\n0.4,0.1,0.3\r\n0.4,0.1,0.35\r\n0.4,0.1,0.15\r\n0.3,0.1,0.15\r\n0.3,0.1,0.15\r\n0.4,0.1,0.15\r\n0.4,0,0.15\r\n0.4,0,0.15\r\n位姿矩阵往返检查通过\r\n"]
+[0.032, "o", "Connection to 192.168.1.88 closed.\r\r\n"]
+[0.002, "x", "0"]

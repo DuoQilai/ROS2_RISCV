@@ -41,13 +41,14 @@ def launch_nodes(context):
         Node(package="moveit_ros_move_group", executable="move_group",
              parameters=[parameters], output="screen"),
         Node(package="rviz2", executable="rviz2",
-             arguments=["-d", str(config / "moveit.rviz")],
+             arguments=["-d", LaunchConfiguration("rviz_config")],
              parameters=[model_parameters], output="screen"),
     ]
     if gazebo:
         nodes.insert(0, IncludeLaunchDescription(
             PythonLaunchDescriptionSource(str(arm / "launch/arm_only.launch.py")),
-            launch_arguments={"run_move_group": "false", "use_rviz": "false"}.items()))
+            launch_arguments={"run_move_group": "false", "use_rviz": "false",
+                              "position_proportional_gain": LaunchConfiguration("position_proportional_gain")}.items()))
     else:
         robot = {"robot_description": description, "use_sim_time": False}
         nodes.extend([
@@ -64,7 +65,10 @@ def launch_nodes(context):
 
 
 def generate_launch_description():
+    config = Path(get_package_share_directory("xarm_moveit_config")) / "config"
     return LaunchDescription([
         DeclareLaunchArgument("gazebo", default_value="false"),
+        DeclareLaunchArgument("position_proportional_gain", default_value="0.1"),
+        DeclareLaunchArgument("rviz_config", default_value=str(config / "moveit.rviz")),
         OpaqueFunction(function=launch_nodes),
     ])

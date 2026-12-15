@@ -1,0 +1,363 @@
+{
+  "native_cpp_executables": {
+    "count": 27,
+    "executables": [
+      {
+        "package": "moveit_cartesian_cpp",
+        "executable": "cartesian_arc",
+        "format": "ELF64 RISC-V",
+        "sha256": "2a6440448fb9dbdda8e76227e4d8b1ff417616795ccda2d2e282f4e8cb686272"
+      },
+      {
+        "package": "moveit_cartesian_cpp",
+        "executable": "cartesian_line",
+        "format": "ELF64 RISC-V",
+        "sha256": "87c515673e0e2213ab09ddc0c90108c0260cf721f591c4654b5b13d3aad9573f"
+      },
+      {
+        "package": "moveit_cartesian_cpp",
+        "executable": "curve_paths",
+        "format": "ELF64 RISC-V",
+        "sha256": "5d8993f61034a0ec9971243ff0634796a19a3213951b8516b8244a27af8f7056"
+      },
+      {
+        "package": "moveit_cartesian_lab_cpp",
+        "executable": "beeline_demo",
+        "format": "ELF64 RISC-V",
+        "sha256": "54db2a48ed3509a96f89ada208d6f9d545d00a9daca6140319c9988483a1a43f"
+      },
+      {
+        "package": "moveit_cartesian_lab_cpp",
+        "executable": "comparison",
+        "format": "ELF64 RISC-V",
+        "sha256": "43cd3a316f45b4da168ea5a330229a75345776051c470742036d2108a04aa2c4"
+      },
+      {
+        "package": "moveit_cartesian_lab_cpp",
+        "executable": "line_path",
+        "format": "ELF64 RISC-V",
+        "sha256": "eb986738f5cec9431d7290e0fc07a889206620805488abc3ceac553336753316"
+      },
+      {
+        "package": "moveit_cartesian_lab_cpp",
+        "executable": "obstacle_avoidance",
+        "format": "ELF64 RISC-V",
+        "sha256": "fcafa882cae0b1c1c0241d9a279c687681e24889f70209d6763a13fc9d3141d6"
+      },
+      {
+        "package": "moveit_cartesian_lab_cpp",
+        "executable": "square_path",
+        "format": "ELF64 RISC-V",
+        "sha256": "c36a3b835794de727324d786920d8f4e02756206b7600e73abb9c5867e9df99f"
+      },
+      {
+        "package": "moveit_scene_cpp",
+        "executable": "attach_demo",
+        "format": "ELF64 RISC-V",
+        "sha256": "66466619d8750602556c89223ffed6fed7787b1fddf847fbea71ba9bc1e927a6"
+      },
+      {
+        "package": "moveit_scene_cpp",
+        "executable": "attach_reference",
+        "format": "ELF64 RISC-V",
+        "sha256": "45a3e9b84887fe80fbaeb281dba82f8edf66d926ebb0452b6da43b4040828f36"
+      },
+      {
+        "package": "moveit_scene_cpp",
+        "executable": "collision_margin",
+        "format": "ELF64 RISC-V",
+        "sha256": "45b86e9903c2ca67295a0f33d174d1a213a0f6bb48f7c2bfd24523e85a6e4b1a"
+      },
+      {
+        "package": "moveit_scene_cpp",
+        "executable": "constrained_planner",
+        "format": "ELF64 RISC-V",
+        "sha256": "66fae3d8997d435df71852b0554e89c255f459de2091033e3dac272c4ebf76f0"
+      },
+      {
+        "package": "moveit_scene_cpp",
+        "executable": "obstacle_avoidance",
+        "format": "ELF64 RISC-V",
+        "sha256": "56d699980740ec4bc19e66640d50c250971ca392503ddcdd6d80c76f925c6a55"
+      },
+      {
+        "package": "moveit_scene_cpp",
+        "executable": "obstacle_demo",
+        "format": "ELF64 RISC-V",
+        "sha256": "1cfa87068cb442dacfdc57f8b34c4b7946bdcda8d2422e590b1665b83740b3b5"
+      },
+      {
+        "package": "moveit_scene_cpp",
+        "executable": "obstacles_demo",
+        "format": "ELF64 RISC-V",
+        "sha256": "64a99b51cd1f5e74a73f16e0c8014f841fe003d38f29327502440ea98b41e0d3"
+      },
+      {
+        "package": "moveit_scene_cpp",
+        "executable": "target_publisher",
+        "format": "ELF64 RISC-V",
+        "sha256": "e450706612ff0363758859be56f4fa29935ae2ab559927349e0fc955cd3241e5"
+      },
+      {
+        "package": "moveit_grasp_cpp",
+        "executable": "attach_shapes",
+        "format": "ELF64 RISC-V",
+        "sha256": "f7b05b2a940531848bf474b93c7eb0d164291bee43c7cbdb729bcc240e417a8b"
+      },
+      {
+        "package": "moveit_grasp_cpp",
+        "executable": "conveyor_grasp",
+        "format": "ELF64 RISC-V",
+        "sha256": "f66a35953cf79ae403f599c6726b2aa4003df50a7244c53d91ddfdf1778d04b1"
+      },
+      {
+        "package": "moveit_grasp_cpp",
+        "executable": "grasp_poses",
+        "format": "ELF64 RISC-V",
+        "sha256": "b77e971ebc938266461b234ee324742b8481374cdbd2772c06258fa64aee64b5"
+      },
+      {
+        "package": "moveit_grasp_cpp",
+        "executable": "gripper_control",
+        "format": "ELF64 RISC-V",
+        "sha256": "f0790425ca96682d93b3fb374897147740cd1528149aa9285629d77253672dfa"
+      },
+      {
+        "package": "moveit_grasp_cpp",
+        "executable": "multi_object_sorter",
+        "format": "ELF64 RISC-V",
+        "sha256": "374038c5870fb566570e806c4d1d16a67b9ea994158b1786f61d8416e906cdab"
+      },
+      {
+        "package": "moveit_grasp_cpp",
+        "executable": "palletizing",
+        "format": "ELF64 RISC-V",
+        "sha256": "4217c40843c889f96c62bc82b78e4c9a92616dfb28eda88a224d8d4f1282f072"
+      },
+      {
+        "package": "moveit_grasp_cpp",
+        "executable": "pick_and_place",
+        "format": "ELF64 RISC-V",
+        "sha256": "ce3a6efe5306bd8918273eb9ef49d54f243669df6fdc8a7a23ceb7feff8e7225"
+      },
+      {
+        "package": "moveit_pick_place_lab_cpp",
+        "executable": "cartesian_pick_place",
+        "format": "ELF64 RISC-V",
+        "sha256": "3cf5921454455c762e85bfb197826f37b6525b4e535879057adf28c31ff24881"
+      },
+      {
+        "package": "moveit_pick_place_lab_cpp",
+        "executable": "pick_place_demo",
+        "format": "ELF64 RISC-V",
+        "sha256": "d54a88bfd8505047c45a3f08f8423580d787c2fd14e20327e5ab12a151cecea7"
+      },
+      {
+        "package": "moveit_pick_place_lab_cpp",
+        "executable": "pick_place_reference",
+        "format": "ELF64 RISC-V",
+        "sha256": "6b494364eb8ffdc5875245cade45fb260d06929866ba57140a1781c13b1ec849"
+      },
+      {
+        "package": "moveit_pick_place_lab_cpp",
+        "executable": "pick_place_server",
+        "format": "ELF64 RISC-V",
+        "sha256": "70f9dcd17a549739486458b3b64f2a7b399b28a1d8e7f26ff1bec5fff6c9e5cc"
+      }
+    ]
+  },
+  "default_robot_model_unchanged": true,
+  "default_robot_model_sha256": "e7d6c44382f20f29dd05ac055e9f492c80c9974f10fe35503c2a516b3a417083",
+  "chapter_position_proportional_gain": 1.0,
+  "shared_default_position_proportional_gain": 0.1,
+  "clock_bridge_checks": [
+    {
+      "index": 1,
+      "exit": 0,
+      "samples": 197,
+      "advancing": true,
+      "monotonic": true
+    },
+    {
+      "index": 2,
+      "exit": 0,
+      "samples": 195,
+      "advancing": true,
+      "monotonic": true
+    },
+    {
+      "index": 3,
+      "exit": 0,
+      "samples": 191,
+      "advancing": true,
+      "monotonic": true
+    },
+    {
+      "index": 4,
+      "exit": 0,
+      "samples": 194,
+      "advancing": true,
+      "monotonic": true
+    },
+    {
+      "index": 5,
+      "exit": 0,
+      "samples": 195,
+      "advancing": true,
+      "monotonic": true
+    },
+    {
+      "index": 6,
+      "exit": 0,
+      "samples": 193,
+      "advancing": true,
+      "monotonic": true
+    },
+    {
+      "index": 7,
+      "exit": 0,
+      "samples": 191,
+      "advancing": true,
+      "monotonic": true
+    },
+    {
+      "index": 8,
+      "exit": 0,
+      "samples": 190,
+      "advancing": true,
+      "monotonic": true
+    },
+    {
+      "index": 9,
+      "exit": 0,
+      "samples": 194,
+      "advancing": true,
+      "monotonic": true
+    },
+    {
+      "index": 10,
+      "exit": 0,
+      "samples": 194,
+      "advancing": true,
+      "monotonic": true
+    },
+    {
+      "index": 11,
+      "exit": 0,
+      "samples": 197,
+      "advancing": true,
+      "monotonic": true
+    },
+    {
+      "index": 12,
+      "exit": 0,
+      "samples": 198,
+      "advancing": true,
+      "monotonic": true
+    },
+    {
+      "index": 13,
+      "exit": 0,
+      "samples": 196,
+      "advancing": true,
+      "monotonic": true
+    },
+    {
+      "index": 14,
+      "exit": 0,
+      "samples": 196,
+      "advancing": true,
+      "monotonic": true
+    },
+    {
+      "index": 15,
+      "exit": 0,
+      "samples": 193,
+      "advancing": true,
+      "monotonic": true
+    },
+    {
+      "index": 16,
+      "exit": 0,
+      "samples": 194,
+      "advancing": true,
+      "monotonic": true
+    },
+    {
+      "index": 17,
+      "exit": 0,
+      "samples": 191,
+      "advancing": true,
+      "monotonic": true
+    },
+    {
+      "index": 18,
+      "exit": 0,
+      "samples": 196,
+      "advancing": true,
+      "monotonic": true
+    },
+    {
+      "index": 19,
+      "exit": 0,
+      "samples": 190,
+      "advancing": true,
+      "monotonic": true
+    },
+    {
+      "index": 20,
+      "exit": 0,
+      "samples": 192,
+      "advancing": true,
+      "monotonic": true
+    }
+  ],
+  "full_simulation_clean_shutdowns": 3,
+  "scene_cleanup": {
+    "world_objects": [],
+    "attached_objects": [],
+    "allowed_collision_object_entries": [],
+    "pass": true
+  },
+  "circle_repeats": [
+    {
+      "joint_samples": 537,
+      "circle_samples": 438,
+      "center": [
+        0.4,
+        0.0,
+        0.35
+      ],
+      "radius": 0.1,
+      "max_x_deviation_m": 4.042013270105782e-05,
+      "max_radius_error_m": 0.0008459877592256887,
+      "actual_sweep_rad": 6.267041614300423
+    },
+    {
+      "joint_samples": 537,
+      "circle_samples": 438,
+      "center": [
+        0.4,
+        0.0,
+        0.35
+      ],
+      "radius": 0.1,
+      "max_x_deviation_m": 4.199824806822017e-05,
+      "max_radius_error_m": 0.0007507791195186381,
+      "actual_sweep_rad": 6.26564742595396
+    },
+    {
+      "joint_samples": 536,
+      "circle_samples": 438,
+      "center": [
+        0.4,
+        0.0,
+        0.35
+      ],
+      "radius": 0.1,
+      "max_x_deviation_m": 3.9071822769021214e-05,
+      "max_radius_error_m": 0.0009035760715546681,
+      "actual_sweep_rad": 6.26666153575574
+    }
+  ]
+}

@@ -1,0 +1,1655 @@
+{
+  "chapter": 28,
+  "language": "C++17",
+  "client": "COM260 / riscv64 / Humble",
+  "simulation": "x86 / Gazebo Harmonic / MoveIt 2 / Humble",
+  "cases": {
+    "rectangle": {
+      "command": [
+        "ros2",
+        "run",
+        "moveit_cartesian_cpp",
+        "cartesian_line",
+        "--ros-args",
+        "--params-file",
+        "/home/com260/.config/ros2-course-com260-ch28-ch29/moveit-client.yaml"
+      ],
+      "exit": 0,
+      "execution_successes": 4,
+      "joint_samples": 2687,
+      "final_positions": {
+        "arm_1_joint": 7.062359630181e-05,
+        "arm_2_joint": -1.2437223663172128e-05,
+        "arm_3_joint": 4.6242525920328204e-05,
+        "arm_4_joint": -4.293208174858687e-05,
+        "arm_5_joint": -7.08339606652719e-05,
+        "arm_6_joint": 5.126491508350763e-05,
+        "gripper_1_joint": 0.6499446959940247,
+        "gripper_2_joint": 0.6499805021361433
+      },
+      "final_velocities": {
+        "arm_1_joint": 3.037053573039239e-14,
+        "arm_2_joint": 4.2923997689570115e-14,
+        "arm_3_joint": -6.330393566116033e-14,
+        "arm_4_joint": 2.46601350450959e-13,
+        "arm_5_joint": 5.172927109451178e-14,
+        "arm_6_joint": -3.547609254972439e-13,
+        "gripper_1_joint": -4.907149854646228e-15,
+        "gripper_2_joint": -4.444337828530057e-15
+      },
+      "run_id": "ch2829-final-lessons-20261211",
+      "elapsed_wall_seconds": 133.64629316329956,
+      "expected_exit": 0,
+      "pass": true,
+      "feedback": {
+        "samples": 2687,
+        "wall_seconds": 134.29671025276184,
+        "joint_span_rad": {
+          "arm_1_joint": 0.7203693992212293,
+          "arm_2_joint": 2.080688845410951,
+          "arm_3_joint": 0.6329087676179933,
+          "arm_4_joint": 3.5262911676600304,
+          "arm_5_joint": 0.46112923560394703,
+          "arm_6_joint": 2.424958493265917,
+          "gripper_1_joint": 1.3628553841016355e-10,
+          "gripper_2_joint": 1.3404466425726014e-10
+        },
+        "final_positions": {
+          "arm_1_joint": 7.062359630181e-05,
+          "arm_2_joint": -1.2437223663172128e-05,
+          "arm_3_joint": 4.6242525920328204e-05,
+          "arm_4_joint": -4.293208174858687e-05,
+          "arm_5_joint": -7.08339606652719e-05,
+          "arm_6_joint": 5.126491508350763e-05,
+          "gripper_1_joint": 0.6499446959940247,
+          "gripper_2_joint": 0.6499805021361433
+        },
+        "final_tip_xyz_m": [
+          -0.017986401813845105,
+          0.0001978717861791265,
+          0.7900002250430473
+        ],
+        "final_tip_rotation": [
+          [
+            4.313540444799801e-07,
+            4.970536674444747e-05,
+            -0.9999999987645951
+          ],
+          [
+            -3.6765718541765833e-06,
+            0.9999999987579294,
+            4.9705365158212064e-05
+          ],
+          [
+            0.9999999999931481,
+            3.6765504090242337e-06,
+            4.315367892965914e-07
+          ]
+        ]
+      }
+    },
+    "arc": {
+      "command": [
+        "ros2",
+        "run",
+        "moveit_cartesian_cpp",
+        "cartesian_arc",
+        "--ros-args",
+        "--params-file",
+        "/home/com260/.config/ros2-course-com260-ch28-ch29/moveit-client.yaml"
+      ],
+      "exit": 0,
+      "execution_successes": 4,
+      "joint_samples": 2783,
+      "final_positions": {
+        "arm_1_joint": -5.9017135873319866e-05,
+        "arm_2_joint": 3.253560344460116e-05,
+        "arm_3_joint": 6.276031836465727e-05,
+        "arm_4_joint": -7.328528347856262e-05,
+        "arm_5_joint": 5.766915923045167e-05,
+        "arm_6_joint": 7.124569957922937e-05,
+        "gripper_1_joint": 2.2331375365587772e-12,
+        "gripper_2_joint": 2.2409898382087258e-12
+      },
+      "final_velocities": {
+        "arm_1_joint": 6.663467588580337e-13,
+        "arm_2_joint": 1.7123455431367063e-13,
+        "arm_3_joint": -1.2362209407458958e-12,
+        "arm_4_joint": 8.552013264218061e-13,
+        "arm_5_joint": 1.665718886607881e-12,
+        "arm_6_joint": -1.0723045715255175e-12,
+        "gripper_1_joint": 5.031375706690544e-19,
+        "gripper_2_joint": 1.1824579943670033e-18
+      },
+      "run_id": "ch2829-final-circle-3-20261211",
+      "elapsed_wall_seconds": 138.5037224292755,
+      "expected_exit": 0,
+      "pass": true,
+      "feedback": {
+        "samples": 2783,
+        "wall_seconds": 139.11171889305115,
+        "joint_span_rad": {
+          "arm_1_joint": 1.4690410827083284,
+          "arm_2_joint": 0.8957648794664964,
+          "arm_3_joint": 1.4026586231409826,
+          "arm_4_joint": 1.71522380285048,
+          "arm_5_joint": 0.9061608416392344,
+          "arm_6_joint": 1.0400423327819444,
+          "gripper_1_joint": 3.721378125245037e-11,
+          "gripper_2_joint": 3.2576965508830814e-11
+        },
+        "final_positions": {
+          "arm_1_joint": -5.9017135873319866e-05,
+          "arm_2_joint": 3.253560344460116e-05,
+          "arm_3_joint": 6.276031836465727e-05,
+          "arm_4_joint": -7.328528347856262e-05,
+          "arm_5_joint": 5.766915923045167e-05,
+          "arm_6_joint": 7.124569957922937e-05,
+          "gripper_1_joint": 2.2331375365587772e-12,
+          "gripper_2_joint": 2.2409898382087258e-12
+        },
+        "final_tip_xyz_m": [
+          -0.018004598639269623,
+          0.00019553937616822837,
+          0.7899994154707055
+        ],
+        "final_tip_rotation": [
+          [
+            -3.4168998864421896e-05,
+            6.508554669553425e-05,
+            -0.9999999972981756
+          ],
+          [
+            -3.6707986410778725e-06,
+            0.99999999787519,
+            6.508567216060446e-05
+          ],
+          [
+            0.9999999994095021,
+            3.6730225434181653e-06,
+            -3.41687598758829e-05
+          ]
+        ]
+      },
+      "geometry": {
+        "joint_samples": 536,
+        "circle_samples": 438,
+        "center": [
+          0.4,
+          0.0,
+          0.35
+        ],
+        "radius": 0.1,
+        "max_x_deviation_m": 3.9071822769021214e-05,
+        "max_radius_error_m": 0.0009035760715546681,
+        "actual_sweep_rad": 6.26666153575574
+      }
+    },
+    "curves": {
+      "command": [
+        "ros2",
+        "run",
+        "moveit_cartesian_cpp",
+        "curve_paths",
+        "--ros-args",
+        "--params-file",
+        "/home/com260/.config/ros2-course-com260-ch28-ch29/moveit-client.yaml"
+      ],
+      "exit": 0,
+      "execution_successes": 5,
+      "joint_samples": 4063,
+      "final_positions": {
+        "arm_1_joint": -3.14677660718687e-05,
+        "arm_2_joint": -7.778877791779475e-05,
+        "arm_3_joint": -6.886386464369232e-05,
+        "arm_4_joint": -7.617997607327534e-05,
+        "arm_5_joint": 5.8272352672988815e-05,
+        "arm_6_joint": 7.163872168999256e-05,
+        "gripper_1_joint": 0.6499446959940217,
+        "gripper_2_joint": 0.6499805021361438
+      },
+      "final_velocities": {
+        "arm_1_joint": -2.145263845309154e-13,
+        "arm_2_joint": 8.515410598874951e-14,
+        "arm_3_joint": 4.682997052478117e-13,
+        "arm_4_joint": 3.0475622025960547e-13,
+        "arm_5_joint": -5.531627774921482e-13,
+        "arm_6_joint": -3.752120142364035e-13,
+        "gripper_1_joint": 5.1535923965839725e-15,
+        "gripper_2_joint": -4.1191178343658735e-15
+      },
+      "run_id": "ch2829-final-lessons-20261211",
+      "elapsed_wall_seconds": 202.50638961791992,
+      "expected_exit": 0,
+      "pass": true,
+      "feedback": {
+        "samples": 4063,
+        "wall_seconds": 203.0933961868286,
+        "joint_span_rad": {
+          "arm_1_joint": 0.8960394652996169,
+          "arm_2_joint": 1.893148857541251,
+          "arm_3_joint": 0.8736034037286848,
+          "arm_4_joint": 3.283266121013064,
+          "arm_5_joint": 0.7078413308386755,
+          "arm_6_joint": 1.990025807670113,
+          "gripper_1_joint": 7.51209094929095e-11,
+          "gripper_2_joint": 7.846590044380264e-11
+        },
+        "final_positions": {
+          "arm_1_joint": -3.14677660718687e-05,
+          "arm_2_joint": -7.778877791779475e-05,
+          "arm_3_joint": -6.886386464369232e-05,
+          "arm_4_joint": -7.617997607327534e-05,
+          "arm_5_joint": 5.8272352672988815e-05,
+          "arm_6_joint": 7.163872168999256e-05,
+          "gripper_1_joint": 0.6499446959940217,
+          "gripper_2_joint": 0.6499805021361438
+        },
+        "final_tip_xyz_m": [
+          -0.017942555599175018,
+          0.00019603917328723974,
+          0.7900013983388726
+        ],
+        "final_tip_rotation": [
+          [
+            7.86566722689298e-05,
+            -3.83860734232308e-05,
+            -0.9999999961698183
+          ],
+          [
+            -3.666281560226839e-06,
+            0.9999999992565224,
+            -3.838636191922549e-05
+          ],
+          [
+            0.9999999968998426,
+            3.669300889673393e-06,
+            7.86565314762972e-05
+          ]
+        ]
+      }
+    },
+    "constraints": {
+      "command": [
+        "ros2",
+        "run",
+        "moveit_scene_cpp",
+        "constrained_planner",
+        "--ros-args",
+        "--params-file",
+        "/home/com260/.config/ros2-course-com260-ch28-ch29/moveit-client.yaml"
+      ],
+      "exit": 0,
+      "execution_successes": 5,
+      "joint_samples": 3347,
+      "final_positions": {
+        "arm_1_joint": 8.703243101551121e-05,
+        "arm_2_joint": 7.166365802256219e-05,
+        "arm_3_joint": -8.08389450313054e-06,
+        "arm_4_joint": -9.830064186485073e-05,
+        "arm_5_joint": -2.6814785499112275e-05,
+        "arm_6_joint": 9.761207068044067e-05,
+        "gripper_1_joint": 0.6499446959940246,
+        "gripper_2_joint": 0.6499805021361426
+      },
+      "final_velocities": {
+        "arm_1_joint": 2.0142893429608844e-13,
+        "arm_2_joint": 7.323655570878884e-14,
+        "arm_3_joint": -2.75317739255581e-13,
+        "arm_4_joint": 2.982544766716444e-13,
+        "arm_5_joint": -1.0962251410979486e-12,
+        "arm_6_joint": 5.83404418524891e-13,
+        "gripper_1_joint": -4.299281742246863e-15,
+        "gripper_2_joint": 3.963179068776357e-15
+      },
+      "run_id": "ch2829-final-lessons-20261211",
+      "elapsed_wall_seconds": 166.71086740493774,
+      "expected_exit": 0,
+      "pass": true,
+      "feedback": {
+        "samples": 3347,
+        "wall_seconds": 167.3065152168274,
+        "joint_span_rad": {
+          "arm_1_joint": 0.5672240145873161,
+          "arm_2_joint": 1.315071429360464,
+          "arm_3_joint": 0.260677691469742,
+          "arm_4_joint": 1.535916795857781,
+          "arm_5_joint": 2.721074794561894,
+          "arm_6_joint": 1.2224792345318827,
+          "gripper_1_joint": 1.892305201423028e-10,
+          "gripper_2_joint": 8.42709235726602e-11
+        },
+        "final_positions": {
+          "arm_1_joint": 8.703243101551121e-05,
+          "arm_2_joint": 7.166365802256219e-05,
+          "arm_3_joint": -8.08389450313054e-06,
+          "arm_4_joint": -9.830064186485073e-05,
+          "arm_5_joint": -2.6814785499112275e-05,
+          "arm_6_joint": 9.761207068044067e-05,
+          "gripper_1_joint": 0.6499446959940246,
+          "gripper_2_joint": 0.6499805021361426
+        },
+        "final_tip_xyz_m": [
+          -0.018021982501269098,
+          0.00019817060416163888,
+          0.7899987105043773
+        ],
+        "final_tip_rotation": [
+          [
+            -7.46481002715106e-05,
+            5.5806956107340714e-05,
+            -0.9999999956566223
+          ],
+          [
+            -3.669448346199067e-06,
+            0.999999998436044,
+            5.58072301798011e-05
+          ],
+          [
+            0.9999999972070979,
+            3.673614233975604e-06,
+            -7.464789537402145e-05
+          ]
+        ]
+      },
+      "constraints": {
+        "sphere_radius_m": 0.3,
+        "max_distance_from_sphere_center_m": 0.16319374422438881,
+        "orientation_tolerance_per_axis_rad": 0.1,
+        "max_total_orientation_error_rad": 0.00017225339277679157,
+        "joint_tolerance_rad": 0.1,
+        "max_arm_1_change_rad": 0.018195746814992475,
+        "pass_all": true
+      }
+    },
+    "obstacles": {
+      "command": [
+        "ros2",
+        "run",
+        "moveit_scene_cpp",
+        "obstacle_demo",
+        "--ros-args",
+        "--params-file",
+        "/home/com260/.config/ros2-course-com260-ch28-ch29/moveit-client.yaml"
+      ],
+      "exit": 0,
+      "execution_successes": 2,
+      "joint_samples": 1394,
+      "final_positions": {
+        "arm_1_joint": 1.6024427217714527,
+        "arm_2_joint": -1.3588710290816433,
+        "arm_3_joint": 1.904574136590727,
+        "arm_4_joint": 1.649552733135528,
+        "arm_5_joint": 1.3861524414569661,
+        "arm_6_joint": -0.3455289176241779,
+        "gripper_1_joint": 0.6499563995001572,
+        "gripper_2_joint": 0.6499998916595447
+      },
+      "final_velocities": {
+        "arm_1_joint": 9.978563114687589e-15,
+        "arm_2_joint": -1.0158540675320182e-14,
+        "arm_3_joint": 1.025741991345086e-14,
+        "arm_4_joint": 1.000241556248227e-14,
+        "arm_5_joint": 1.0430892261048541e-14,
+        "arm_6_joint": 9.62771529167128e-16,
+        "gripper_1_joint": 4.631359315152017e-15,
+        "gripper_2_joint": -4.654398611317334e-15
+      },
+      "run_id": "ch2829-final-framing-2-20261211",
+      "elapsed_wall_seconds": 68.93779850006104,
+      "expected_exit": 0,
+      "pass": true,
+      "feedback": {
+        "samples": 1394,
+        "wall_seconds": 69.65460300445557,
+        "joint_span_rad": {
+          "arm_1_joint": 1.6025384437481138,
+          "arm_2_joint": 1.3589374137599737,
+          "arm_3_joint": 1.9044759933359665,
+          "arm_4_joint": 1.6495147599857236,
+          "arm_5_joint": 1.3860922099060264,
+          "arm_6_joint": 0.37364115083012567,
+          "gripper_1_joint": 5.219924492649852e-11,
+          "gripper_2_joint": 1.054785148113524e-10
+        },
+        "final_positions": {
+          "arm_1_joint": 1.6024427217714527,
+          "arm_2_joint": -1.3588710290816433,
+          "arm_3_joint": 1.904574136590727,
+          "arm_4_joint": 1.649552733135528,
+          "arm_5_joint": 1.3861524414569661,
+          "arm_6_joint": -0.3455289176241779,
+          "gripper_1_joint": 0.6499563995001572,
+          "gripper_2_joint": 0.6499998916595447
+        },
+        "final_tip_xyz_m": [
+          0.2868609420033212,
+          -0.24692453999473732,
+          0.24510774762936
+        ],
+        "final_tip_rotation": [
+          [
+            0.9998207120618675,
+            -0.018729703283896268,
+            0.0027824354434365863
+          ],
+          [
+            -0.018695582441199433,
+            -0.9997553429946143,
+            -0.011820717021596573
+          ],
+          [
+            0.003003153223530691,
+            0.011766578458394456,
+            -0.9999262616323754
+          ]
+        ]
+      }
+    },
+    "avoidance": {
+      "command": [
+        "ros2",
+        "run",
+        "moveit_scene_cpp",
+        "obstacle_avoidance",
+        "--ros-args",
+        "--params-file",
+        "/home/com260/.config/ros2-course-com260-ch28-ch29/moveit-client.yaml"
+      ],
+      "exit": 0,
+      "execution_successes": 2,
+      "joint_samples": 2088,
+      "final_positions": {
+        "arm_1_joint": 0.0013621616512609533,
+        "arm_2_joint": -0.8958644210521136,
+        "arm_3_joint": -0.001190475538721554,
+        "arm_4_joint": -1.7155098671969644,
+        "arm_5_joint": 0.0011199304020101995,
+        "arm_6_joint": 1.0405817386117555,
+        "gripper_1_joint": 0.6499446959907823,
+        "gripper_2_joint": 0.6499805021328846
+      },
+      "final_velocities": {
+        "arm_1_joint": 9.374960660210596e-18,
+        "arm_2_joint": -5.162537064506978e-15,
+        "arm_3_joint": -1.0523537336687427e-17,
+        "arm_4_joint": -9.927822453015267e-15,
+        "arm_5_joint": 3.3753415915136614e-17,
+        "arm_6_joint": 1.033895191682177e-14,
+        "gripper_1_joint": 4.849216189185823e-15,
+        "gripper_2_joint": 4.632172466781381e-15
+      },
+      "run_id": "ch2829-final-continuation-20261211",
+      "elapsed_wall_seconds": 103.7002501487732,
+      "expected_exit": 0,
+      "pass": true,
+      "feedback": {
+        "samples": 2088,
+        "wall_seconds": 104.35732507705688,
+        "joint_span_rad": {
+          "arm_1_joint": 1.5215161717345744,
+          "arm_2_joint": 2.284132232899074,
+          "arm_3_joint": 1.527110105694325,
+          "arm_4_joint": 3.327066128186916,
+          "arm_5_joint": 1.3645260885748745,
+          "arm_6_joint": 1.0650127368000346,
+          "gripper_1_joint": 1.5567103162084095e-11,
+          "gripper_2_joint": 6.235079119676357e-11
+        },
+        "final_positions": {
+          "arm_1_joint": 0.0013621616512609533,
+          "arm_2_joint": -0.8958644210521136,
+          "arm_3_joint": -0.001190475538721554,
+          "arm_4_joint": -1.7155098671969644,
+          "arm_5_joint": 0.0011199304020101995,
+          "arm_6_joint": 1.0405817386117555,
+          "gripper_1_joint": 0.6499446959907823,
+          "gripper_2_joint": 0.6499805021328846
+        },
+        "final_tip_xyz_m": [
+          0.39996997124652356,
+          7.95601677931824e-05,
+          0.2499798932112283
+        ],
+        "final_tip_rotation": [
+          [
+            0.9999999394622661,
+            -0.0003478602141971237,
+            -8.290693608873682e-06
+          ],
+          [
+            0.00034785718099309576,
+            0.9999998735797209,
+            -0.0003630921692746942
+          ],
+          [
+            8.416997880676333e-06,
+            0.00036308926331660987,
+            0.9999999340476678
+          ]
+        ]
+      }
+    },
+    "attachment": {
+      "command": [
+        "ros2",
+        "run",
+        "moveit_scene_cpp",
+        "attach_demo",
+        "--ros-args",
+        "--params-file",
+        "/home/com260/.config/ros2-course-com260-ch28-ch29/moveit-client.yaml"
+      ],
+      "exit": 0,
+      "execution_successes": 3,
+      "joint_samples": 3382,
+      "final_positions": {
+        "arm_1_joint": 1.7049212397019886e-05,
+        "arm_2_joint": -8.882381731576117e-05,
+        "arm_3_joint": -4.0524338218153164e-05,
+        "arm_4_joint": 2.358603576259959e-05,
+        "arm_5_joint": 5.5521102934062396e-05,
+        "arm_6_joint": -5.592803873012104e-05,
+        "gripper_1_joint": 0.6499446959940223,
+        "gripper_2_joint": 0.6499805021361418
+      },
+      "final_velocities": {
+        "arm_1_joint": -9.825582188149884e-20,
+        "arm_2_joint": -3.469446951953614e-18,
+        "arm_3_joint": 3.3203691532368573e-19,
+        "arm_4_joint": 1.734723475976807e-17,
+        "arm_5_joint": 2.710505431213761e-19,
+        "arm_6_joint": -6.418476861114186e-17,
+        "gripper_1_joint": 4.889351998358521e-15,
+        "gripper_2_joint": 4.908718559664543e-15
+      },
+      "run_id": "ch2829-final-continuation-20261211",
+      "elapsed_wall_seconds": 168.4501497745514,
+      "expected_exit": 0,
+      "pass": true,
+      "feedback": {
+        "samples": 3382,
+        "wall_seconds": 169.05844068527222,
+        "joint_span_rad": {
+          "arm_1_joint": 0.0013451124388639333,
+          "arm_2_joint": 1.8922368309382334,
+          "arm_3_joint": 0.001214078695787965,
+          "arm_4_joint": 3.4282868221160867,
+          "arm_5_joint": 0.001580689010482116,
+          "arm_6_joint": 2.4328310534261792,
+          "gripper_1_joint": 5.984501783018459e-11,
+          "gripper_2_joint": 6.004685637606144e-11
+        },
+        "final_positions": {
+          "arm_1_joint": 1.7049212397019886e-05,
+          "arm_2_joint": -8.882381731576117e-05,
+          "arm_3_joint": -4.0524338218153164e-05,
+          "arm_4_joint": 2.358603576259959e-05,
+          "arm_5_joint": 5.5521102934062396e-05,
+          "arm_6_joint": -5.592803873012104e-05,
+          "gripper_1_joint": 0.6499446959940223,
+          "gripper_2_joint": 0.6499805021361418
+        },
+        "final_tip_xyz_m": [
+          -0.017950899019932413,
+          0.00019690793174208926,
+          0.7900015980034649
+        ],
+        "final_tip_rotation": [
+          [
+            0.00011749273258781026,
+            3.571918222483259e-05,
+            -0.999999992459799
+          ],
+          [
+            -3.676947698359895e-06,
+            0.9999999993553252,
+            3.5718750456499216e-05
+          ],
+          [
+            0.9999999930909687,
+            3.672750977039215e-06,
+            0.00011749286384963053
+          ]
+        ]
+      },
+      "attachments": [
+        {
+          "id": "tool",
+          "attached_seconds": 111.80317568778992,
+          "carried_path_m": 1.3855554247398254,
+          "release_position": [
+            -0.06795089369184534,
+            0.00019869383431043685,
+            0.7900074736376465
+          ],
+          "release_fk_position": [
+            -0.06795089552001221,
+            0.0001986938422513368,
+            0.790007473342663
+          ],
+          "release_error_m": 1.8518294763410222e-09
+        }
+      ]
+    },
+    "reference-obstacles": {
+      "command": [
+        "ros2",
+        "run",
+        "moveit_scene_cpp",
+        "obstacles_demo",
+        "--ros-args",
+        "--params-file",
+        "/home/com260/.config/ros2-course-com260-ch28-ch29/moveit-client.yaml"
+      ],
+      "exit": 0,
+      "execution_successes": 3,
+      "joint_samples": 5245,
+      "final_positions": {
+        "arm_1_joint": 6.326888945581905e-05,
+        "arm_2_joint": -3.1157308272373394e-05,
+        "arm_3_joint": 4.7537779775629466e-05,
+        "arm_4_joint": -5.994701453061866e-05,
+        "arm_5_joint": -5.816992820727517e-05,
+        "arm_6_joint": 6.679357685612782e-05,
+        "gripper_1_joint": 0.6499563994984587,
+        "gripper_2_joint": 0.649999891662363
+      },
+      "final_velocities": {
+        "arm_1_joint": -2.6698478497455547e-18,
+        "arm_2_joint": -1.734723475976807e-17,
+        "arm_3_joint": -7.31158840069912e-18,
+        "arm_4_joint": 4.85722573273506e-17,
+        "arm_5_joint": 8.260265301623937e-18,
+        "arm_6_joint": -3.382710778154774e-17,
+        "gripper_1_joint": 4.012032541042196e-15,
+        "gripper_2_joint": -3.589485073106705e-15
+      },
+      "run_id": "ch2829-final-framing-2-20261211",
+      "elapsed_wall_seconds": 261.68696117401123,
+      "expected_exit": 0,
+      "pass": true,
+      "feedback": {
+        "samples": 5245,
+        "wall_seconds": 262.2204077243805,
+        "joint_span_rad": {
+          "arm_1_joint": 1.6023794528820086,
+          "arm_2_joint": 1.3588398717760481,
+          "arm_3_joint": 2.7087286515285958,
+          "arm_4_joint": 2.236261712003474,
+          "arm_5_joint": 4.033481103707569,
+          "arm_6_joint": 1.0752546026611955,
+          "gripper_1_joint": 7.492628739669271e-11,
+          "gripper_2_joint": 1.0686085349931318e-10
+        },
+        "final_positions": {
+          "arm_1_joint": 6.326888945581905e-05,
+          "arm_2_joint": -3.1157308272373394e-05,
+          "arm_3_joint": 4.7537779775629466e-05,
+          "arm_4_joint": -5.994701453061866e-05,
+          "arm_5_joint": -5.816992820727517e-05,
+          "arm_6_joint": 6.679357685612782e-05,
+          "gripper_1_joint": 0.6499563994984587,
+          "gripper_2_joint": 0.649999891662363
+        },
+        "final_tip_xyz_m": [
+          -0.01797276237896196,
+          0.00019773844238319896,
+          0.7900005613947063
+        ],
+        "final_tip_rotation": [
+          [
+            2.063773385482976e-05,
+            5.630994631496476e-05,
+            -0.9999999982016368
+          ],
+          [
+            -3.6781097831866615e-06,
+            0.9999999984078346,
+            5.6309870418724794e-05
+          ],
+          [
+            0.9999999997802774,
+            3.6769476684529826e-06,
+            2.0637940936135535e-05
+          ]
+        ]
+      }
+    },
+    "reference-attachment": {
+      "command": [
+        "ros2",
+        "run",
+        "moveit_scene_cpp",
+        "attach_reference",
+        "--ros-args",
+        "--params-file",
+        "/home/com260/.config/ros2-course-com260-ch28-ch29/moveit-client.yaml"
+      ],
+      "exit": 0,
+      "execution_successes": 4,
+      "joint_samples": 3580,
+      "final_positions": {
+        "arm_1_joint": -9.746603340204405e-05,
+        "arm_2_joint": -1.4797972575503064e-05,
+        "arm_3_joint": 1.1160451129086143e-06,
+        "arm_4_joint": -8.295065711662543e-05,
+        "arm_5_joint": 5.5472318441381154e-05,
+        "arm_6_joint": -3.995928764849507e-05,
+        "gripper_1_joint": 0.6499563994984615,
+        "gripper_2_joint": 0.6499998916623643
+      },
+      "final_velocities": {
+        "arm_1_joint": -4.438452643612534e-19,
+        "arm_2_joint": -6.938893903907228e-18,
+        "arm_3_joint": -1.7279472123987727e-19,
+        "arm_4_joint": 3.122502256758253e-17,
+        "arm_5_joint": 4.1674021004911577e-19,
+        "arm_6_joint": -1.2576745200831851e-17,
+        "gripper_1_joint": -4.953048875992044e-15,
+        "gripper_2_joint": -5.235805414444475e-15
+      },
+      "run_id": "ch2829-final-framing-2-20261211",
+      "elapsed_wall_seconds": 178.39247155189514,
+      "expected_exit": 0,
+      "pass": true,
+      "feedback": {
+        "samples": 3580,
+        "wall_seconds": 178.97323417663574,
+        "joint_span_rad": {
+          "arm_1_joint": 1.293833114672402,
+          "arm_2_joint": 1.1291896108491193,
+          "arm_3_joint": 0.5306392585438671,
+          "arm_4_joint": 1.5000107937069909,
+          "arm_5_joint": 1.1962916759305335,
+          "arm_6_joint": 1.1947618709081127,
+          "gripper_1_joint": 1.2660661408148144e-10,
+          "gripper_2_joint": 1.6025303306577143e-10
+        },
+        "final_positions": {
+          "arm_1_joint": -9.746603340204405e-05,
+          "arm_2_joint": -1.4797972575503064e-05,
+          "arm_3_joint": 1.1160451129086143e-06,
+          "arm_4_joint": -8.295065711662543e-05,
+          "arm_5_joint": 5.5472318441381154e-05,
+          "arm_6_joint": -3.995928764849507e-05,
+          "gripper_1_joint": 0.6499563994984615,
+          "gripper_2_joint": 0.6499998916623643
+        },
+        "final_tip_xyz_m": [
+          -0.01796150045992378,
+          0.0001948513378397774,
+          0.7900002657363632
+        ],
+        "final_tip_rotation": [
+          [
+            0.00013403456119824244,
+            -3.7204465033669936e-05,
+            -0.999999990325282
+          ],
+          [
+            -3.6622871884405865e-06,
+            0.9999999993011891,
+            -3.7204956240674844e-05
+          ],
+          [
+            0.9999999910106616,
+            3.6672739029931114e-06,
+            0.00013403442485114203
+          ]
+        ]
+      },
+      "attachments": [
+        {
+          "id": "tool",
+          "attached_seconds": 167.32980751991272,
+          "carried_path_m": 3.187648871809849,
+          "release_position": [
+            -0.017962840805359915,
+            0.00019488796071184635,
+            0.7800002658262584
+          ],
+          "release_fk_position": [
+            -0.017962840805419097,
+            0.00019488796071171386,
+            0.7800002658262574
+          ],
+          "release_error_m": 5.919040882476932e-14
+        }
+      ]
+    },
+    "triangle": {
+      "command": [
+        "ros2",
+        "run",
+        "moveit_cartesian_lab_cpp",
+        "beeline_demo",
+        "--ros-args",
+        "--params-file",
+        "/home/com260/.config/ros2-course-com260-ch28-ch29/moveit-client.yaml"
+      ],
+      "exit": 0,
+      "execution_successes": 4,
+      "joint_samples": 2014,
+      "final_positions": {
+        "arm_1_joint": -8.672667792770642e-06,
+        "arm_2_joint": 5.868622672795172e-05,
+        "arm_3_joint": 4.066485633250749e-05,
+        "arm_4_joint": -8.328971603267896e-05,
+        "arm_5_joint": -1.5140345189805461e-05,
+        "arm_6_joint": -1.0033748457905281e-05,
+        "gripper_1_joint": 0.6499446959940259,
+        "gripper_2_joint": 0.6499805021361442
+      },
+      "final_velocities": {
+        "arm_1_joint": 7.317439704298753e-15,
+        "arm_2_joint": 6.252984241505999e-14,
+        "arm_3_joint": 1.9022323728126386e-14,
+        "arm_4_joint": 3.549556482074223e-13,
+        "arm_5_joint": -2.6792194222739762e-14,
+        "arm_6_joint": -2.4335958595522733e-13,
+        "gripper_1_joint": -4.74277125277027e-15,
+        "gripper_2_joint": -5.022905377218001e-15
+      },
+      "run_id": "ch2829-final-reference-20261211",
+      "elapsed_wall_seconds": 99.98132681846619,
+      "expected_exit": 0,
+      "pass": true,
+      "feedback": {
+        "samples": 2014,
+        "wall_seconds": 100.64912056922913,
+        "joint_span_rad": {
+          "arm_1_joint": 1.0682046570847132,
+          "arm_2_joint": 0.9529189928625604,
+          "arm_3_joint": 0.6739273068758004,
+          "arm_4_joint": 1.7145861029292964,
+          "arm_5_joint": 0.8521714278041559,
+          "arm_6_joint": 1.0398997372902339,
+          "gripper_1_joint": 4.294242739177889e-11,
+          "gripper_2_joint": 8.67751426270047e-11
+        },
+        "final_positions": {
+          "arm_1_joint": -8.672667792770642e-06,
+          "arm_2_joint": 5.868622672795172e-05,
+          "arm_3_joint": 4.066485633250749e-05,
+          "arm_4_joint": -8.328971603267896e-05,
+          "arm_5_joint": -1.5140345189805461e-05,
+          "arm_6_joint": -1.0033748457905281e-05,
+          "gripper_1_joint": 0.6499446959940259,
+          "gripper_2_joint": 0.6499805021361442
+        },
+        "final_tip_xyz_m": [
+          -0.018005909856373965,
+          0.00019644506478629897,
+          0.789998944546677
+        ],
+        "final_tip_rotation": [
+          [
+            3.0964094513287134e-05,
+            2.052504838452675e-05,
+            -0.9999999993099734
+          ],
+          [
+            -3.6764858754292924e-06,
+            0.999999999782605,
+            2.0524934555171333e-05
+          ],
+          [
+            0.9999999995138538,
+            3.675850336878976e-06,
+            3.096416996660615e-05
+          ]
+        ]
+      }
+    },
+    "triangle-joint": {
+      "command": [
+        "ros2",
+        "run",
+        "moveit_cartesian_lab_cpp",
+        "beeline_demo",
+        "--ros-args",
+        "--params-file",
+        "/home/com260/.config/ros2-course-com260-ch28-ch29/moveit-client.yaml",
+        "-p",
+        "cartesian:=false"
+      ],
+      "exit": 0,
+      "execution_successes": 7,
+      "joint_samples": 4909,
+      "final_positions": {
+        "arm_1_joint": -6.255160918137245e-05,
+        "arm_2_joint": 7.27471503777845e-05,
+        "arm_3_joint": -8.709529156400676e-05,
+        "arm_4_joint": 6.057767250811386e-05,
+        "arm_5_joint": -3.164833990880624e-05,
+        "arm_6_joint": 9.857435009043737e-05,
+        "gripper_1_joint": 0.6499446959940225,
+        "gripper_2_joint": 0.6499805021361443
+      },
+      "final_velocities": {
+        "arm_1_joint": 1.7252387398466323e-14,
+        "arm_2_joint": 6.034062138837726e-14,
+        "arm_3_joint": -4.628664733940212e-14,
+        "arm_4_joint": 3.4244829194562953e-13,
+        "arm_5_joint": 2.1051821446011268e-14,
+        "arm_6_joint": -2.3029364873417e-13,
+        "gripper_1_joint": -4.062725768869471e-15,
+        "gripper_2_joint": -4.858831707203054e-15
+      },
+      "run_id": "ch2829-final-reference-20261211",
+      "elapsed_wall_seconds": 244.87716603279114,
+      "expected_exit": 0,
+      "pass": true,
+      "feedback": {
+        "samples": 4909,
+        "wall_seconds": 245.41344380378723,
+        "joint_span_rad": {
+          "arm_1_joint": 1.0822735932961884,
+          "arm_2_joint": 1.4947352963333347,
+          "arm_3_joint": 0.6313648204123079,
+          "arm_4_joint": 2.951008583962017,
+          "arm_5_joint": 0.8713539331775237,
+          "arm_6_joint": 2.3446208997978237,
+          "gripper_1_joint": 7.784328737159285e-11,
+          "gripper_2_joint": 7.518086153623926e-11
+        },
+        "final_positions": {
+          "arm_1_joint": -6.255160918137245e-05,
+          "arm_2_joint": 7.27471503777845e-05,
+          "arm_3_joint": -8.709529156400676e-05,
+          "arm_4_joint": 6.057767250811386e-05,
+          "arm_5_joint": -3.164833990880624e-05,
+          "arm_6_joint": 9.857435009043737e-05,
+          "gripper_1_joint": 0.6499446959940225,
+          "gripper_2_joint": 0.6499805021361443
+        },
+        "final_tip_xyz_m": [
+          -0.018071209002076854,
+          0.00019546883355574005,
+          0.7899986863777896
+        ],
+        "final_tip_rotation": [
+          [
+            -0.00023557303933450152,
+            -0.00017762203420579724,
+            -0.9999999564778772
+          ],
+          [
+            -3.7053577688368133e-06,
+            0.9999999842184955,
+            -0.0001776211662507131
+          ],
+          [
+            0.9999999722458062,
+            3.6635148495879575e-06,
+            -0.0002355736937699889
+          ]
+        ]
+      }
+    },
+    "intro-triangle": {
+      "command": [
+        "ros2",
+        "run",
+        "moveit_cartesian_lab_cpp",
+        "beeline_demo",
+        "--ros-args",
+        "--params-file",
+        "/home/com260/.config/ros2-course-com260-ch28-ch29/moveit-client.yaml"
+      ],
+      "exit": 0,
+      "execution_successes": 4,
+      "joint_samples": 2015,
+      "final_positions": {
+        "arm_1_joint": -3.2641001777430025e-05,
+        "arm_2_joint": 1.847971265882627e-05,
+        "arm_3_joint": 6.995187952967661e-05,
+        "arm_4_joint": -8.866818372668259e-05,
+        "arm_5_joint": 6.356802189774472e-05,
+        "arm_6_joint": -2.1641232022737518e-05,
+        "gripper_1_joint": 0.6499446959940266,
+        "gripper_2_joint": 0.6499805021361433
+      },
+      "final_velocities": {
+        "arm_1_joint": 1.16027826723656e-14,
+        "arm_2_joint": 5.638545186315014e-14,
+        "arm_3_joint": -1.606020546586484e-14,
+        "arm_4_joint": 3.202438314531264e-13,
+        "arm_5_joint": 2.006094875178603e-14,
+        "arm_6_joint": -2.198827057930952e-13,
+        "gripper_1_joint": -4.431964371236566e-15,
+        "gripper_2_joint": -5.0696785365653835e-15
+      },
+      "run_id": "ch2829-final-reference-20261211",
+      "elapsed_wall_seconds": 100.04412531852722,
+      "expected_exit": 0,
+      "pass": true,
+      "feedback": {
+        "samples": 2015,
+        "wall_seconds": 100.71150946617126,
+        "joint_span_rad": {
+          "arm_1_joint": 1.0683270600702826,
+          "arm_2_joint": 0.9529473340511303,
+          "arm_3_joint": 0.6737903809529373,
+          "arm_4_joint": 1.7151426336508098,
+          "arm_5_joint": 0.8523309675810653,
+          "arm_6_joint": 1.0405167180472097,
+          "gripper_1_joint": 4.294975486374142e-11,
+          "gripper_2_joint": 8.671663387360695e-11
+        },
+        "final_positions": {
+          "arm_1_joint": -3.2641001777430025e-05,
+          "arm_2_joint": 1.847971265882627e-05,
+          "arm_3_joint": 6.995187952967661e-05,
+          "arm_4_joint": -8.866818372668259e-05,
+          "arm_5_joint": 6.356802189774472e-05,
+          "arm_6_joint": -2.1641232022737518e-05,
+          "gripper_1_joint": 0.6499446959940266,
+          "gripper_2_joint": 0.6499805021361433
+        },
+        "final_tip_xyz_m": [
+          -0.017980487058721843,
+          0.00019601313075257195,
+          0.7899996678064317
+        ],
+        "final_tip_rotation": [
+          [
+            8.815686827864085e-05,
+            0.00010455210437938638,
+            -0.9999999906486119
+          ],
+          [
+            -3.6789291866307476e-06,
+            0.9999999945276951,
+            0.00010455178046207392
+          ],
+          [
+            0.9999999961074156,
+            3.6697121946891606e-06,
+            8.815725243600792e-05
+          ]
+        ]
+      }
+    },
+    "student-line": {
+      "command": [
+        "ros2",
+        "run",
+        "ch18_cartesian_cpp",
+        "line_path",
+        "--ros-args",
+        "--params-file",
+        "/home/com260/.config/ros2-course-com260-ch28-ch29/moveit-client.yaml"
+      ],
+      "exit": 0,
+      "execution_successes": 2,
+      "joint_samples": 1710,
+      "final_positions": {
+        "arm_1_joint": -0.13759816472246,
+        "arm_2_joint": -0.06626339986814109,
+        "arm_3_joint": 0.13619378853023342,
+        "arm_4_joint": -1.7036614367929845,
+        "arm_5_joint": -0.009110106577438137,
+        "arm_6_joint": 0.1975325974055106,
+        "gripper_1_joint": 0.6499446959878535,
+        "gripper_2_joint": 0.649980502129931
+      },
+      "final_velocities": {
+        "arm_1_joint": 2.3164586893630046e-10,
+        "arm_2_joint": 6.053629819646744e-12,
+        "arm_3_joint": -2.351283702245119e-10,
+        "arm_4_joint": 2.4771046325255952e-11,
+        "arm_5_joint": 1.0266360135467332e-10,
+        "arm_6_joint": 1.0954207809929506e-11,
+        "gripper_1_joint": -6.459676543668635e-16,
+        "gripper_2_joint": 1.6477704617434696e-15
+      },
+      "run_id": "ch2829-final-reference-20261211",
+      "elapsed_wall_seconds": 84.78500890731812,
+      "expected_exit": 0,
+      "pass": true,
+      "feedback": {
+        "samples": 1710,
+        "wall_seconds": 85.44829368591309,
+        "joint_span_rad": {
+          "arm_1_joint": 1.8784576545688128,
+          "arm_2_joint": 0.730972761143009,
+          "arm_3_joint": 2.1258312439863154,
+          "arm_4_joint": 1.7814243510404766,
+          "arm_5_joint": 0.9476980770452049,
+          "arm_6_joint": 0.8860289977326841,
+          "gripper_1_joint": 6.721834200362764e-11,
+          "gripper_2_joint": 3.662792291692085e-11
+        },
+        "final_positions": {
+          "arm_1_joint": -0.13759816472246,
+          "arm_2_joint": -0.06626339986814109,
+          "arm_3_joint": 0.13619378853023342,
+          "arm_4_joint": -1.7036614367929845,
+          "arm_5_joint": -0.009110106577438137,
+          "arm_6_joint": 0.1975325974055106,
+          "gripper_1_joint": 0.6499446959878535,
+          "gripper_2_joint": 0.649980502129931
+        },
+        "final_tip_xyz_m": [
+          0.30007153812951004,
+          -2.647049008903274e-05,
+          0.45002388635448065
+        ],
+        "final_tip_rotation": [
+          [
+            0.9999995226625775,
+            9.702877346529623e-05,
+            0.0009722448424631117
+          ],
+          [
+            -9.708621931348913e-05,
+            0.9999999935443448,
+            5.9038761869107223e-05
+          ],
+          [
+            -0.0009722391077280074,
+            -5.9133125263700574e-05,
+            0.9999995256270824
+          ]
+        ]
+      },
+      "geometry": {
+        "samples": 400,
+        "requested_polyline_m": [
+          [
+            0.3,
+            0,
+            0.45
+          ],
+          [
+            0.3,
+            0,
+            0.55
+          ],
+          [
+            0.3,
+            0.15,
+            0.55
+          ],
+          [
+            0.3,
+            0.15,
+            0.45
+          ],
+          [
+            0.3,
+            0,
+            0.45
+          ]
+        ],
+        "max_distance_to_requested_polyline_m": 0.008680524406590355,
+        "rms_distance_m": 0.0032197921995936935,
+        "minimum_distance_to_each_waypoint_m": [
+          7.00580175469368e-05,
+          0.0009512475341140125,
+          0.0029299412362548734,
+          0.00278064041252599,
+          7.00580175469368e-05
+        ]
+      }
+    },
+    "student-square": {
+      "command": [
+        "ros2",
+        "run",
+        "ch18_cartesian_cpp",
+        "square_path",
+        "--ros-args",
+        "--params-file",
+        "/home/com260/.config/ros2-course-com260-ch28-ch29/moveit-client.yaml"
+      ],
+      "exit": 0,
+      "execution_successes": 3,
+      "joint_samples": 2418,
+      "final_positions": {
+        "arm_1_joint": 5.974253678154011e-05,
+        "arm_2_joint": -2.65272863895828e-05,
+        "arm_3_joint": -9.079933834110514e-05,
+        "arm_4_joint": 5.015767053274664e-06,
+        "arm_5_joint": -5.484424720586215e-05,
+        "arm_6_joint": 5.4466743315966236e-05,
+        "gripper_1_joint": 0.6499446959940209,
+        "gripper_2_joint": 0.6499805021361446
+      },
+      "final_velocities": {
+        "arm_1_joint": -2.3115791033157147e-13,
+        "arm_2_joint": 5.363071098329897e-14,
+        "arm_3_joint": 4.0921122894843794e-13,
+        "arm_4_joint": 3.58046925441613e-13,
+        "arm_5_joint": -4.149314897748668e-13,
+        "arm_6_joint": -5.176692408070949e-13,
+        "gripper_1_joint": 3.686931131490628e-15,
+        "gripper_2_joint": -4.252159605325212e-15
+      },
+      "run_id": "ch2829-final-reference-20261211",
+      "elapsed_wall_seconds": 120.20936346054077,
+      "expected_exit": 0,
+      "pass": true,
+      "feedback": {
+        "samples": 2418,
+        "wall_seconds": 120.85409140586853,
+        "joint_span_rad": {
+          "arm_1_joint": 1.2177533704016992,
+          "arm_2_joint": 0.89145280465553,
+          "arm_3_joint": 0.9535787574451244,
+          "arm_4_joint": 1.8544005525288114,
+          "arm_5_joint": 0.5920937803621593,
+          "arm_6_joint": 0.7238302567094546,
+          "gripper_1_joint": 1.2192924447873565e-10,
+          "gripper_2_joint": 1.2376766278521245e-10
+        },
+        "final_positions": {
+          "arm_1_joint": 5.974253678154011e-05,
+          "arm_2_joint": -2.65272863895828e-05,
+          "arm_3_joint": -9.079933834110514e-05,
+          "arm_4_joint": 5.015767053274664e-06,
+          "arm_5_joint": -5.484424720586215e-05,
+          "arm_6_joint": 5.4466743315966236e-05,
+          "gripper_1_joint": 0.6499446959940209,
+          "gripper_2_joint": 0.6499805021361446
+        },
+        "final_tip_xyz_m": [
+          -0.017993632669258266,
+          0.00019767613651824537,
+          0.7900004787616083
+        ],
+        "final_tip_rotation": [
+          [
+            -3.662874443740692e-05,
+            -8.222784352665723e-05,
+            -0.9999999959484586
+          ],
+          [
+            -3.6799399780316935e-06,
+            0.9999999966125307,
+            -8.222770878968088e-05
+          ],
+          [
+            0.9999999993223964,
+            3.676928065391333e-06,
+            -3.6629046906856855e-05
+          ]
+        ]
+      },
+      "geometry": {
+        "samples": 238,
+        "requested_polyline_m": [
+          [
+            0.35,
+            -0.06,
+            0.35
+          ],
+          [
+            0.35,
+            0.06,
+            0.35
+          ],
+          [
+            0.47,
+            0.06,
+            0.35
+          ],
+          [
+            0.47,
+            -0.06,
+            0.35
+          ],
+          [
+            0.35,
+            -0.06,
+            0.35
+          ]
+        ],
+        "max_distance_to_requested_polyline_m": 0.000903275951937446,
+        "rms_distance_m": 0.00020266931235340155,
+        "minimum_distance_to_each_waypoint_m": [
+          8.871599648447005e-05,
+          0.00129103178321163,
+          0.00137431237991108,
+          0.0013882803633816793,
+          8.871599648447005e-05
+        ]
+      }
+    },
+    "student-avoidance": {
+      "command": [
+        "ros2",
+        "run",
+        "ch18_cartesian_cpp",
+        "obstacle_avoidance",
+        "--ros-args",
+        "--params-file",
+        "/home/com260/.config/ros2-course-com260-ch28-ch29/moveit-client.yaml"
+      ],
+      "exit": 0,
+      "execution_successes": 1,
+      "joint_samples": 1966,
+      "final_positions": {
+        "arm_1_joint": -1.8722358591846826,
+        "arm_2_joint": 0.9888756851551775,
+        "arm_3_joint": -0.33393132775788087,
+        "arm_4_joint": 1.4032068245875078,
+        "arm_5_joint": -2.714218816065543,
+        "arm_6_joint": 0.7715224908749876,
+        "gripper_1_joint": 0.6499563994913545,
+        "gripper_2_joint": 0.6499998916643202
+      },
+      "final_velocities": {
+        "arm_1_joint": -1.1035118131774713e-14,
+        "arm_2_joint": 4.9682480351975755e-15,
+        "arm_3_joint": -2.239528007486058e-15,
+        "arm_4_joint": 1.0120376758848693e-14,
+        "arm_5_joint": -2.0243680863563096e-14,
+        "arm_6_joint": 4.89538964920655e-15,
+        "gripper_1_joint": 1.9593701661158036e-15,
+        "gripper_2_joint": 2.018337211771859e-15
+      },
+      "run_id": "ch2829-final-framing-2-20261211",
+      "elapsed_wall_seconds": 97.57847261428833,
+      "expected_exit": 0,
+      "pass": true,
+      "feedback": {
+        "samples": 1966,
+        "wall_seconds": 98.24965596199036,
+        "joint_span_rad": {
+          "arm_1_joint": 1.8721383931512805,
+          "arm_2_joint": 0.9888904831277531,
+          "arm_3_joint": 0.33393244380299375,
+          "arm_4_joint": 1.4032897752446245,
+          "arm_5_joint": 2.7142742883839843,
+          "arm_6_joint": 0.7715624501626361,
+          "gripper_1_joint": 1.246382996811235e-10,
+          "gripper_2_joint": 7.606792973291476e-11
+        },
+        "final_positions": {
+          "arm_1_joint": -1.8722358591846826,
+          "arm_2_joint": 0.9888756851551775,
+          "arm_3_joint": -0.33393132775788087,
+          "arm_4_joint": 1.4032068245875078,
+          "arm_5_joint": -2.714218816065543,
+          "arm_6_joint": 0.7715224908749876,
+          "gripper_1_joint": 0.6499563994913545,
+          "gripper_2_joint": 0.6499998916643202
+        },
+        "final_tip_xyz_m": [
+          0.24429579301354365,
+          -0.39132726630353176,
+          0.2355869208867572
+        ],
+        "final_tip_rotation": [
+          [
+            0.7108337489178221,
+            0.7032761280229708,
+            0.010865963024603555
+          ],
+          [
+            -0.7032127338103485,
+            0.7102838553381869,
+            0.031443534357590994
+          ],
+          [
+            0.014395568985286253,
+            -0.02999220897064635,
+            0.9994464642964377
+          ]
+        ]
+      }
+    },
+    "student-comparison": {
+      "command": [
+        "ros2",
+        "run",
+        "ch18_cartesian_cpp",
+        "comparison",
+        "--ros-args",
+        "--params-file",
+        "/home/com260/.config/ros2-course-com260-ch28-ch29/moveit-client.yaml"
+      ],
+      "exit": 0,
+      "execution_successes": 5,
+      "joint_samples": 6379,
+      "final_positions": {
+        "arm_1_joint": 0.004716496547485926,
+        "arm_2_joint": -0.26357220726869535,
+        "arm_3_joint": -0.004706401810638647,
+        "arm_4_joint": -1.4805728993957143,
+        "arm_5_joint": 0.0012619401536129004,
+        "arm_6_joint": 0.17288916831201398,
+        "gripper_1_joint": 0.6499563994788661,
+        "gripper_2_joint": 0.6499998916429282
+      },
+      "final_velocities": {
+        "arm_1_joint": -2.8102588642666196e-11,
+        "arm_2_joint": -2.8472196822448836e-11,
+        "arm_3_joint": 3.533310298327514e-11,
+        "arm_4_joint": 1.0029284347456979e-10,
+        "arm_5_joint": -1.513506643147436e-11,
+        "arm_6_joint": -1.6488681513909809e-10,
+        "gripper_1_joint": -4.41443756549198e-15,
+        "gripper_2_joint": -4.8049671880212586e-15
+      },
+      "run_id": "ch2829-final-framing-2-20261211",
+      "elapsed_wall_seconds": 318.420045375824,
+      "expected_exit": 0,
+      "pass": true,
+      "feedback": {
+        "samples": 6379,
+        "wall_seconds": 318.90027952194214,
+        "joint_span_rad": {
+          "arm_1_joint": 3.055728914028154,
+          "arm_2_joint": 2.7756920369188283,
+          "arm_3_joint": 2.511299680849139,
+          "arm_4_joint": 3.286384591175117,
+          "arm_5_joint": 3.1400602453526587,
+          "arm_6_joint": 1.7660547533599247,
+          "gripper_1_joint": 1.296275309314865e-10,
+          "gripper_2_joint": 1.7554602216307558e-10
+        },
+        "final_positions": {
+          "arm_1_joint": 0.004716496547485926,
+          "arm_2_joint": -0.26357220726869535,
+          "arm_3_joint": -0.004706401810638647,
+          "arm_4_joint": -1.4805728993957143,
+          "arm_5_joint": 0.0012619401536129004,
+          "arm_6_joint": 0.17288916831201398,
+          "gripper_1_joint": 0.6499563994788661,
+          "gripper_2_joint": 0.6499998916429282
+        },
+        "final_tip_xyz_m": [
+          0.35005620786018743,
+          -1.4292440539165976e-05,
+          0.4499526092459056
+        ],
+        "final_tip_rotation": [
+          [
+            0.9999998963702605,
+            -4.503413578016108e-05,
+            0.0004530247172177645
+          ],
+          [
+            4.50264894846124e-05,
+            0.9999999988436968,
+            1.6888503583302955e-05
+          ],
+          [
+            -0.000453025477253079,
+            -1.6868103720485653e-05,
+            0.9999998972416864
+          ]
+        ]
+      },
+      "geometry": {
+        "samples": 428,
+        "requested_polyline_m": [
+          [
+            0.35,
+            0,
+            0.45
+          ],
+          [
+            0.45,
+            0.1,
+            0.35
+          ],
+          [
+            0.25,
+            0,
+            0.45
+          ],
+          [
+            0.35,
+            0,
+            0.45
+          ]
+        ],
+        "max_distance_to_requested_polyline_m": 0.027182355716538764,
+        "rms_distance_m": 0.011355179211210823,
+        "minimum_distance_to_each_waypoint_m": [
+          0.00010093063136103135,
+          0.005363061352743097,
+          0.002017200056593648,
+          0.00010093063136103135
+        ]
+      }
+    },
+    "cancel": {
+      "command": [
+        "ros2",
+        "run",
+        "moveit_cartesian_cpp",
+        "cartesian_line",
+        "--ros-args",
+        "--params-file",
+        "/home/com260/.config/ros2-course-com260-ch28-ch29/moveit-client.yaml"
+      ],
+      "exit": 130,
+      "execution_successes": 1,
+      "joint_samples": 1019,
+      "final_positions": {
+        "arm_1_joint": -9.766080945238125e-05,
+        "arm_2_joint": -0.02400457221494351,
+        "arm_3_joint": -6.944504456403134e-05,
+        "arm_4_joint": -0.06164874076235012,
+        "arm_5_joint": 0.0001900780302530864,
+        "arm_6_joint": 0.02336705507797017,
+        "gripper_1_joint": 0.6499446959941558,
+        "gripper_2_joint": 0.6499805021362771
+      },
+      "final_velocities": {
+        "arm_1_joint": 4.482189560420924e-13,
+        "arm_2_joint": 6.12124934074032e-12,
+        "arm_3_joint": -9.770854728742085e-13,
+        "arm_4_joint": 3.4537789295185917e-11,
+        "arm_5_joint": -5.10647824887708e-12,
+        "arm_6_joint": -5.048086905087845e-11,
+        "gripper_1_joint": 4.671278283890218e-15,
+        "gripper_2_joint": 4.696675719780691e-15
+      },
+      "run_id": "ch2829-final-reference-20261211",
+      "elapsed_wall_seconds": 50.18217635154724,
+      "expected_exit": 130,
+      "pass": true,
+      "feedback": {
+        "samples": 1019,
+        "wall_seconds": 50.90113663673401,
+        "joint_span_rad": {
+          "arm_1_joint": 0.007350139343716216,
+          "arm_2_joint": 0.263382852774197,
+          "arm_3_joint": 0.007408318236826925,
+          "arm_4_joint": 1.4809095611717336,
+          "arm_5_joint": 0.002585842050395725,
+          "arm_6_joint": 0.17371870234201148,
+          "gripper_1_joint": 2.1467605471059414e-11,
+          "gripper_2_joint": 2.1314394693661143e-11
+        },
+        "final_positions": {
+          "arm_1_joint": -9.766080945238125e-05,
+          "arm_2_joint": -0.02400457221494351,
+          "arm_3_joint": -6.944504456403134e-05,
+          "arm_4_joint": -0.06164874076235012,
+          "arm_5_joint": 0.0001900780302530864,
+          "arm_6_joint": 0.02336705507797017,
+          "gripper_1_joint": 0.6499446959941558,
+          "gripper_2_joint": 0.6499805021362771
+        },
+        "final_tip_xyz_m": [
+          0.011185257009638027,
+          0.00019935413872019248,
+          0.7894577396180394
+        ],
+        "final_tip_rotation": [
+          [
+            0.06224232467719527,
+            2.596143947637772e-05,
+            -0.9980610664407173
+          ],
+          [
+            9.511979651757716e-06,
+            0.9999999996008458,
+            2.6605072660050337e-05
+          ],
+          [
+            0.9980610667330435,
+            -1.1149498125762932e-05,
+            0.06224232440540632
+          ]
+        ]
+      },
+      "scenario": "cancel",
+      "scenario_result": {
+        "signal_epoch": 1796924269.710338
+      }
+    },
+    "target-publisher": {
+      "command": [
+        "ros2",
+        "run",
+        "moveit_scene_cpp",
+        "target_publisher",
+        "--ros-args",
+        "-p",
+        "use_sim_time:=true",
+        "-p",
+        "rate:=20.0",
+        "-p",
+        "speed:=1.5",
+        "-p",
+        "target_frame:=base_link"
+      ],
+      "exit": 0,
+      "pose_samples": 389,
+      "marker_samples": 388,
+      "rate_per_ros_second": 20.030975735673834,
+      "x_range": [
+        0.42035375481350734,
+        0.52
+      ],
+      "z_range": [
+        0.4204598812575595,
+        0.55
+      ],
+      "pass_all": true,
+      "run_id": "ch2829-final-target-20261211",
+      "pass": true
+    },
+    "collision_margin": {
+      "command": "set -ex\nsource ~/.config/ros2-course-com260-ch28-ch29/env.bash\nros2 run moveit_scene_cpp collision_margin --ros-args --params-file ~/.config/ros2-course-com260-ch28-ch29/moveit-client.yaml\ntrap 'ros2 run moveit_basics_cpp scene_objects --ros-args -p operation:=remove -p object_id:=margin_test_box' EXIT\nros2 run moveit_basics_cpp scene_objects --ros-args -p operation:=add -p object_id:=margin_test_box -p shape:=box -p 'position:=[0.0,0.0,0.75]' -p 'dimensions:=[0.2,0.2,0.2]'\nros2 run moveit_scene_cpp collision_margin --ros-args --params-file ~/.config/ros2-course-com260-ch28-ch29/moveit-client.yaml\nros2 run moveit_basics_cpp scene_objects --ros-args -p operation:=remove -p object_id:=margin_test_box\ntrap - EXIT\nros2 run moveit_scene_cpp collision_margin --ros-args --params-file ~/.config/ros2-course-com260-ch28-ch29/moveit-client.yaml\n",
+      "padding_m": 0.02,
+      "collision_before_during_after": [
+        0,
+        1,
+        0
+      ],
+      "exit": 0,
+      "pass": true,
+      "run_id": "ch2829-collision-final-20261210"
+    }
+  }
+}

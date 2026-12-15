@@ -1,0 +1,11 @@
+--- a/moveit_ros/planning/planning_scene_monitor/src/planning_scene_monitor.cpp
++++ b/moveit_ros/planning/planning_scene_monitor/src/planning_scene_monitor.cpp
+@@ -708,7 +708,7 @@
+     }
+     else
+     {
+-      result = scene_->setPlanningSceneDiffMsg(scene);
++      result = scene_->usePlanningSceneMsg(scene);
+     }
+ 
+     if (octomap_monitor_)

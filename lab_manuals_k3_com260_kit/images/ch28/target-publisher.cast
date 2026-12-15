@@ -1,0 +1,6 @@
+{"version":3,"term":{"cols":140,"rows":42},"timestamp":1796925850,"command":"ssh -tt com260 'bash -lc '\"'\"'source ~/.config/ros2-course-com260-ch28-ch29/env.bash; python3 /tmp/ch2829-target-probe.py'\"'\"''","title":"COM260 target publisher","env":{"SHELL":"/bin/zsh"}}
+[3.292, "o", "$ ros2 run moveit_scene_cpp target_publisher --ros-args -p use_sim_time:=true -p rate:=20.0 -p speed:=1.5 -p target_frame:=base_link\r\n"]
+[20.007, "o", "\u001b[0m[INFO] [1796925873.569959429] [rclcpp]: signal_handler(SIGINT/SIGTERM)\u001b[0m\r\n"]
+[0.487, "o", "{\"command\": [\"ros2\", \"run\", \"moveit_scene_cpp\", \"target_publisher\", \"--ros-args\", \"-p\", \"use_sim_time:=true\", \"-p\", \"rate:=20.0\", \"-p\", \"speed:=1.5\", \"-p\", \"target_frame:=base_link\"], \"exit\": 0, \"pose_samples\": 389, \"marker_samples\": 388, \"rate_per_ros_second\": 20.030975735673834, \"x_range\": [0.42035375481350734, 0.52], \"z_range\": [0.4204598812575595, 0.55], \"pass_all\": true}\r\n"]
+[0.294, "o", "Connection to 192.168.1.88 closed.\r\r\n"]
+[0.002, "x", "0"]
