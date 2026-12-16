@@ -1,0 +1,77 @@
+{
+  "chapter": 30,
+  "language": "C++17",
+  "client": "COM260 / riscv64 / Humble",
+  "simulation": "Gazebo Harmonic / OpenCV / MoveIt 2",
+  "cases": {
+    "gazebo": {
+      "command": "ros2 run vision_camera_cpp image_viewer --ros-args -r /image_raw:=/camera/image_raw -r /camera_info:=/camera/camera_info",
+      "observed": [
+        "320x180 rgb8 camera_optical_frame",
+        "fx=277.13 fy=277.13 cx=159.50 cy=89.50"
+      ]
+    },
+    "cv_bridge": {
+      "command": "ros2 run vision_camera_cpp cv_bridge_demo",
+      "observed": [
+        "/image_show",
+        "/image_processed"
+      ]
+    },
+    "image_processor": {
+      "command": "ros2 run ch19_camera image_processor",
+      "observed": [
+        "/image_gray",
+        "/image_edges"
+      ]
+    },
+    "transport": {
+      "command": "ros2 run vision_camera_cpp image_transport_demo",
+      "observed": [
+        "bgr8; jpeg compressed bgr8"
+      ]
+    },
+    "calibration": {
+      "views": 11,
+      "corners": [
+        8,
+        6
+      ],
+      "square_m": 0.0245,
+      "K": [
+        529.315466833056,
+        0.0,
+        321.4565095681213,
+        0.0,
+        529.3872211780923,
+        238.79627454494357,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "D": [
+        -0.12683870710135692,
+        0.07629274190549891,
+        4.938968539086537e-05,
+        0.0010168020572124627,
+        0.0
+      ],
+      "camera_info_commit": true,
+      "undistort": true
+    },
+    "playback": {
+      "images": 210,
+      "camera_info": 211,
+      "duration_s": 6.930034052,
+      "viewer": "640x480 bgr8"
+    },
+    "image_tools": {
+      "command": "ros2 run vision_camera_cpp image_tools",
+      "observed": [
+        "/image_tools 480x360",
+        "0.75 scale, 15 degrees",
+        "green box and label, FPS"
+      ]
+    }
+  }
+}

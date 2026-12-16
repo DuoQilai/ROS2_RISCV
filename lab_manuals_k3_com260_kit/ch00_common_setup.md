@@ -1106,3 +1106,123 @@ source ~/.config/ros2-course-com260-ch28-ch29/env.bash
 `moveit_grasp_cpp` 提供抓取姿态、夹爪、附着和抓放示例；`moveit_pick_place_lab_cpp` 提供[第18章实验指导书](ch18_lab.md)中的关节空间、笛卡尔和服务入口。x86 的 `build` 已包含这些包。
 
 若 `ch28-moveit` 已运行，继续使用；无需重复启动。先等上一运动程序退出，再开始下一示例。实验结束时，先停止 COM260 客户端，再在 x86 宿主机执行对应的 `stop ch28-moveit`。
+
+<a id="ch30"></a>
+
+## 第 30 章图像与相机环境
+
+先完成[仿真相机](#ch21)和[xArm 双端环境](#ch28)的构建，沿用[双端 DDS 配置](#ch26)。退出先前运行的相机与机械臂节点。在两端的课程仓库根目录分别执行：
+
+```bash
+course_copy="$HOME/ROS2_RISCV_COM260_CH30_CH32"
+mkdir -p "$course_copy"/{course_support,src_k3_com260_kit}
+cp setup_course_k3_com260_kit.sh "$course_copy/"
+cp -a course_support/k3_com260_kit "$course_copy/course_support/"
+cp -a src_k3_com260_kit/{vision_camera_cpp,color_detection_cpp,yolo_detection_cpp,tag_pose_cpp,handeye_motion_cpp} "$course_copy/src_k3_com260_kit/"
+```
+
+在 COM260 上构建图像节点，创建存放标定文件和模型的目录。
+
+```bash
+cd ~/ROS2_RISCV_COM260_CH30_CH32
+bash setup_course_k3_com260_kit.sh --build-ch30
+mkdir -p ~/ros2_course_com260_ch30_ch32_deps
+```
+
+在已登录桌面的 x86 宿主机上启动课程容器。脚本使用 X11 `:1` 和当前用户的 GDM 授权文件，图形窗口使用主机的共享内存。容器只读挂载仿真包和机械臂工作区，`/data` 对应宿主机的 `~/ros2_course_com260_ch30_ch32_humble_ws`。
+
+```bash
+cd ~/ROS2_RISCV_COM260_CH30_CH32
+bash course_support/k3_com260_kit/scripts/x86-ch30-ch32.bash build-image
+bash course_support/k3_com260_kit/scripts/x86-ch30-ch32.bash start
+```
+
+### 每个新终端的准备
+
+COM260 终端运行以下两行。相机和视觉处理程序均从此目录启动。
+
+
+```bash
+source ~/.config/ros2-course-com260-ch30-ch32/env.bash
+cd ~/ros2_course_com260_ch30_ch32_deps
+```
+
+x86 宿主机终端定义 `vision`。以 `vision` 开头的命令在容器内执行，模型导出和文件复制在容器外执行。
+
+
+```bash
+cd ~/ROS2_RISCV_COM260_CH30_CH32
+vision() { bash ~/ROS2_RISCV_COM260_CH30_CH32/course_support/k3_com260_kit/scripts/x86-ch30-ch32.bash exec "$@"; }
+```
+
+每个持续运行的命令占用一个终端。切换场景时先在原相机终端按 Ctrl+C，确认同一话题只有一个相机发布者。结束观察时依次停止相机、处理节点和显示窗口。完成所有练习后，在 x86 宿主机停止容器。下次使用时只需重新执行 `start` 和新终端准备命令。
+
+```bash
+cd ~/ROS2_RISCV_COM260_CH30_CH32
+bash course_support/k3_com260_kit/scripts/x86-ch30-ch32.bash stop
+```
+
+<a id="ch31"></a>
+
+## 第 31 章颜色检测与 YOLO 环境
+
+先完成[图像环境](#ch30)。在 COM260 上将 vision_msgs 和 ONNX Runtime 解包到用户目录并构建节点。构建后重新加载各板端终端的环境。
+
+
+```bash
+cd ~/ROS2_RISCV_COM260_CH30_CH32
+bash setup_course_k3_com260_kit.sh --prepare-ch31
+bash setup_course_k3_com260_kit.sh --build-ch31
+source ~/.config/ros2-course-com260-ch30-ch32/env.bash
+cd ~/ros2_course_com260_ch30_ch32_deps
+```
+
+在 x86 宿主机用独立虚拟环境准备导出工具，需有 `python3-venv` 和 `curl`。仅模型转换使用 Python，图像处理和推理在 COM260 上运行 C++17。
+
+
+```bash
+mkdir -p ~/ros2_course_com260_ch30_ch32_deps
+cd ~/ros2_course_com260_ch30_ch32_deps
+python3 -m venv export
+export/bin/pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+export/bin/pip install --prefer-binary 'ultralytics==8.3.230' 'onnx==1.19.1' onnxslim onnxruntime 'numpy<2.3'
+```
+
+在 x86 宿主机导出 YOLOv8n 的 COCO 权重。输入为 640×640，输出形状为 `[1,84,8400]`。
+
+```bash
+cd ~/ros2_course_com260_ch30_ch32_deps
+curl -fL --retry 3 https://github.com/ultralytics/assets/releases/download/v8.3.0/yolov8n.pt -o yolov8n.pt
+echo 'f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36  yolov8n.pt' | sha256sum -c -
+export/bin/python -c 'from ultralytics import YOLO; YOLO("yolov8n.pt").export(format="onnx", imgsz=640, simplify=True, opset=12)'
+```
+
+在能 SSH 到两端的电脑上复制模型和 Ultralytics 示例照片。`com260` 和 `duomaomao` 分别是板端和 x86 的 SSH 别名。
+
+```bash
+curl -fL https://raw.githubusercontent.com/ultralytics/ultralytics/main/ultralytics/assets/bus.jpg -o bus.jpg
+scp bus.jpg com260:ros2_course_com260_ch30_ch32_deps/
+scp -3 duomaomao:ros2_course_com260_ch30_ch32_deps/yolov8n.onnx com260:ros2_course_com260_ch30_ch32_deps/
+```
+
+
+<a id="ch32"></a>
+
+## 第 32 章标签检测与手眼标定环境
+
+按[第 30 章](#ch30)准备两个终端环境。在 COM260 上构建标签和机械臂采样程序。
+
+
+```bash
+cd ~/ROS2_RISCV_COM260_CH30_CH32
+bash setup_course_k3_com260_kit.sh --build-ch32
+source ~/.config/ros2-course-com260-ch30-ch32/env.bash
+cd ~/ros2_course_com260_ch30_ch32_deps
+```
+
+在 x86 终端检查依赖。课程容器提供 ROS 2 版 easy_handeye2 和 xArm 配置。手眼标定使用 MoveIt 模拟控制器和系统时间，开始前退出 Gazebo 和其他 TF 发布器。
+
+```bash
+vision ros2 pkg prefix easy_handeye2
+vision ros2 pkg prefix xarm_moveit_config
+```

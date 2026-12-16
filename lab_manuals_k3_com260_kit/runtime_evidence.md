@@ -1275,3 +1275,64 @@ COM260 运行 C++17，Gazebo 提供机械臂和夹爪反馈；物体由 MoveIt �
 各运动结束后的关节速度均小于 0.001 rad/s。必要的位置差异在对应示例正文列明，仿真跟踪配置见公共环境；原 x86 文档和源码、路径尺寸、姿态与实验顺序保持不变。
 
 命令、动作结果、实际释放位置和停止反馈见[结构化结果](images/ch29/runtime_validation.json)。[源码清单](images/ch29/source_manifest.json)、[媒体校验](images/ch29/media_validation.json)。截图取自实际运行窗口，GIF 来自对应原速录像；位姿计算的终端回放由实际 CAST 渲染。
+
+<a id="ch30"></a>
+
+## 第 30 章 ROS2 图像接口与相机标定
+
+COM260 运行 C++17 图像节点，x86 运行 Gazebo、标定工具和 rqt。练习包 `ch19_camera` 使用独立工作区。
+
+| 操作 | 观察结果 |
+|---|---|
+| Gazebo 相机 | 320×180，`rgb8`，`camera_optical_frame`，焦距为 277.13 像素，光心为 (159.50, 89.50) |
+| 模拟相机与 cv_bridge | 640×480，`bgr8`，灰度图与 Canny 边缘图按帧更新，彩色副本显示橙色矩形 |
+| 图像缩放与旋转 | 640×480 输入按 0.75 倍缩放，输出 480×360。绕中心逆时针旋转 15° 后，绿色目标框和标签随矩形移动，窗口显示平均帧率 |
+| image_transport | 压缩消息格式为 `bgr8; jpeg compressed bgr8`；切换 raw 后收到 `bgr8` |
+| 棋盘格标定 | 8×6 个内部角点，格边长 0.0245 m，采集 11 组，X、Y、Size、Skew 均达标 |
+| 内参写回与校正 | 回读 `fx=529.315, fy=529.387, cx=321.457, cy=238.796`，加载 `ost.yaml` 后 `k1=−0.12684`，对比窗口显示原图和校正图 |
+| 录制与回放 | 6.93 秒内 210 帧图像、211 条 CameraInfo，关闭相机后可从录包读取图像 |
+
+棋盘场景的设定焦距为 530 像素。标定时通过 camera_calibration 的窗口回调依次执行 CALIBRATE、SAVE 和 COMMIT，标定工具在容器内完成写回后退出。Gazebo、图像桥和消息桥均正常退出。
+
+[教案](../teaching_docs_k3_com260_kit/ch30_ROS2图像接口与相机标定.md) · [实验指导书](ch19_lab.md) · [板端终端录屏](images/ch30/viewer.cast) · [运行数据](images/ch30/runtime_validation.json) · [媒体校验](images/ch30/media_validation.json) · [可执行文件](images/ch30/platform_validation.json) · [源码校验](images/ch30/source_manifest.json)
+
+<a id="ch31"></a>
+
+## 第 31 章 颜色检测与 YOLO 检测
+
+使用 `ch19_detection` 与参考包处理同一组仿真输入。绿色矩形、红色圆形、蓝色正方形、黄色三角形均被识别。`/color_preview` 并排显示原图、掩膜和提取结果，图像尺寸为 960×240。S 和 V 的范围均为 50～255 时，将 H 从 35～85 调到 100～124，右图从绿色矩形切换为蓝色正方形。读回的六个阈值与设置一致。关闭 rqt 参数窗口后进程正常退出。
+
+| YOLOv8n 输入 | 检测结果 | 每帧处理时间中位数 |
+|---|---|---|
+| 640×480 示例照片，OpenCV DNN | 16 帧均为 3 个框，抽查为 2 名行人、1 辆公交车 | 1.5735 s |
+| 相同照片，ONNX Runtime | 38 帧均为 3 个框，抽查为 2 名行人、1 辆公交车 | 0.623 s |
+| 绿色区域裁剪，ONNX Runtime | 同一帧中可出现 4 个检测框，已映射回原图坐标 | 0.636 s |
+| 空白画面 | `detections: []` | — |
+
+两种后端使用同一份 YOLOv8n ONNX 模型。表中时间包含推理和后处理，不含模型加载时间。板端 ONNX Runtime 1.23.2 加载模型时会输出算子重复注册提示。两个后端均持续发布检测结果并正常退出。跟踪节点输出两类目标，位姿计算使用示例假定的 0.5 m 深度。Gazebo 画面也能送入两个检测器，类别 62 是模型对场景的预测。
+
+[教案](../teaching_docs_k3_com260_kit/ch31_颜色检测与YOLO检测.md) · [实验指导书](ch19_lab.md) · [板端终端录屏](images/ch31/inference.cast) · [运行数据](images/ch31/runtime_validation.json) · [媒体校验](images/ch31/media_validation.json) · [可执行文件](images/ch31/platform_validation.json) · [源码校验](images/ch31/source_manifest.json)
+
+<a id="ch32"></a>
+
+## 第 32 章 AR 标签检测与手眼标定
+
+使用 `DICT_6X6_250` 生成 5 张 200×200 的单独标签和一张 600×400 的 3×2 标定板。板上标签边长 0.04 m、间隔 0.01 m，检测到编号 0～5 的 6 个标签。
+
+在独立标签场景中，`ch19_aruco` 检测到编号 1～4 的 ArUco 标签。RViz 显示从 `camera_link` 到四个标签的变换，1 号标签深度约 0.265 m。切换到 `DICT_APRILTAG_36h11` 后检测到 4 个 AprilTag。空白画面返回 0 个标签。
+
+x86 运行 MoveIt 模拟控制器和 easy_handeye2，COM260 运行 xArm 采样、相机、标签检测和坐标变换节点。相机固定在基座外，末端标签边长为 0.094 m。用 17 个静止姿态调用采样服务，选择 OpenCV/Daniilidis 后求解并保存。关闭标定程序，再由 C++ 节点加载文件发布静态 TF。
+
+| 检查量 | 结果 |
+|---|---|
+| 相机在基座中的设定位置 | (0.420, −0.050, 1.320) m |
+| 求解的相机位置 | (0.422109, -0.050565, 1.322215) m |
+| 独立检验姿态 18 的末端位置 | (0.349795, -0.0248295, 0.664326) m |
+| 经相机变换得到的标签中心 | (0.3516, -0.0252, 0.6574) m |
+| 标签中心与末端参考点的距离 | 7.17 mm |
+
+手动标定使用 `tag_pose_cpp manual_handeye` 采集另一组数据。节点按标签时间戳查询机械臂位姿，配对取得 17 组数据后调用 OpenCV 的 Daniilidis 算法。相机在基座坐标系下的位置为 (0.428622, −0.056311, 1.325145) m。第 18 个姿态的末端参考点为 (0.349774, −0.024778, 0.664345) m，标签中心为 (0.355551, −0.024567, 0.664259) m，两点相距 **5.78 mm**。缺少 TF 时程序提示重试，采样编号保持不变。
+
+两种方法都将第 18 个姿态留作独立检验。7.17 mm 和 5.78 mm 分别是各自检验姿态下的定位偏差。
+
+[教案](../teaching_docs_k3_com260_kit/ch32_AR标签检测与手眼标定.md) · [实验指导书](ch19_lab.md) · [板端终端录屏](images/ch32/poses.cast) · [运行数据](images/ch32/runtime_validation.json) · [媒体校验](images/ch32/media_validation.json) · [可执行文件](images/ch32/platform_validation.json) · [源码校验](images/ch32/source_manifest.json)

@@ -1,0 +1,33 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Global Options:
+    Fixed Frame: camera_link
+    Background Color: 42; 45; 53
+    Frame Rate: 20
+  Displays:
+    - Class: rviz_default_plugins/TF
+      Name: TF
+      Enabled: true
+      Show Axes: true
+      Show Names: true
+      Show Arrows: true
+      Marker Scale: 0.09
+      Frame Timeout: 1
+      Frames:
+        All Enabled: true
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 0.62
+      Focal Point:
+        X: 0
+        Y: 0
+        Z: 0.16
+      Pitch: 0.68
+      Yaw: 1.35
+Window Geometry:
+  Width: 1050
+  Height: 720

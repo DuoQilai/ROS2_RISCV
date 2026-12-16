@@ -1,0 +1,208 @@
+{
+  "chapter": 32,
+  "files": [
+    {
+      "file": "april.gif",
+      "bytes": 438708,
+      "sha256": "532bbe24b4a2215039ca0566cbe49133836d0b3f657618ea33f4b75506524676",
+      "codec_name": "gif",
+      "width": 520,
+      "height": 426,
+      "nb_frames": "36",
+      "duration_s": 6.0
+    },
+    {
+      "file": "april.mp4",
+      "bytes": 124371,
+      "sha256": "24ae5c66f0b8f1cc434e6b196090b5f453593a45d1b45e9f56686b8abef12b24",
+      "codec_name": "h264",
+      "width": 830,
+      "height": 680,
+      "nb_frames": "84",
+      "duration_s": 7.0
+    },
+    {
+      "file": "april.png",
+      "bytes": 48931,
+      "sha256": "d9732b5dc67b65e6f731b2732045a898c63914839cde717da118bd95783a74dd",
+      "codec_name": "png",
+      "width": 830,
+      "height": 680
+    },
+    {
+      "file": "grid.gif",
+      "bytes": 832317,
+      "sha256": "b79001fca5f1238bd767b8b2aa99a6a38ff947326f2c59be959007dd599c4c80",
+      "codec_name": "gif",
+      "width": 520,
+      "height": 426,
+      "nb_frames": "36",
+      "duration_s": 6.0
+    },
+    {
+      "file": "grid.mp4",
+      "bytes": 248795,
+      "sha256": "9b5fca8271d0c2508fb3d77e0a346b623def7c0ed69e1262ca441ad973ce0491",
+      "codec_name": "h264",
+      "width": 830,
+      "height": 680,
+      "nb_frames": "108",
+      "duration_s": 9.0
+    },
+    {
+      "file": "grid.png",
+      "bytes": 64949,
+      "sha256": "4fec03c54da1a9e1dd9bbdfdcbe3a6ddb05899e0a932323bbab52464cb22f2ec",
+      "codec_name": "png",
+      "width": 830,
+      "height": 680
+    },
+    {
+      "file": "manual.gif",
+      "bytes": 926685,
+      "sha256": "fa1de39ac72bd56316d63faf82c897b5af2c0bb212368548d823d3ec7f7defb9",
+      "codec_name": "gif",
+      "width": 850,
+      "height": 638,
+      "nb_frames": "48",
+      "duration_s": 12.0
+    },
+    {
+      "file": "manual.mp4",
+      "bytes": 551363,
+      "sha256": "f231975fa47fabe594a06d555e68c675e52f2841c61d1088375eabec985f13fd",
+      "codec_name": "h264",
+      "width": 1036,
+      "height": 778,
+      "nb_frames": "264",
+      "duration_s": 22.0
+    },
+    {
+      "file": "manual.png",
+      "bytes": 432786,
+      "sha256": "f1754310ab031d0c2bb91398df34ec657255a682865b36c2fa5391bcdfa298c8",
+      "codec_name": "png",
+      "width": 1036,
+      "height": 778
+    },
+    {
+      "file": "markers.gif",
+      "bytes": 451049,
+      "sha256": "41d09d3f291a926e7c116dde85527dadc8a95932efbfe28be68a64cef4523ccb",
+      "codec_name": "gif",
+      "width": 520,
+      "height": 426,
+      "nb_frames": "36",
+      "duration_s": 6.0
+    },
+    {
+      "file": "markers.mp4",
+      "bytes": 169818,
+      "sha256": "5ed0efef9ee4ff202d1aa7ccd19b4e238f256ab207ec4c0fb75af9b5ee190167",
+      "codec_name": "h264",
+      "width": 830,
+      "height": 680,
+      "nb_frames": "120",
+      "duration_s": 10.0
+    },
+    {
+      "file": "markers.png",
+      "bytes": 48550,
+      "sha256": "d463c94369e51002795a0358f98ad9197f8fd85d285d9021b0ccc37b701ea089",
+      "codec_name": "png",
+      "width": 830,
+      "height": 680
+    },
+    {
+      "file": "poses.cast",
+      "bytes": 3211,
+      "sha256": "36909d074d7d1b2875cb6b239a713d1392c238bc7829257da8ca0c6aca70d9f0",
+      "version": 3,
+      "exit_code": 0
+    },
+    {
+      "file": "sampling.gif",
+      "bytes": 125594,
+      "sha256": "baf0496b73a832a3b42e11d97c728f479fe37e5dfcb6fcb9cdf21a6bb3a0f3e5",
+      "codec_name": "gif",
+      "width": 520,
+      "height": 338,
+      "nb_frames": "36",
+      "duration_s": 6.0
+    },
+    {
+      "file": "sampling.mp4",
+      "bytes": 510500,
+      "sha256": "62297ef7000fb0d2059108f2db7cc67e31c7eee82be8e64ad26bc80c5d3d4b84",
+      "codec_name": "h264",
+      "width": 1200,
+      "height": 778,
+      "nb_frames": "612",
+      "duration_s": 51.0
+    },
+    {
+      "file": "sampling.png",
+      "bytes": 289817,
+      "sha256": "0005d89661573d1c7f6b3078948f921bbb66f5ac4b619290a9cbcc67918d8dc2",
+      "codec_name": "png",
+      "width": 1200,
+      "height": 778
+    },
+    {
+      "file": "tags-tf.gif",
+      "bytes": 173316,
+      "sha256": "66ceca89d20e9f941854dbde118dfe7129cf194d310d9fb94e8786f8a57f17b3",
+      "codec_name": "gif",
+      "width": 520,
+      "height": 356,
+      "nb_frames": "36",
+      "duration_s": 6.0
+    },
+    {
+      "file": "tags-tf.mp4",
+      "bytes": 208905,
+      "sha256": "c837655f9eafce4c4a0f18923933aa36a7f368dd5f45dfac094cbf7393a009ff",
+      "codec_name": "h264",
+      "width": 1050,
+      "height": 720,
+      "nb_frames": "120",
+      "duration_s": 10.0
+    },
+    {
+      "file": "tags-tf.png",
+      "bytes": 66957,
+      "sha256": "c82401c675684a2af0b080fa0816e62791a2434e1e7afbc514338b1554faec38",
+      "codec_name": "png",
+      "width": 1050,
+      "height": 720
+    },
+    {
+      "file": "wrist.gif",
+      "bytes": 53226,
+      "sha256": "a6c6450140cb6ab3970e365df7d1768f387e59a2fbe342ee7acb5e908b508886",
+      "codec_name": "gif",
+      "width": 520,
+      "height": 426,
+      "nb_frames": "36",
+      "duration_s": 6.0
+    },
+    {
+      "file": "wrist.mp4",
+      "bytes": 45108,
+      "sha256": "6369104467905b399598e24e3f6acc22b7cf42d3cf07804486ef9438016498a6",
+      "codec_name": "h264",
+      "width": 830,
+      "height": 680,
+      "nb_frames": "240",
+      "duration_s": 20.0
+    },
+    {
+      "file": "wrist.png",
+      "bytes": 36730,
+      "sha256": "1ac37a4f37dcfda41c95501f1611b45e40625e9d6a850bbbadd60ee594376e1e",
+      "codec_name": "png",
+      "width": 830,
+      "height": 680
+    }
+  ]
+}
