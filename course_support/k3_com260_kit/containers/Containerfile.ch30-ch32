@@ -1,0 +1,20 @@
+FROM localhost/ros2-course-com260:ch28-ch29
+ARG HANDEYE=29bd50a7939e853d768d203d2abc61eb6e50facc
+RUN sed -i -e 's|http://archive.ubuntu.com|https://mirrors.tuna.tsinghua.edu.cn|g' -e 's|http://security.ubuntu.com|https://mirrors.tuna.tsinghua.edu.cn|g' /etc/apt/sources.list \
+    && sed -i -e 's/^Types:.*/Types: deb/' -e 's|http://packages.ros.org/ros2/ubuntu|https://mirrors.tuna.tsinghua.edu.cn/ros2/ubuntu|' /etc/apt/sources.list.d/ros2.sources \
+    && apt-get update -o Acquire::Retries=2 \
+    && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+       python3-transforms3d ros-humble-camera-calibration ros-humble-rqt-reconfigure ros-humble-usb-cam
+RUN curl -fsSL --retry 3 "https://codeload.github.com/marcoesposito1988/easy_handeye2/tar.gz/$HANDEYE" -o /tmp/handeye.tgz \
+    && echo 'c25abf5f0ade7ab569537fff70f5a88c2c026370229b3e1f57bcbe6db5beb637  /tmp/handeye.tgz' | sha256sum -c - \
+    && mkdir /tmp/handeye && tar -xzf /tmp/handeye.tgz -C /tmp/handeye --strip-components=1 \
+    && . /opt/ros/humble/setup.sh && cd /tmp/handeye \
+    && colcon build --merge-install --install-base /opt/handeye --cmake-args -DBUILD_TESTING=OFF
+
+# COMMIT already shuts down rclpy. Let image processing finish before leaving OpenCV.
+RUN cd /opt/ros/humble/lib/python*/site-packages/camera_calibration \
+    && sed -i 's/^    rclpy.shutdown()$/    rclpy.try_shutdown()\n    for worker in node.workers:\n        worker.join()/' nodes/cameracalibrator.py \
+    && sed -i '/^class ConsumerThread/i from queue import Empty' camera_calibrator.py \
+    && sed -i 's/^            m = self.queue.get()$/            try:\n                m = self.queue.get(timeout=0.2)\n            except Empty:\n                continue/; /sth.setDaemon(True)/a\        self.workers = (mth, sth)' camera_calibrator.py \
+    && sed -i '/^        sth = SpinThread(self)$/a\        self.spinner = sth' camera_calibrator.py \
+    && sed -i '/^        worker.join()$/a\    node.spinner.join()\n    node.destroy_node()\n    cv2.destroyAllWindows()\n    cv2.waitKey(1)' nodes/cameracalibrator.py

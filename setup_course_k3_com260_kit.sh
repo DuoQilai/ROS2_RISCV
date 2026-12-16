@@ -24,10 +24,10 @@ dependencies=(
 )
 mode=${1:---help}
 case "$mode" in
-  --prepare-ch21-slam|--build-ch21-slam|--build-ch21-lvi|--build-ch21-frameworks|--prepare-ch26-moveit|--build-ch26|--build-ch27|--build-ch28|--build-ch29) ;;
+  --prepare-ch21-slam|--build-ch21-slam|--build-ch21-lvi|--build-ch21-frameworks|--prepare-ch26-moveit|--build-ch26|--build-ch27|--build-ch28|--build-ch29|--prepare-ch31|--build-ch30|--build-ch31|--build-ch32) ;;
   --dry-run|--install-deps|--install-deps-ch20-ch21|--install-deps-ch24-ch25|--build|--build-ch02|--build-ch03|--build-ch04|--build-ch05|--build-ch06|--build-ch07|--build-ch08|--build-ch09|--build-ch10|--build-ch16|--build-ch17|--build-ch18|--build-ch19|--build-ch20|--build-ch21|--build-ch22|--build-ch23|--build-ch24|--build-ch25) ;;
   --help)
-    printf '%s\n' 'Usage: bash setup_course_k3_com260_kit.sh --dry-run|--install-deps|--install-deps-ch20-ch21|--install-deps-ch24-ch25|--build|--build-ch02|--build-ch03|--build-ch04|--build-ch05|--build-ch06|--build-ch07|--build-ch08|--build-ch09|--build-ch10|--build-ch16|--build-ch17|--build-ch18|--build-ch19|--build-ch20|--build-ch21|--build-ch22|--build-ch23|--build-ch24|--build-ch25|--prepare-ch21-slam|--build-ch21-slam|--build-ch21-lvi|--build-ch21-frameworks|--prepare-ch26-moveit|--build-ch26|--build-ch27|--build-ch28|--build-ch29' \
+    printf '%s\n' 'Usage: bash setup_course_k3_com260_kit.sh --dry-run|--install-deps|--install-deps-ch20-ch21|--install-deps-ch24-ch25|--build|--build-ch02|--build-ch03|--build-ch04|--build-ch05|--build-ch06|--build-ch07|--build-ch08|--build-ch09|--build-ch10|--build-ch16|--build-ch17|--build-ch18|--build-ch19|--build-ch20|--build-ch21|--build-ch22|--build-ch23|--build-ch24|--build-ch25|--prepare-ch21-slam|--build-ch21-slam|--build-ch21-lvi|--build-ch21-frameworks|--prepare-ch26-moveit|--build-ch26|--build-ch27|--build-ch28|--build-ch29|--prepare-ch31|--build-ch30|--build-ch31|--build-ch32' \
       '--dry-run       Resolve chapter 1-8 dependencies without installing them.' \
       '--install-deps  Install chapter 1-8 dependencies; sudo may ask for your password.' \
       '--install-deps-ch20-ch21  Install BehaviorTree.CPP, OpenCV and Open3D dependencies.' \
@@ -57,6 +57,10 @@ case "$mode" in
       '--build-ch27    Build the MoveIt C++ motion and kinematics examples.' \
       '--build-ch28    Build the Cartesian path and obstacle planning examples.' \
       '--build-ch29    Build the grasp pose and pick-and-place examples.' \
+      '--build-ch30    Build the image and camera calibration examples.' \
+      '--prepare-ch31  Extract native vision messages and ONNX Runtime headers locally.' \
+      '--build-ch31    Build the color and YOLOv8 examples.' \
+      '--build-ch32    Build the tag and hand-eye examples.' \
       '--prepare-ch21-slam  Build pinned ORB-SLAM3 dependencies in the user directory.' \
       '--build-ch21-slam    Build the C++ RGB-D node and bag trajectory evaluator.' \
       '--build-ch21-lvi     Build LVI-SAM and its private libraries for the handheld dataset.' \
@@ -76,6 +80,16 @@ model=$(tr -d '\0' </proc/device-tree/model)
 [[ $model == *K3*Com260* ]] || die 'This installer requires a SpacemiT K3 COM260 board.'
 printf 'MODEL=%s OS=%s ROS=humble WORKSPACE=%s\n' "$model" "$VERSION_ID" "$workspace"
 
+vision_deps="$HOME/ros2_course_com260_ch30_ch32_deps"
+if [[ $mode == --prepare-ch31 ]]; then
+  mkdir -p "$vision_deps/root"
+  cd "$vision_deps"
+  apt-get download ros-humble-vision-msgs libonnxruntime-dev libonnxruntime1.23
+  for pkg in ros-humble-vision-msgs libonnxruntime-dev libonnxruntime1.23; do
+    dpkg-deb -x "$pkg"_*.deb root
+  done
+  exit 0
+fi
 if [[ $mode == --prepare-ch26-moveit ]]; then
   exec bash "$root/course_support/k3_com260_kit/scripts/prepare-moveit-deps.bash"
 fi
@@ -255,6 +269,23 @@ if [[ $mode == --build-ch26 || $mode == --build-ch27 || $mode == --build-ch28 ||
     if [[ $mode == --build-ch29 ]]; then packages+=(moveit_grasp_cpp moveit_pick_place_lab_cpp); fi
   fi
 fi
+if [[ $mode == --build-ch3[012] ]]; then
+  workspace="$HOME/ros2_course_com260_ch30_ch32_ws"
+  workspace_marker=.com260-ch30-ch32
+  env_dir="$HOME/.config/ros2-course-com260-ch30-ch32"
+  source_root="$root/src_k3_com260_kit"
+  chapter=${mode#--build-ch}
+  packages=(vision_camera_cpp)
+  if [[ $chapter == 31 ]]; then
+    [[ -d $vision_deps/root/opt/ros/humble/share/vision_msgs ]] || die 'Run --prepare-ch31 first.'
+    packages+=(color_detection_cpp yolo_detection_cpp)
+  fi
+  if [[ $chapter == 32 ]]; then
+    [[ -r "$HOME/.config/ros2-course-com260-ch28-ch29/env.bash" ]] || die 'Build chapter 28 first.'
+    packages+=(tag_pose_cpp handeye_motion_cpp)
+  fi
+  export CMAKE_BUILD_PARALLEL_LEVEL=3
+fi
 sources=()
 for package in "${packages[@]}"; do
   [[ -f "$source_root/$package/package.xml" ]] || die "Missing package source: $source_root/$package; sync the chapter files first."
@@ -276,8 +307,15 @@ if [[ $chapter == 10 || $chapter == 16 || $chapter == 17 || $chapter == 18 || $c
   source "$HOME/ros2_course_com260_ch09_ch10_deps_ws/install/setup.bash"
 fi
 cmake_extra=()
-if [[ $chapter == 26 || $chapter == 27 || $chapter == 28 || $chapter == 29 ]]; then
+if [[ $chapter == 31 ]]; then
+  export CMAKE_PREFIX_PATH="$vision_deps/root/opt/ros/humble:$CMAKE_PREFIX_PATH"
+  cmake_extra=(-DVISION_DEPS="$vision_deps/root")
+fi
+if [[ $chapter == 26 || $chapter == 27 || $chapter == 28 || $chapter == 29 || $chapter == 32 ]]; then
   source "$HOME/ros2_course_com260_ch26_ch27_deps/env.bash"
+  if [[ $chapter == 32 ]]; then
+    source "$HOME/ros2_course_com260_ch28_ch29_ws/install/local_setup.bash"
+  fi
   cmake_extra=(-DCMAKE_FIND_ROOT_PATH="$COM260_MOVEIT_ROOT" -DCMAKE_FIND_ROOT_PATH_MODE_PROGRAM=NEVER
     -DCMAKE_FIND_ROOT_PATH_MODE_PACKAGE=BOTH -DCMAKE_FIND_ROOT_PATH_MODE_LIBRARY=BOTH -DCMAKE_FIND_ROOT_PATH_MODE_INCLUDE=BOTH
     -Dfcl_DIR="$HOME/ros2_course_com260_ch26_ch27_deps/fcl/lib/cmake/fcl"
@@ -416,6 +454,23 @@ if [[ $chapter == 28 || $chapter == 29 ]]; then
   cat >"$env_dir/env.bash" <<'EOF'
 source "$HOME/ros2_course_com260_ch26_ch27_deps/env.bash"
 source "$HOME/ros2_course_com260_ch28_ch29_ws/install/setup.bash"
+source "$HOME/.config/ros2-course-com260-ch26-ch27/dds.bash"
+EOF
+fi
+if [[ $chapter == 3[012] ]]; then
+  cat >"$env_dir/env.bash" <<'EOF'
+source /opt/ros/humble/setup.bash
+deps="$HOME/ros2_course_com260_ch30_ch32_deps/root"
+if [[ -d "$deps/opt/ros/humble" ]]; then
+  export AMENT_PREFIX_PATH="$deps/opt/ros/humble:$AMENT_PREFIX_PATH"
+  export CMAKE_PREFIX_PATH="$deps/opt/ros/humble:$CMAKE_PREFIX_PATH"
+  export LD_LIBRARY_PATH="$deps/opt/ros/humble/lib:$deps/usr/lib/riscv64-linux-gnu:$LD_LIBRARY_PATH"
+  export PYTHONPATH="$deps/opt/ros/humble/lib/python3/dist-packages:$PYTHONPATH"
+fi
+if [[ -r "$HOME/.config/ros2-course-com260-ch28-ch29/env.bash" ]]; then
+  source "$HOME/.config/ros2-course-com260-ch28-ch29/env.bash"
+fi
+source "$HOME/ros2_course_com260_ch30_ch32_ws/install/local_setup.bash"
 source "$HOME/.config/ros2-course-com260-ch26-ch27/dds.bash"
 EOF
 fi

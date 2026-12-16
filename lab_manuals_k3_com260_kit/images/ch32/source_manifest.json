@@ -1,0 +1,26 @@
+{
+  "algorithm": "SHA-256",
+  "matching_copies": [
+    "local checkout",
+    "COM260 source",
+    "x86 source"
+  ],
+  "file_count": 15,
+  "files": {
+    "setup_course_k3_com260_kit.sh": "b6c98900d16cb265c0164d2dc06eb6efd43d241455f27053b03feb2a4117d09f",
+    "course_support/k3_com260_kit/containers/Containerfile.ch30-ch32": "19fe028f56a8f9fe9d7bc32c52967bd7f6b5c5602d101dfb541c824b63b1e49b",
+    "course_support/k3_com260_kit/launch/handeye_calibration.launch.py": "bb222129fddb260c1f20a1f51a17a528b7bd1497356b0840d7685c782266df01",
+    "course_support/k3_com260_kit/scripts/x86-ch30-ch32.bash": "97aee3c48bd6bd59341f06f50558ad02513842f242db9625d6b4dae201e65fb4",
+    "course_support/k3_com260_kit/rviz/vision_tags.rviz": "ec9a675faf2d25ee394944e15e8a3dc9b0dae5e76e15deb9f032252163b38ce5",
+    "src_k3_com260_kit/tag_pose_cpp/CMakeLists.txt": "c0b784c8e537481865b7d2a65a0caa3a723213816d9e853190c087852b57eaea",
+    "src_k3_com260_kit/tag_pose_cpp/package.xml": "5eba861c32b84094fde7c78fa2d4d1b9944d614a5a1b613acdcf4392af92e318",
+    "src_k3_com260_kit/tag_pose_cpp/src/manual_handeye.cpp": "b72983b88166eaed64777e6f6719633d6756d002010bc07b7be9145813cfa4d5",
+    "src_k3_com260_kit/tag_pose_cpp/src/calibration_tf_publisher.cpp": "f6344b3cf9a3f756f0dbd2c3ea5c645a22abcc2f79089d779c983cf5325ee92d",
+    "src_k3_com260_kit/tag_pose_cpp/src/generate_markers.cpp": "36f50da4d7d4611da50ef321d6c71794d994a28e155d79c6ed05865e09502e66",
+    "src_k3_com260_kit/tag_pose_cpp/src/marker_in_base.cpp": "16375d7ce902fe93f9bc9da2c08a6ef0adc8e5b6f9c669d7b75cf919c972d9aa",
+    "src_k3_com260_kit/tag_pose_cpp/src/aruco_detector.cpp": "f6ec69c5ec05eeb4f5e8b9ecef53d4f22c3a2f94c93f2542d119657c036c044e",
+    "src_k3_com260_kit/handeye_motion_cpp/CMakeLists.txt": "d317ea34b3efcf73ee7f182dd6ad8f0dfebf3e3b724fca03a79f6a04e737e3f2",
+    "src_k3_com260_kit/handeye_motion_cpp/package.xml": "98691db267433d1bbf0b81f8b00a63b2c37b5a920aaf0b35ec9a3633f8b0a431",
+    "src_k3_com260_kit/handeye_motion_cpp/src/sample_poses.cpp": "902f27256e6c3d22a8e3b257b839177f23d264920b1c9f37d63ac9149779c90e"
+  }
+}

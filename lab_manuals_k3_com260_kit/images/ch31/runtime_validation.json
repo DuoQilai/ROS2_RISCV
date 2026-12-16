@@ -1,0 +1,81 @@
+{
+  "chapter": 31,
+  "language": "C++17",
+  "client": "COM260 / riscv64 / Humble",
+  "simulation": "Gazebo Harmonic / OpenCV / MoveIt 2",
+  "cases": {
+    "parameter_change": {
+      "command": "ros2 run ch19_detection color_detector",
+      "observed": [
+        "h_max=124 h_min=100",
+        "blue square"
+      ]
+    },
+    "contours": {
+      "command": "ros2 run color_detection_cpp color_shape_detector",
+      "observed": [
+        "red circle",
+        "green rectangle",
+        "blue square",
+        "yellow triangle"
+      ]
+    },
+    "opencv_dnn": {
+      "frames": 16,
+      "boxes": [
+        3
+      ],
+      "median_inference_s": 1.5735,
+      "sample_class_ids": [
+        0,
+        0,
+        5
+      ]
+    },
+    "onnxruntime": {
+      "frames": 38,
+      "boxes": [
+        3
+      ],
+      "median_inference_s": 0.623,
+      "sample_class_ids": [
+        0,
+        0,
+        5
+      ]
+    },
+    "green_roi": {
+      "frames": 35,
+      "boxes": [
+        4
+      ],
+      "median_inference_s": 0.636
+    },
+    "blank": {
+      "detections": []
+    },
+    "museum": {
+      "frames": 8,
+      "boxes": [
+        1
+      ],
+      "median_inference_s": 2.4485
+    },
+    "pose": {
+      "command": "ros2 run yolo_detection_cpp detection_to_pose",
+      "observed": [
+        "tracked classes=2",
+        "depth=0.5 m"
+      ]
+    },
+    "hsv_preview": {
+      "command": "ros2 run color_detection_cpp color_detector --ros-args -p h_min:=0 -p h_max:=180 -p s_min:=0 -p v_min:=0",
+      "observed": [
+        "/color_preview 960x240",
+        "original, mask, filtered",
+        "H: 0..180 -> 35..85 -> 100..124",
+        "S/V: 0..255 -> 50..255"
+      ]
+    }
+  }
+}

@@ -142,6 +142,9 @@ COM260 Kit 教案第 9～15 章（配套实验 9、10）：[Gazebo 实验](lab_m
 | 第 27 章 | [MoveIt2 C++规划](teaching_docs_k3_com260_kit/ch27_MoveIt2_C++规划.md) | [环境配置](lab_manuals_k3_com260_kit/ch00_common_setup.md#ch27) | [第17章 实验指导书：MoveIt2 基础与运动学规划](lab_manuals_k3_com260_kit/ch17_lab.md) | [实测记录](lab_manuals_k3_com260_kit/runtime_evidence.md#ch27) |
 | 第 28 章 | [MoveIt2笛卡尔空间与避障](teaching_docs_k3_com260_kit/ch28_MoveIt2笛卡尔空间与避障.md) | [环境配置](lab_manuals_k3_com260_kit/ch00_common_setup.md#ch28) | [第18章 实验指导书：MoveIt2 规划场景、避障与抓取放置](lab_manuals_k3_com260_kit/ch18_lab.md) | [实测记录](lab_manuals_k3_com260_kit/runtime_evidence.md#ch28) |
 | 第 29 章 | [抓取与放置编程](teaching_docs_k3_com260_kit/ch29_抓取与放置编程.md) | [环境配置](lab_manuals_k3_com260_kit/ch00_common_setup.md#ch29) | [第18章 实验指导书：MoveIt2 规划场景、避障与抓取放置](lab_manuals_k3_com260_kit/ch18_lab.md) | [实测记录](lab_manuals_k3_com260_kit/runtime_evidence.md#ch29) |
+| 第 30 章 | [ROS2图像接口与相机标定](teaching_docs_k3_com260_kit/ch30_ROS2图像接口与相机标定.md) | [环境配置](lab_manuals_k3_com260_kit/ch00_common_setup.md#ch30) | [第19章 实验指导书：相机驱动、标定与视觉检测](lab_manuals_k3_com260_kit/ch19_lab.md) | [实测记录](lab_manuals_k3_com260_kit/runtime_evidence.md#ch30) |
+| 第 31 章 | [颜色检测与YOLO检测](teaching_docs_k3_com260_kit/ch31_颜色检测与YOLO检测.md) | [环境配置](lab_manuals_k3_com260_kit/ch00_common_setup.md#ch31) | [第19章 实验指导书：相机驱动、标定与视觉检测](lab_manuals_k3_com260_kit/ch19_lab.md) | [实测记录](lab_manuals_k3_com260_kit/runtime_evidence.md#ch31) |
+| 第 32 章 | [AR标签检测与手眼标定](teaching_docs_k3_com260_kit/ch32_AR标签检测与手眼标定.md) | [环境配置](lab_manuals_k3_com260_kit/ch00_common_setup.md#ch32) | [第19章 实验指导书：相机驱动、标定与视觉检测](lab_manuals_k3_com260_kit/ch19_lab.md) | [实测记录](lab_manuals_k3_com260_kit/runtime_evidence.md#ch32) |
 
 ---
 
