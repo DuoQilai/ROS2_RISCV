@@ -1,0 +1,20 @@
+cmake_minimum_required(VERSION 3.16)
+project(color_detection_cpp)
+
+find_package(ament_cmake REQUIRED)
+find_package(OpenCV REQUIRED)
+find_package(rclcpp REQUIRED)
+find_package(sensor_msgs REQUIRED)
+find_package(std_msgs REQUIRED)
+find_package(cv_bridge REQUIRED)
+
+set(nodes color_detector color_shape_detector)
+foreach(node IN LISTS nodes)
+  add_executable(${node} src/${node}.cpp)
+  target_compile_features(${node} PRIVATE cxx_std_17)
+  ament_target_dependencies(${node} rclcpp sensor_msgs std_msgs cv_bridge)
+  target_link_libraries(${node} ${OpenCV_LIBS})
+endforeach()
+
+install(TARGETS ${nodes} DESTINATION lib/${PROJECT_NAME})
+ament_package()

@@ -349,6 +349,42 @@ chapters:
         zh:
           lesson: https://github.com/DuoQilai/ROS2_RISCV/blob/master/teaching_docs/ch29_%E6%8A%93%E5%8F%96%E4%B8%8E%E6%94%BE%E7%BD%AE%E7%BC%96%E7%A8%8B.md
           lab: https://github.com/DuoQilai/ROS2_RISCV/blob/master/lab_manuals/ch18_lab.md
+  - id: ch30
+    title:
+      zh: ROS2图像接口与相机标定
+    documents:
+      riscv:
+        zh:
+          lesson: https://github.com/DuoQilai/ROS2_RISCV/blob/master/teaching_docs_k3_com260_kit/ch30_ROS2%E5%9B%BE%E5%83%8F%E6%8E%A5%E5%8F%A3%E4%B8%8E%E7%9B%B8%E6%9C%BA%E6%A0%87%E5%AE%9A.md
+          lab: https://github.com/DuoQilai/ROS2_RISCV/blob/master/lab_manuals_k3_com260_kit/ch19_lab.md
+      x86:
+        zh:
+          lesson: https://github.com/DuoQilai/ROS2_RISCV/blob/master/teaching_docs/ch30_ROS2%E5%9B%BE%E5%83%8F%E6%8E%A5%E5%8F%A3%E4%B8%8E%E7%9B%B8%E6%9C%BA%E6%A0%87%E5%AE%9A.md
+          lab: https://github.com/DuoQilai/ROS2_RISCV/blob/master/lab_manuals/ch19_lab.md
+  - id: ch31
+    title:
+      zh: 颜色检测与YOLO检测
+    documents:
+      riscv:
+        zh:
+          lesson: https://github.com/DuoQilai/ROS2_RISCV/blob/master/teaching_docs_k3_com260_kit/ch31_%E9%A2%9C%E8%89%B2%E6%A3%80%E6%B5%8B%E4%B8%8EYOLO%E6%A3%80%E6%B5%8B.md
+          lab: https://github.com/DuoQilai/ROS2_RISCV/blob/master/lab_manuals_k3_com260_kit/ch19_lab.md
+      x86:
+        zh:
+          lesson: https://github.com/DuoQilai/ROS2_RISCV/blob/master/teaching_docs/ch31_%E9%A2%9C%E8%89%B2%E6%A3%80%E6%B5%8B%E4%B8%8EYOLO%E6%A3%80%E6%B5%8B.md
+          lab: https://github.com/DuoQilai/ROS2_RISCV/blob/master/lab_manuals/ch19_lab.md
+  - id: ch32
+    title:
+      zh: AR标签检测与手眼标定
+    documents:
+      riscv:
+        zh:
+          lesson: https://github.com/DuoQilai/ROS2_RISCV/blob/master/teaching_docs_k3_com260_kit/ch32_AR%E6%A0%87%E7%AD%BE%E6%A3%80%E6%B5%8B%E4%B8%8E%E6%89%8B%E7%9C%BC%E6%A0%87%E5%AE%9A.md
+          lab: https://github.com/DuoQilai/ROS2_RISCV/blob/master/lab_manuals_k3_com260_kit/ch19_lab.md
+      x86:
+        zh:
+          lesson: https://github.com/DuoQilai/ROS2_RISCV/blob/master/teaching_docs/ch32_AR%E6%A0%87%E7%AD%BE%E6%A3%80%E6%B5%8B%E4%B8%8E%E6%89%8B%E7%9C%BC%E6%A0%87%E5%AE%9A.md
+          lab: https://github.com/DuoQilai/ROS2_RISCV/blob/master/lab_manuals/ch19_lab.md
 introduction_source: https://github.com/DuoQilai/ROS2_RISCV/blob/master/README.md
 editions:
   riscv:

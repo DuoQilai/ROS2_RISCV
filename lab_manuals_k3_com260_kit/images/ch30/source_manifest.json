@@ -1,0 +1,25 @@
+{
+  "algorithm": "SHA-256",
+  "matching_copies": [
+    "local checkout",
+    "COM260 source",
+    "x86 source"
+  ],
+  "file_count": 14,
+  "files": {
+    "setup_course_k3_com260_kit.sh": "b6c98900d16cb265c0164d2dc06eb6efd43d241455f27053b03feb2a4117d09f",
+    "course_support/k3_com260_kit/containers/Containerfile.ch30-ch32": "19fe028f56a8f9fe9d7bc32c52967bd7f6b5c5602d101dfb541c824b63b1e49b",
+    "course_support/k3_com260_kit/scripts/x86-ch30-ch32.bash": "97aee3c48bd6bd59341f06f50558ad02513842f242db9625d6b4dae201e65fb4",
+    "src_k3_com260_kit/vision_camera_cpp/CMakeLists.txt": "d7110e6d4bc700fbf6bd520d26cb007d62b67234c3c8c4cfefb198398765e127",
+    "src_k3_com260_kit/vision_camera_cpp/package.xml": "bf3485ac5df2ab9300877782ec195c4321e56cd0fda1d2cc420e79a2c7bdf940",
+    "src_k3_com260_kit/vision_camera_cpp/src/camera_info_publisher.cpp": "26b0be2002ee10544641d4d808eb7d6d4500e3f3c0c6186c6dff267d1ee3d7b1",
+    "src_k3_com260_kit/vision_camera_cpp/src/image_transport_demo.cpp": "c44ad190c8fb7307ebcdd2419f62474e3555ddb3631d39e477963ceb10c30bc2",
+    "src_k3_com260_kit/vision_camera_cpp/src/cv_bridge_demo.cpp": "74686cb05039ce7ce72c0f356ed64ed89606ef3ffc5c509e2b532f8408a3261e",
+    "src_k3_com260_kit/vision_camera_cpp/src/undistort.cpp": "e2d86c58977e12f4e0e32af7338faf14eb7c75cd839f038612a511f5dbef7bd2",
+    "src_k3_com260_kit/vision_camera_cpp/src/image_processor.cpp": "5b8bb0989df1d0273d593122a67631489f154b6015aed584c71938a27f47b99b",
+    "src_k3_com260_kit/vision_camera_cpp/src/sim_camera.cpp": "d868f3fbb8700aea2ec55040f616c20710568b5f856dcc56d189a87e897788d1",
+    "src_k3_com260_kit/vision_camera_cpp/src/image_viewer.cpp": "55fefba98b4a4982e07e77198d1a36dd476301d83971ab5e98bcf6a6c36f0486",
+    "src_k3_com260_kit/vision_camera_cpp/src/image_tools.cpp": "71f139bd6784485df9017e49f0f48ea41c5512b5fff95cde708e9384efd8bd2e",
+    "src_k3_com260_kit/vision_camera_cpp/src/camera.hpp": "5e2e69580f0a068a16c9f418049f6f4823ea3a1bdfb12f6efa22adf980e8b5a8"
+  }
+}

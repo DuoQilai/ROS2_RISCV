@@ -1,0 +1,27 @@
+{
+  "native_cpp_executables": {
+    "count": 4,
+    "executables": [
+      {
+        "package": "color_detection_cpp",
+        "executable": "color_detector",
+        "format": "ELF64 RISC-V"
+      },
+      {
+        "package": "color_detection_cpp",
+        "executable": "color_shape_detector",
+        "format": "ELF64 RISC-V"
+      },
+      {
+        "package": "yolo_detection_cpp",
+        "executable": "detection_to_pose",
+        "format": "ELF64 RISC-V"
+      },
+      {
+        "package": "yolo_detection_cpp",
+        "executable": "yolo_detector",
+        "format": "ELF64 RISC-V"
+      }
+    ]
+  }
+}

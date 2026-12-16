@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>handeye_motion_cpp</name>
+  <version>0.1.0</version>
+  <description>xArm calibration poses</description>
+  <maintainer email="duoqilai@outlook.com">DuoQilai</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>moveit_fk_ik_lab_cpp</depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

@@ -1,0 +1,23 @@
+{
+  "algorithm": "SHA-256",
+  "matching_copies": [
+    "local checkout",
+    "COM260 source",
+    "x86 source"
+  ],
+  "file_count": 12,
+  "files": {
+    "setup_course_k3_com260_kit.sh": "b6c98900d16cb265c0164d2dc06eb6efd43d241455f27053b03feb2a4117d09f",
+    "course_support/k3_com260_kit/containers/Containerfile.ch30-ch32": "19fe028f56a8f9fe9d7bc32c52967bd7f6b5c5602d101dfb541c824b63b1e49b",
+    "course_support/k3_com260_kit/scripts/x86-ch30-ch32.bash": "97aee3c48bd6bd59341f06f50558ad02513842f242db9625d6b4dae201e65fb4",
+    "src_k3_com260_kit/color_detection_cpp/CMakeLists.txt": "cc69f9f92f4fdb0d711370545f9a4585bb3afe63b0b82bb6f3827176da6da596",
+    "src_k3_com260_kit/color_detection_cpp/package.xml": "130f09661fbb27f6d1a32faea1da2a46a2afa80d035721e04e9c200b9feb4265",
+    "src_k3_com260_kit/color_detection_cpp/src/color_detector.cpp": "bfa954fb3f3ee9a61ed6e8d417635fc03e7dee19bfbe103f95ac577bb7a08fba",
+    "src_k3_com260_kit/color_detection_cpp/src/color_shape_detector.cpp": "eef7f0295006a8ee5c4ec249aa59d512747733e161ad4ba98068cc7a8d1d2dcc",
+    "src_k3_com260_kit/yolo_detection_cpp/CMakeLists.txt": "57e5b0d836646c9a578ffae0f0b1e07032f577e48bccab19897ebd5748f4149c",
+    "src_k3_com260_kit/yolo_detection_cpp/package.xml": "ffb136d74c87b03ad239ad12441fac1d1dc7b6256e068236357ca92ccfffea70",
+    "src_k3_com260_kit/yolo_detection_cpp/src/detection_to_pose.cpp": "59c0d69fac42aff398ad40cac8f6912fdb47e47ff791cd5b721775c5dfac7740",
+    "src_k3_com260_kit/yolo_detection_cpp/src/model.hpp": "2bd77a7777a9574864070ab6959cf2d8442e4f7662e0735c3094c848392a7da8",
+    "src_k3_com260_kit/yolo_detection_cpp/src/yolo_detector.cpp": "539096dbad2d8034a906518ff6afb7d03d96fcd99487569144aa1d85142eda9a"
+  }
+}

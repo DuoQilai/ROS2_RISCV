@@ -1,0 +1,37 @@
+{
+  "native_cpp_executables": {
+    "count": 6,
+    "executables": [
+      {
+        "package": "tag_pose_cpp",
+        "executable": "aruco_detector",
+        "format": "ELF64 RISC-V"
+      },
+      {
+        "package": "tag_pose_cpp",
+        "executable": "calibration_tf_publisher",
+        "format": "ELF64 RISC-V"
+      },
+      {
+        "package": "tag_pose_cpp",
+        "executable": "generate_markers",
+        "format": "ELF64 RISC-V"
+      },
+      {
+        "package": "tag_pose_cpp",
+        "executable": "manual_handeye",
+        "format": "ELF64 RISC-V"
+      },
+      {
+        "package": "tag_pose_cpp",
+        "executable": "marker_in_base",
+        "format": "ELF64 RISC-V"
+      },
+      {
+        "package": "handeye_motion_cpp",
+        "executable": "sample_poses",
+        "format": "ELF64 RISC-V"
+      }
+    ]
+  }
+}

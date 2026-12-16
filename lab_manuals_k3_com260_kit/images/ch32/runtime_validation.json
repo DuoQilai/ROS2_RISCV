@@ -1,0 +1,114 @@
+{
+  "chapter": 32,
+  "language": "C++17",
+  "client": "COM260 / riscv64 / Humble",
+  "simulation": "Gazebo Harmonic / OpenCV / MoveIt 2",
+  "cases": {
+    "aruco": {
+      "command": "ros2 run ch19_aruco aruco_detector --ros-args -p multi_size:=true",
+      "observed": [
+        "DICT_6X6_250",
+        "aruco_1..4",
+        "/aruco/id_1/pose"
+      ]
+    },
+    "apriltag": {
+      "command": "ros2 run tag_pose_cpp aruco_detector --ros-args -p dictionary:=DICT_APRILTAG_36h11 -p multi_size:=true",
+      "observed": [
+        "4 tags"
+      ]
+    },
+    "tf": {
+      "fixed_frame": "camera_link",
+      "children": [
+        "aruco_1",
+        "aruco_2",
+        "aruco_3",
+        "aruco_4"
+      ]
+    },
+    "handeye": {
+      "mounting": "eye_on_base",
+      "algorithm": "OpenCV/Daniilidis",
+      "samples": 17,
+      "base_from_camera_translation_m": [
+        0.4221085567059629,
+        -0.05056513071947618,
+        1.3222145282403142
+      ],
+      "quaternion_xyzw": [
+        -0.9999997189425086,
+        -0.00019070606876806894,
+        -0.0007007155409116447,
+        0.00018639696813199338
+      ],
+      "expected_translation_m": [
+        0.42,
+        -0.05,
+        1.32
+      ],
+      "expected_quaternion_xyzw": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "held_out_pose": 18,
+      "tool_m": [
+        0.349795,
+        -0.0248295,
+        0.664326
+      ],
+      "marker_m": [
+        0.3516,
+        -0.0252,
+        0.6574
+      ],
+      "distance_mm": 7.17
+    },
+    "gridboard": {
+      "dictionary": "DICT_6X6_250",
+      "size_px": [
+        600,
+        400
+      ],
+      "shape": [
+        3,
+        2
+      ],
+      "marker_m": 0.04,
+      "gap_m": 0.01,
+      "ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "manual_handeye": {
+      "command": "ros2 run tag_pose_cpp manual_handeye",
+      "mounting": "eye_on_base",
+      "algorithm": "OpenCV/Daniilidis",
+      "samples": 17,
+      "base_from_camera_translation_m": [
+        0.4286221492680681,
+        -0.05631063246184825,
+        1.325144918783662
+      ],
+      "held_out_pose": 18,
+      "tool_m": [
+        0.349774,
+        -0.0247779,
+        0.664345
+      ],
+      "marker_m": [
+        0.355551,
+        -0.0245672,
+        0.664259
+      ],
+      "distance_mm": 5.78
+    }
+  }
+}

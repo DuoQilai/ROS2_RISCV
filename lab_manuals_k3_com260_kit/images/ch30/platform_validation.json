@@ -1,0 +1,47 @@
+{
+  "native_cpp_executables": {
+    "count": 8,
+    "executables": [
+      {
+        "package": "vision_camera_cpp",
+        "executable": "camera_info_publisher",
+        "format": "ELF64 RISC-V"
+      },
+      {
+        "package": "vision_camera_cpp",
+        "executable": "cv_bridge_demo",
+        "format": "ELF64 RISC-V"
+      },
+      {
+        "package": "vision_camera_cpp",
+        "executable": "image_processor",
+        "format": "ELF64 RISC-V"
+      },
+      {
+        "package": "vision_camera_cpp",
+        "executable": "image_tools",
+        "format": "ELF64 RISC-V"
+      },
+      {
+        "package": "vision_camera_cpp",
+        "executable": "image_transport_demo",
+        "format": "ELF64 RISC-V"
+      },
+      {
+        "package": "vision_camera_cpp",
+        "executable": "image_viewer",
+        "format": "ELF64 RISC-V"
+      },
+      {
+        "package": "vision_camera_cpp",
+        "executable": "sim_camera",
+        "format": "ELF64 RISC-V"
+      },
+      {
+        "package": "vision_camera_cpp",
+        "executable": "undistort",
+        "format": "ELF64 RISC-V"
+      }
+    ]
+  }
+}
